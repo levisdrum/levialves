@@ -11,7 +11,8 @@ const SECTION_IDS: PortfolioSectionId[] = ["about", "technology", "experience", 
 export function App() {
   const [activeSection, setActiveSection] = useState<PortfolioSectionId>("about");
   const [locale, setLocale] = useState<Locale>("pt");
-  const today = useMemo(() => new Date(), []);
+  // Data do build (vem do vite.config.ts), para o "Atualizado em" mostrar quando o site foi publicado.
+  const updatedAt = useMemo(() => new Date(__BUILD_DATE__), []);
 
   const formattedDate = useMemo(
     () =>
@@ -19,11 +20,11 @@ export function App() {
         day: "numeric",
         month: "short",
         year: "numeric"
-      }).format(today),
-    [locale, today]
+      }).format(updatedAt),
+    [locale, updatedAt]
   );
 
-  const isoDate = useMemo(() => today.toISOString().slice(0, 10), [today]);
+  const isoDate = useMemo(() => updatedAt.toISOString().slice(0, 10), [updatedAt]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", "dark");

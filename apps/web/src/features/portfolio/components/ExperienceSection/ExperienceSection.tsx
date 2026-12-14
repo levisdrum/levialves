@@ -1,6 +1,7 @@
 import { BriefcaseBusiness } from "lucide-react";
 import { careerJourney, experienceSectionCopy } from "./ExperienceSection.content";
 import type { ExperienceSectionProps } from "./ExperienceSection.types";
+import { localize } from "../../localize";
 import "./ExperienceSection.css";
 
 export function ExperienceSection({ locale, style }: ExperienceSectionProps) {
@@ -21,13 +22,15 @@ export function ExperienceSection({ locale, style }: ExperienceSectionProps) {
             <p className="DSLEVIS-experience__period">{item.period[locale]}</p>
             <div className="DSLEVIS-experience__content">
               <h4>{item.company}</h4>
+              <p className="DSLEVIS-experience__title">{item.title[locale]}</p>
               <p>{item.role[locale]}</p>
               <div className="DSLEVIS-experience__group">
                 <span className="DSLEVIS-experience__label">{copy.projectsLabel}</span>
                 <ul className="DSLEVIS-experience__tags">
-                  {item.projects.map((project) => (
-                    <li key={project}>{project}</li>
-                  ))}
+                  {item.projects.map((project) => {
+                    const label = localize(project, locale);
+                    return <li key={label}>{label}</li>;
+                  })}
                 </ul>
               </div>
 

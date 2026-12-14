@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Levi Alves | Resume</title>
+    <!-- Mesmas fontes do portfólio (App.css): Manrope no texto, Space Grotesk nos títulos. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    />
     <style>
       :root {
         color-scheme: dark;
@@ -15,10 +22,16 @@
 
       body {
         margin: 0;
-        font-family: "Space Grotesk", "Manrope", "Helvetica Neue", Arial, sans-serif;
+        font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
         background: #000;
         color: #f5f5f5;
         line-height: 1.6;
+      }
+
+      .DSLEVIS-cv__name,
+      .DSLEVIS-cv h2,
+      .DSLEVIS-cv h3 {
+        font-family: "Space Grotesk", "Manrope", "Helvetica Neue", Arial, sans-serif;
       }
 
       .DSLEVIS-cv {
@@ -149,169 +162,292 @@
           padding: 1rem 0.9rem;
         }
       }
+
+      /* Impressão e PDF: fundo branco e texto escuro, mesmo com "Gráficos de plano de fundo" desligado. */
+      @page {
+        margin: 14mm 16mm;
+      }
+
+      @media print {
+        :root {
+          color-scheme: light;
+        }
+
+        body {
+          background: #fff;
+          color: #111;
+          font-size: 10pt;
+          line-height: 1.45;
+        }
+
+        .DSLEVIS-cv {
+          width: auto;
+          margin: 0;
+          padding: 0;
+        }
+
+        .DSLEVIS-cv__back {
+          display: none;
+        }
+
+        .DSLEVIS-cv__eyebrow {
+          font-size: 8pt;
+          color: #555;
+        }
+
+        .DSLEVIS-cv__name {
+          margin-top: 4pt;
+          font-size: 24pt;
+        }
+
+        .DSLEVIS-cv__role {
+          margin-top: 4pt;
+          font-size: 11pt;
+          color: #222;
+        }
+
+        .DSLEVIS-cv__meta {
+          margin-top: 8pt;
+          gap: 1pt;
+          font-size: 9pt;
+          color: #444;
+        }
+
+        .DSLEVIS-cv__meta a {
+          color: #111;
+          text-decoration: none;
+        }
+
+        .DSLEVIS-cv__divider {
+          margin: 12pt 0;
+          border-top-color: #d0d0d0;
+        }
+
+        /* A versão em inglês começa numa página nova, para dar para imprimir só uma delas. */
+        section + .DSLEVIS-cv__divider {
+          display: none;
+        }
+
+        section[lang="en"] {
+          break-before: page;
+        }
+
+        .DSLEVIS-cv__lang {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: none;
+        }
+
+        .DSLEVIS-cv__lang strong {
+          font-size: 8pt;
+          color: #555;
+        }
+
+        .DSLEVIS-cv h2 {
+          margin: 14pt 0 4pt;
+          font-size: 10.5pt;
+          break-after: avoid;
+        }
+
+        .DSLEVIS-cv h3 {
+          margin: 10pt 0 1pt;
+          font-size: 10.5pt;
+          break-after: avoid;
+        }
+
+        .DSLEVIS-cv p,
+        .DSLEVIS-cv li {
+          color: #222;
+        }
+
+        .DSLEVIS-cv .DSLEVIS-cv__muted {
+          color: #555;
+          break-after: avoid;
+        }
+
+        .DSLEVIS-cv ul {
+          margin: 2pt 0 6pt 12pt;
+        }
+
+        .DSLEVIS-cv li {
+          margin: 1pt 0;
+          break-inside: avoid;
+        }
+      }
     </style>
   </head>
   <body>
     <main class="DSLEVIS-cv">
-      <a id="DSLEVIS-back-home" class="DSLEVIS-cv__back" href="/">Voltar ao portfolio</a>
+      <a id="DSLEVIS-back-home" class="DSLEVIS-cv__back" href="/">Voltar ao portfólio</a>
 
-      <p class="DSLEVIS-cv__eyebrow">Levi Alves</p>
-      <h1 class="DSLEVIS-cv__name">Design System Architect</h1>
-      <p class="DSLEVIS-cv__role">Design System Architect | Staff Frontend Engineer | UI Platform Specialist</p>
+      <p class="DSLEVIS-cv__eyebrow">Currículo · Resume</p>
+      <h1 class="DSLEVIS-cv__name">Levi Alves</h1>
+      <p class="DSLEVIS-cv__role">Senior Frontend Engineer · Design Systems</p>
 
       <div class="DSLEVIS-cv__meta">
-        <span>Sao Paulo, Brazil</span>
+        <span>São Paulo, Brasil</span>
         <span><a href="mailto:levisfront@gmail.com">levisfront@gmail.com</a> | <a href="tel:+5511933157405">+55 11 93315-7405</a></span>
-        <span>GitHub: <a href="https://github.com/levisdrum" target="_blank" rel="noreferrer">https://github.com/levisdrum</a></span>
         <span>LinkedIn: <a href="https://www.linkedin.com/in/levioliveira" target="_blank" rel="noreferrer">https://www.linkedin.com/in/levioliveira</a></span>
+        <span>GitHub: <a href="https://github.com/levisdrum" target="_blank" rel="noreferrer">https://github.com/levisdrum</a></span>
+        <span>Portfólio: <a href="https://levisdrum.github.io/levialves/" target="_blank" rel="noreferrer">https://levisdrum.github.io/levialves/</a></span>
       </div>
 
       <hr class="DSLEVIS-cv__divider" />
 
       <section aria-labelledby="pt-title">
-        <div class="DSLEVIS-cv__lang"><strong id="pt-title">VERSAO EM PORTUGUES</strong></div>
+        <div class="DSLEVIS-cv__lang"><strong id="pt-title">Versão em português</strong></div>
 
-        <h2>Resumo Profissional</h2>
-        <p>Especialista em Design Systems e Arquitetura Frontend com mais de 15 anos de experiencia na construcao de plataformas de UI escalaveis e produtos digitais enterprise.</p>
-        <p>Atuo na intersecao entre design e engenharia, transformando fundamentos visuais em bibliotecas de componentes reutilizaveis, arquiteturas de tokens e sistemas consistentes utilizados por multiplos produtos e equipes.</p>
-        <p>Experiencia em governanca de Design Systems, design tokens, acessibilidade, documentacao e integracao entre design e desenvolvimento para acelerar entregas com qualidade e consistencia.</p>
+        <h2>Resumo</h2>
+        <p>Engenheiro frontend desde 2012, com foco em Design System desde 2020. Hoje estou na Adapta, no Maestro Web, a plataforma de agentes de IA da empresa. Antes, cuidei do Flora no Grupo Boticário, usado por 26 marcas e produtos e por mais de 3.000 pessoas de engenharia, e trabalhei na criação dos Design Systems da Kenlo e do Banco Carrefour.</p>
+        <p>No dia a dia uso React, TypeScript, Storybook e Playwright. Trabalho perto de design e meço antes de otimizar.</p>
 
-        <h2>Principais Competencias</h2>
+        <h2>Competências</h2>
         <ul>
-          <li>Arquitetura de Design System</li>
-          <li>Arquitetura Frontend</li>
-          <li>Design Tokens</li>
-          <li>Bibliotecas de Componentes</li>
-          <li>Multi-brand Theming</li>
-          <li>Developer Experience (DX)</li>
-          <li>Acessibilidade (WCAG)</li>
-          <li>Plataformas de UI escalaveis</li>
+          <li>Design System: tokens, componentes, documentação e adoção</li>
+          <li>React e TypeScript</li>
+          <li>Performance web (latência de interação, renderização, streaming)</li>
+          <li>Acessibilidade (WCAG AA)</li>
+          <li>Web Components e Flutter</li>
+          <li>Testes com Playwright e Vitest</li>
+          <li>Desenvolvimento com agentes de IA (Claude Code, Codex, MCP)</li>
         </ul>
 
-        <h2>Experiencia Profissional</h2>
+        <h2>Experiência</h2>
 
-        <h3>Grupo Boticario</h3>
-        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer - Design Systems</p>
-        <p>Responsavel pela arquitetura, evolucao e adocao do Design System em escala enterprise para web e mobile.</p>
-        <p><strong>Projetos:</strong> Flora Design System, Flora Tokens, UX Flora Icons, Acessibilidade e governanca.</p>
-        <p><strong>Responsabilidades:</strong></p>
+        <h3>Adapta</h3>
+        <p class="DSLEVIS-cv__muted">Engenheiro Frontend Sênior · ago. 2026 – hoje · remoto</p>
         <ul>
-          <li>Evolucao da arquitetura de tokens para multiplas marcas</li>
-          <li>Desenvolvimento de bibliotecas de componentes reutilizaveis</li>
-          <li>Integracao entre design (Figma) e implementacao tecnica</li>
-          <li>Definicao de padroes de acessibilidade</li>
-          <li>Suporte a adocao do Design System por diferentes squads</li>
-        </ul>
-        <p><strong>Impacto:</strong></p>
-        <ul>
-          <li>Maior consistencia visual entre produtos</li>
-          <li>Aumento de velocidade de desenvolvimento</li>
-          <li>Escalabilidade para multiplas marcas</li>
+          <li>Maestro Web, a plataforma de agentes de IA: construí o novo app web e fiz dele a única interface. Modo Bot, UI generativa no chat e visualizador de arquivos.</li>
+          <li>Conversas longas: latência de interação p75 de cerca de 200 ms para 48 ms num teste local com 400 mensagens e CPU 4x mais lenta. Abrir uma conversa passou de 21 para 17 chamadas de API.</li>
+          <li>Adapta ONE Web: base do Tourmaline, o Design System; separação do novo /chat do frontend legado; digitação p75 de 224 ms para 128 ms em teste local.</li>
+          <li>243 PRs integrados até dezembro de 2026.</li>
         </ul>
 
-        <h3>Livelo</h3>
-        <p class="DSLEVIS-cv__muted">Frontend / Design System Engineer</p>
-        <p>Atuacao na criacao do Prisma Design System para padronizacao da experiencia em jornadas de e-commerce.</p>
-        <p><strong>Impacto:</strong></p>
+        <h3>Grupo Boticário</h3>
+        <p class="DSLEVIS-cv__muted">Engenheiro de Design System Especialista · ago. 2022 – jul. 2026 · remoto</p>
         <ul>
-          <li>Reducao de redundancia de interface</li>
-          <li>Maior consistencia entre squads de produto</li>
-        </ul>
-
-        <h3>Banco Carrefour</h3>
-        <p class="DSLEVIS-cv__muted">Design System Engineer</p>
-        <p>Participacao na evolucao do Annecy Design System com foco em documentacao viva e acessibilidade.</p>
-        <p><strong>Impacto:</strong></p>
-        <ul>
-          <li>Reducao de divergencia visual entre jornadas</li>
-          <li>Melhor integracao entre design e engenharia</li>
+          <li>Flora, o Design System de 26 marcas e produtos, com mais de 3.000 pessoas de engenharia e 120 de design, na web e no mobile (React, Flutter, React Native).</li>
+          <li>Liderei a troca do Stitches e do Radix por soluções internas e escrevi codemods para migrar centenas de repositórios.</li>
+          <li>Criei o DSGB AI Assistant, um assistente de IA interno (MCP) que os times usaram para montar dashboards e MVPs com o Flora em semanas.</li>
+          <li>Métricas de adoção para engenharia e design: 425+ repositórios React usando o Flora.</li>
+          <li>Palestras no Web Summit e no TDC.</li>
         </ul>
 
         <h3>Kenlo</h3>
-        <p class="DSLEVIS-cv__muted">Frontend / Design System Engineer</p>
-        <p>Evolucao do KDLS Design System com biblioteca compartilhada para produtos web e mobile.</p>
-        <p><strong>Impacto:</strong></p>
+        <p class="DSLEVIS-cv__muted">Líder de Design System · ago. 2021 – ago. 2022</p>
         <ul>
-          <li>Maior reuso de componentes</li>
-          <li>Documentacao mais clara para times de produto</li>
+          <li>Criei o KDLS do zero para cinco produtos (CRM, locação, sites, marketplace e BI) e liderei o time de engenharia do Design System, com mais de 20 pessoas de design.</li>
+          <li>Web Components para React, Angular e Vue; Flutter no mobile; tokens com Style Dictionary para web, Flutter, iOS e Android.</li>
         </ul>
 
-        <h3>Wunderman Brasil</h3>
-        <p class="DSLEVIS-cv__muted">Frontend Technical Lead</p>
-        <p>Lideranca tecnica em plataformas digitais enterprise.</p>
-        <p><strong>Responsabilidades:</strong></p>
+        <h3>Banco Carrefour</h3>
+        <p class="DSLEVIS-cv__muted">Engenheiro de Design System · nov. 2020 – ago. 2021</p>
         <ul>
-          <li>Definicao de arquitetura frontend</li>
-          <li>Colaboracao entre design, produto e engenharia</li>
-          <li>Performance e qualidade de software</li>
+          <li>Referência técnica na criação do Annecy, Design System multimarca para mais de 20 produtos digitais e cerca de 1.000 pessoas de engenharia.</li>
+          <li>Com a Meiuca, os primeiros 30 componentes prontos para produção em cerca de um mês e meio. Web Components para Angular e React, WCAG AA em todo componente.</li>
         </ul>
 
-        <h3>MJV Technology & Innovation</h3>
-        <p class="DSLEVIS-cv__muted">Frontend / UX-UI Consultant</p>
-        <p>Participacao em produtos digitais e projetos de inovacao.</p>
+        <h3>Livelo</h3>
+        <p class="DSLEVIS-cv__muted">Desenvolvedor Frontend · fev. 2020 – nov. 2020</p>
+        <p>Contratado direto depois do projeto pela Compasso. Migração do e-commerce para o Oracle Commerce Cloud e começo do Prisma, o Design System da Livelo.</p>
+
+        <h3>Compasso</h3>
+        <p class="DSLEVIS-cv__muted">Desenvolvedor Frontend, depois Especialista · jul. 2018 – fev. 2020</p>
+        <p>E-commerce de pontos da Livelo.</p>
+
+        <h3>Wunderman Thompson</h3>
+        <p class="DSLEVIS-cv__muted">Tech Lead Frontend · mar. 2018 – mai. 2018</p>
+
+        <h3>MJV Technology &amp; Innovation</h3>
+        <p class="DSLEVIS-cv__muted">Desenvolvedor Frontend · out. 2015 – fev. 2018</p>
+
+        <h3>Antes</h3>
+        <p>ID360° New Media, desenvolvedor frontend (jan. 2013 – jun. 2015). M.Thomaz Comunicação, web designer (ago. 2012 – jan. 2013).</p>
+
+        <h2>Idiomas</h2>
+        <ul>
+          <li>Português: nativo</li>
+          <li>Inglês: B1</li>
+        </ul>
       </section>
 
       <hr class="DSLEVIS-cv__divider" />
 
-      <section aria-labelledby="en-title">
-        <div class="DSLEVIS-cv__lang"><strong id="en-title">ENGLISH VERSION</strong></div>
+      <section aria-labelledby="en-title" lang="en">
+        <div class="DSLEVIS-cv__lang"><strong id="en-title">English version</strong></div>
 
-        <h2>Professional Summary</h2>
-        <p>Design System and Frontend Architecture specialist with 15+ years of experience building scalable UI platforms and enterprise digital products.</p>
-        <p>I work at the intersection of design and engineering, transforming visual foundations into reusable component libraries, token architectures, and scalable UI systems used across multiple products and teams.</p>
-        <p>Strong experience in design system governance, accessibility, documentation, and design-to-code workflows.</p>
+        <h2>Summary</h2>
+        <p>Frontend engineer since 2012, focused on Design Systems since 2020. I'm currently at Adapta, working on Maestro Web, the company's AI agents platform. Before that I worked on Flora at Grupo Boticário, used by 26 brands and products and more than 3,000 engineers, and helped create the Design Systems at Kenlo and Banco Carrefour.</p>
+        <p>Day to day I use React, TypeScript, Storybook and Playwright. I work close to design and measure before optimizing.</p>
 
-        <h2>Core Expertise</h2>
+        <h2>Skills</h2>
         <ul>
-          <li>Design System Architecture</li>
-          <li>Frontend Architecture</li>
-          <li>Design Tokens</li>
-          <li>Component Libraries</li>
-          <li>Design System Governance</li>
-          <li>Multi-brand Theming</li>
-          <li>Design-to-Code workflows</li>
-          <li>Developer Experience (DX)</li>
-          <li>Accessibility (WCAG)</li>
-          <li>Scalable UI Platforms</li>
+          <li>Design Systems: tokens, components, docs and adoption</li>
+          <li>React and TypeScript</li>
+          <li>Web performance (interaction latency, rendering, streaming)</li>
+          <li>Accessibility (WCAG AA)</li>
+          <li>Web Components and Flutter</li>
+          <li>Testing with Playwright and Vitest</li>
+          <li>Building with AI agents (Claude Code, Codex, MCP)</li>
         </ul>
 
-        <h2>Professional Experience</h2>
+        <h2>Experience</h2>
 
-        <h3>Grupo Boticario</h3>
-        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer - Design Systems</p>
-        <p>Responsible for the architecture, evolution, and adoption of enterprise-scale Design Systems across web and mobile products.</p>
-        <p><strong>Projects:</strong> Flora Design System, Flora Tokens, UX Flora Icons, Accessibility and governance.</p>
-        <p><strong>Impact:</strong></p>
+        <h3>Adapta</h3>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · Aug 2026 – present · remote</p>
         <ul>
-          <li>Improved UI consistency across multiple products</li>
-          <li>Accelerated development through reusable components</li>
-          <li>Enabled scalable multi-brand UI architecture</li>
+          <li>Maestro Web, the AI agents platform: built the new web app and made it the only UI. Bot Mode, generative UI in the chat and a file viewer.</li>
+          <li>Long conversations: p75 interaction latency from about 200 ms to 48 ms in a local 400-message test with 4x CPU throttling. Opening a conversation went from 21 API calls to 17.</li>
+          <li>Adapta ONE Web: foundation of Tourmaline, the Design System; split the new /chat from the legacy frontend; typing p75 from 224 ms to 128 ms in a local test.</li>
+          <li>243 PRs merged through December 2026.</li>
+        </ul>
+
+        <h3>Grupo Boticário</h3>
+        <p class="DSLEVIS-cv__muted">Specialist Design System Engineer · Aug 2022 – Jul 2026 · remote</p>
+        <ul>
+          <li>Flora, the Design System for 26 brands and products, 3,000+ engineers and 120 designers, on web and mobile (React, Flutter, React Native).</li>
+          <li>Led the move away from Stitches and Radix to in-house solutions and wrote codemods to migrate hundreds of repositories.</li>
+          <li>Built DSGB AI Assistant, an internal AI assistant (MCP) that teams used to build dashboards and MVPs with Flora in weeks.</li>
+          <li>Adoption metrics for engineering and design: 425+ React repositories using Flora.</li>
+          <li>Talks at Web Summit and TDC.</li>
+        </ul>
+
+        <h3>Kenlo</h3>
+        <p class="DSLEVIS-cv__muted">Design System Lead · Aug 2021 – Aug 2022</p>
+        <ul>
+          <li>Built KDLS from scratch for five products (CRM, rentals, websites, marketplace and BI) and led the Design System engineering team, working with 20+ designers.</li>
+          <li>Web Components for React, Angular and Vue; Flutter on mobile; Style Dictionary tokens for web, Flutter, iOS and Android.</li>
+        </ul>
+
+        <h3>Banco Carrefour</h3>
+        <p class="DSLEVIS-cv__muted">Design System Engineer · Nov 2020 – Aug 2021</p>
+        <ul>
+          <li>Technical reference for Annecy, a multi-brand Design System for 20+ digital products and about 1,000 engineers.</li>
+          <li>With Meiuca, the first 30 production-ready components in about six weeks. Web Components for Angular and React, WCAG AA on every component.</li>
         </ul>
 
         <h3>Livelo</h3>
-        <p class="DSLEVIS-cv__muted">Frontend / Design System Engineer</p>
-        <p>Worked on the creation of the Prisma Design System, supporting e-commerce experiences.</p>
+        <p class="DSLEVIS-cv__muted">Frontend Developer · Feb 2020 – Nov 2020</p>
+        <p>Hired directly after the Compasso engagement. Moved the e-commerce to Oracle Commerce Cloud and worked on the early stages of Prisma, Livelo's Design System.</p>
 
-        <h3>Banco Carrefour</h3>
-        <p class="DSLEVIS-cv__muted">Design System Engineer</p>
-        <p>Contributed to the Annecy Design System, focusing on documentation, accessibility, and UI consistency.</p>
+        <h3>Compasso</h3>
+        <p class="DSLEVIS-cv__muted">Frontend Developer, then Specialist · Jul 2018 – Feb 2020</p>
+        <p>Livelo's points e-commerce.</p>
 
-        <h3>Kenlo</h3>
-        <p class="DSLEVIS-cv__muted">Frontend / Design System Engineer</p>
-        <p>Worked on the KDLS Design System, supporting web and mobile product ecosystems.</p>
+        <h3>Wunderman Thompson</h3>
+        <p class="DSLEVIS-cv__muted">Frontend Tech Lead · Mar 2018 – May 2018</p>
 
-        <h3>Wunderman Brasil</h3>
-        <p class="DSLEVIS-cv__muted">Frontend Technical Lead</p>
-        <p>Led frontend architecture initiatives for enterprise digital platforms.</p>
+        <h3>MJV Technology &amp; Innovation</h3>
+        <p class="DSLEVIS-cv__muted">Frontend Developer · Oct 2015 – Feb 2018</p>
 
-        <h3>MJV Technology & Innovation</h3>
-        <p class="DSLEVIS-cv__muted">Frontend / UX-UI Consultant</p>
-        <p>Worked on digital products and innovation projects with multidisciplinary teams.</p>
+        <h3>Earlier</h3>
+        <p>ID360° New Media, frontend developer (Jan 2013 – Jun 2015). M.Thomaz Comunicação, web designer (Aug 2012 – Jan 2013).</p>
 
         <h2>Languages</h2>
         <ul>
-          <li>Portuguese - Native</li>
-          <li>English - B1 to B2</li>
+          <li>Portuguese: native</li>
+          <li>English: B1</li>
         </ul>
       </section>
     </main>

@@ -12,12 +12,11 @@ export const aboutSectionCopy: Record<Locale, AboutSectionCopy> = {
     navLabel: "Sobre",
     aboutTitle: "Sobre mim",
     aboutText:
-      "Atuo na interseção entre design e engenharia para transformar fundamentos visuais em plataformas de UI reutilizáveis, acessíveis e escaláveis.",
+      "Sou engenheiro frontend. Comecei como web designer e, desde 2020, trabalho principalmente com Design System: tokens, componentes, documentação e a parte difícil, que é fazer os times adotarem.",
     personalityTitle: "Personalidade e forma de trabalhar",
     galleryTitle: "Vida além do código",
-    galleryText:
-      "Música, família, amigos e bastidores fazem parte da minha forma de construir colaboração e consistência no trabalho.",
-    focusTitle: "Sistemas de Design: foco atual",
+    galleryText: "Fora do trabalho: bateria, banda, família e amigos.",
+    focusTitle: "Design System: foco atual",
     focusText:
       "Minha atuação prioriza arquitetura de tokens, bibliotecas de componentes, integração com design e adoção transversal por múltiplos produtos.",
     thinkingTitle: "Design System thinking",
@@ -26,27 +25,26 @@ export const aboutSectionCopy: Record<Locale, AboutSectionCopy> = {
     glossaryText:
       "Vocabulário consistente para alinhar design, engenharia e produto com menos ruído e mais velocidade.",
     profileFacts: [
-      "15+ anos em frontend, arquitetura de UI e produtos digitais.",
-      "Foco atual em Design System web e mobile com visão de plataforma.",
-      "Experiência em produtos multi-marca, governança e evolução de componentes.",
-      "Atuação próxima de design, engenharia e produto para acelerar entrega com qualidade."
+      "Frontend desde 2012, com foco em Design System desde 2020.",
+      "Design Systems no Grupo Boticário, na Kenlo e no Banco Carrefour, para web e mobile.",
+      "Hoje na Adapta, no Maestro Web: React, TypeScript, performance e acessibilidade.",
+      "Trabalho perto de design e meço antes de otimizar."
     ],
     personality: [
       "Baterista desde os 13 anos e formado em percussão pelo Instituto Tom Jobim (ULM).",
       "Projetos musicais com John Wayne, Savant Inc, Erik Moraes e Broad and Sharp.",
-      "A música fortalece disciplina, ritmo, escuta ativa e colaboração no dia a dia técnico.",
-      "Liderança mão na massa com foco em acessibilidade, qualidade e impacto real no produto."
+      "Tocar em banda me ensinou disciplina e a ouvir os outros, e isso vale para o trabalho em time.",
+      "Gosto de liderar escrevendo código junto com o time, de olho em acessibilidade e qualidade."
     ]
   },
   en: {
     navLabel: "About",
     aboutTitle: "About me",
     aboutText:
-      "I work at the intersection of design and engineering to turn visual foundations into reusable, accessible, and scalable UI platforms.",
+      "I'm a frontend engineer. I started out as a web designer, and since 2020 most of my work has been Design Systems: tokens, components, docs, and the hard part, getting teams to adopt them.",
     personalityTitle: "Personality and working style",
     galleryTitle: "Life beyond code",
-    galleryText:
-      "Music, family, friends, and backstage moments shape how I build collaboration and consistency at work.",
+    galleryText: "Outside work: drums, bands, family and friends.",
     focusTitle: "Design Systems: current focus",
     focusText:
       "My work prioritizes token architecture, component libraries, design integration, and cross-product adoption.",
@@ -56,16 +54,16 @@ export const aboutSectionCopy: Record<Locale, AboutSectionCopy> = {
     glossaryText:
       "Shared vocabulary to align design, engineering, and product with less friction and faster delivery.",
     profileFacts: [
-      "15+ years in frontend, UI architecture, and digital products.",
-      "Current focus on web and mobile Design Systems with platform thinking.",
-      "Experience in multi-brand products, governance, and component evolution.",
-      "Close collaboration across design, engineering, and product to improve delivery quality."
+      "Frontend since 2012, focused on Design Systems since 2020.",
+      "Design Systems at Grupo Boticário, Kenlo and Banco Carrefour, for web and mobile.",
+      "Now at Adapta, on Maestro Web: React, TypeScript, performance and accessibility.",
+      "I work close to design and measure before optimizing."
     ],
     personality: [
       "Drummer since age 13 and formally trained in percussion at Tom Jobim Institute (ULM).",
       "Music projects with John Wayne, Savant Inc, Erik Moraes, and Broad and Sharp.",
-      "Music practice reinforces discipline, rhythm, active listening, and collaboration in engineering.",
-      "Hands-on technical leadership focused on accessibility, quality, and real product impact."
+      "Playing in bands taught me discipline and how to listen, which carries over to working in a team.",
+      "I like to lead hands-on, writing code with the team, with an eye on accessibility and quality."
     ]
   }
 };
@@ -134,21 +132,21 @@ export const glossary: GlossaryItem[] = [
     }
   },
   {
-    term: "Governança",
+    term: { pt: "Governança", en: "Governance" },
     description: {
       pt: "Modelo de decisão para evolução, depreciação e qualidade do sistema.",
       en: "Decision model for evolution, deprecation, and system quality."
     }
   },
   {
-    term: "Adoção",
+    term: { pt: "Adoção", en: "Adoption" },
     description: {
       pt: "Estratégia para facilitar uso real do Design System pelos times de produto.",
       en: "Strategy to drive real Design System usage across product teams."
     }
   },
   {
-    term: "Acessibilidade",
+    term: { pt: "Acessibilidade", en: "Accessibility" },
     description: {
       pt: "Critérios WCAG como base de qualidade, não como etapa final.",
       en: "WCAG criteria as a quality baseline, not a final checklist."
@@ -169,17 +167,17 @@ export const galleryItems: GalleryItem[] = [
     alt: "Levi tocando bateria em apresentação ao vivo",
     title: { pt: "Palco e energia", en: "Stage energy" },
     caption: {
-      pt: "Bateria ao vivo e performance com foco em presença e precisão.",
-      en: "Live drumming performance focused on presence and precision."
+      pt: "Tocando ao vivo.",
+      en: "Playing live."
     }
   },
   {
     src: "/img/instagram/DMO2586sSKH.jpg",
     alt: "Levi com amigos em viagem internacional",
-    title: { pt: "Conexões e propósito", en: "Connections and purpose" },
+    title: { pt: "Viagens", en: "Travel" },
     caption: {
-      pt: "Momentos com amigos e comunidade em experiências internacionais.",
-      en: "Moments with friends and community during international experiences."
+      pt: "Viagem com amigos.",
+      en: "Traveling with friends."
     }
   },
   {
@@ -187,8 +185,8 @@ export const galleryItems: GalleryItem[] = [
     alt: "Levi com a mãe em momento de lazer",
     title: { pt: "Família", en: "Family" },
     caption: {
-      pt: "Registros de férias e tempo de qualidade com a família.",
-      en: "Holiday memories and quality time with family."
+      pt: "Férias em família.",
+      en: "Vacation with family."
     }
   },
   {
@@ -196,8 +194,8 @@ export const galleryItems: GalleryItem[] = [
     alt: "Levi em celebração com amigos",
     title: { pt: "Amigos", en: "Friends" },
     caption: {
-      pt: "Encontros com amigos e celebrações fora do contexto de trabalho.",
-      en: "Gatherings with friends and celebrations outside work context."
+      pt: "Comemoração com amigos.",
+      en: "Celebrating with friends."
     }
   },
   {
@@ -205,17 +203,17 @@ export const galleryItems: GalleryItem[] = [
     alt: "Levi em celebração de Natal",
     title: { pt: "Datas especiais", en: "Special dates" },
     caption: {
-      pt: "Momentos pessoais que equilibram rotina técnica e vida.",
-      en: "Personal moments that balance technical routine and life."
+      pt: "Natal.",
+      en: "Christmas."
     }
   },
   {
     src: "/img/instagram/CmkoWhVOdYs.jpg",
     alt: "Levi em celebração de fim de ano",
-    title: { pt: "Vida pessoal", en: "Personal life" },
+    title: { pt: "Fim de ano", en: "Year-end" },
     caption: {
-      pt: "Experiências que fortalecem repertório, sensibilidade e colaboração.",
-      en: "Experiences that strengthen repertoire, sensitivity, and collaboration."
+      pt: "Festa de fim de ano.",
+      en: "Year-end celebration."
     }
   },
   {
@@ -223,8 +221,8 @@ export const galleryItems: GalleryItem[] = [
     alt: "Levi tocando bateria com banda",
     title: { pt: "Bastidores de show", en: "Show backstage" },
     caption: {
-      pt: "Acervo histórico de shows e gravações com banda.",
-      en: "Historical archive from concerts and recording sessions."
+      pt: "Fotos antigas de shows e gravações com banda.",
+      en: "Old photos from shows and recording sessions."
     }
   }
 ];

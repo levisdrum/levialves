@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
-import type { Localized, Locale } from "../../types";
+import type { Localized, Locale, MaybeLocalized } from "../../types";
 
 export type CaseStudy = {
   title: string;
   company: string;
   cover: string;
   link: string;
-  highlights: string[];
+  highlights: MaybeLocalized[];
   context: Localized;
   decisions: Localized[];
   impact: Localized[];

@@ -5,8 +5,7 @@ export const casesSectionCopy: Record<Locale, CasesSectionCopy> = {
   pt: {
     navLabel: "Casos",
     casesTitle: "Casos de uso de Design Systems",
-    casesText:
-      "Casos organizados em contexto, decisões técnicas e impacto. Estrutura orientada a arquitetura, sem exposição de código proprietário.",
+    casesText: "Contexto, decisões e resultado dos Design Systems em que trabalhei. Sem código proprietário.",
     labels: {
       decisions: "Decisões",
       impact: "Impacto"
@@ -18,8 +17,7 @@ export const casesSectionCopy: Record<Locale, CasesSectionCopy> = {
   en: {
     navLabel: "Use cases",
     casesTitle: "Design System use cases",
-    casesText:
-      "Cases structured by context, technical decisions, and impact. Architecture-first narrative without exposing private code.",
+    casesText: "Context, decisions and results from the Design Systems I worked on. No proprietary code.",
     labels: {
       decisions: "Decisions",
       impact: "Impact"
@@ -36,29 +34,37 @@ export const caseStudies: CaseStudy[] = [
     company: "Grupo Boticário",
     cover: "/img/projects/flora.png",
     link: "https://medium.com/gbtech/cultivando-design-systems-no-grupo-botic%C3%A1rio-6a6c57dfe137",
-    highlights: ["Tokens", "Governança", "Acessibilidade", "Web + mobile"],
+    highlights: ["Tokens", "Codemods", "MCP", "Web + mobile"],
     context: {
-      pt: "Ambiente multi-produto com necessidade alta de consistência visual, acessibilidade e velocidade de entrega.",
-      en: "Multi-product environment with strong demand for visual consistency, accessibility, and delivery speed."
+      pt: "26 marcas e produtos, mais de 3.000 pessoas de engenharia e 120 de design usando a mesma base, na web e no mobile.",
+      en: "26 brands and products, 3,000+ engineers and 120 designers on the same foundation, across web and mobile."
     },
     decisions: [
       {
-        pt: "Evolução de fundamentos e tokens para suportar cenário multi-marca.",
-        en: "Evolution of foundations and tokens to support a multi-brand setup."
+        pt: "Arquitetura de longo prazo para React, Flutter e React Native.",
+        en: "Long-term architecture for React, Flutter and React Native."
       },
       {
-        pt: "Componentização orientada por acessibilidade e escala de adoção.",
-        en: "Component architecture guided by accessibility and adoption scale."
+        pt: "Troca do Stitches e do Radix por soluções internas, com codemods para migrar centenas de repositórios.",
+        en: "Replaced Stitches and Radix with in-house solutions, with codemods to migrate hundreds of repositories."
+      },
+      {
+        pt: "Modelo de inner source para outros times contribuírem.",
+        en: "Inner source model so other teams could contribute."
       }
     ],
     impact: [
       {
-        pt: "Maior previsibilidade visual entre produtos e jornadas.",
-        en: "Higher visual predictability across products and journeys."
+        pt: "425+ repositórios React usando o Flora.",
+        en: "425+ React repositories using Flora."
       },
       {
-        pt: "Melhor alinhamento entre design, engenharia e produto.",
-        en: "Better alignment between design, engineering, and product."
+        pt: "Assistente de IA interno (MCP) para montar dashboards e MVPs com o Flora em semanas, não meses.",
+        en: "An internal AI assistant (MCP) for building dashboards and MVPs with Flora in weeks, not months."
+      },
+      {
+        pt: "Palestras no Web Summit e no TDC sobre estratégia e ROI de Design System.",
+        en: "Talks at Web Summit and TDC on Design System strategy and ROI."
       }
     ]
   },
@@ -67,7 +73,12 @@ export const caseStudies: CaseStudy[] = [
     company: "Livelo",
     cover: "/img/projects/prisma.png",
     link: "https://designsystem.livelo.com.br/",
-    highlights: ["Governança", "Documentação", "E-commerce", "Adoção"],
+    highlights: [
+      { pt: "Governança", en: "Governance" },
+      { pt: "Documentação", en: "Documentation" },
+      "E-commerce",
+      { pt: "Adoção", en: "Adoption" }
+    ],
     context: {
       pt: "Construção de base única para reduzir redundância de UI em ecossistema de produto complexo.",
       en: "Creation of a shared foundation to reduce UI redundancy in a complex product ecosystem."
@@ -98,29 +109,29 @@ export const caseStudies: CaseStudy[] = [
     company: "Banco Carrefour",
     cover: "/img/projects/annecy.png",
     link: "https://www.awards.zeroheight.com/voting/a11y-bc",
-    highlights: ["Zeroheight", "Lit", "Sass", "Acessibilidade"],
+    highlights: ["Web Components", "Zeroheight", "WCAG AA", { pt: "Multimarca", en: "Multi-brand" }],
     context: {
-      pt: "Operação de Design System voltada a documentação viva, consistência visual e qualidade contínua em fluxos financeiros e de atendimento.",
-      en: "Design System operations focused on living documentation, visual consistency, and continuous quality across financial and support flows."
+      pt: "Design System multimarca para o Banco Carrefour e outros produtos do grupo, como o Atacadão: mais de 20 produtos digitais e cerca de 1.000 pessoas de engenharia.",
+      en: "Multi-brand Design System for Banco Carrefour and other Carrefour products such as Atacadão: 20+ digital products and about 1,000 engineers."
     },
     decisions: [
       {
-        pt: "Estruturação de documentação navegável para aproximar guidelines e implementação.",
-        en: "Structured navigable documentation to bring guidelines and implementation closer."
+        pt: "Web Components para atender times de Angular e React.",
+        en: "Web Components so both Angular and React teams could use it."
       },
       {
-        pt: "Base de componentes e práticas com foco em acessibilidade e manutenção.",
-        en: "Component foundations and practices focused on accessibility and maintainability."
+        pt: "WCAG AA como requisito de todo componente.",
+        en: "WCAG AA as the baseline for every component."
       }
     ],
     impact: [
       {
-        pt: "Redução de divergência visual entre jornadas do banco.",
-        en: "Reduced visual divergence across bank journeys."
+        pt: "Primeiros 30 componentes prontos para produção em cerca de um mês e meio, com a Meiuca.",
+        en: "First 30 production-ready components in about six weeks, with Meiuca."
       },
       {
-        pt: "Alinhamento mais claro entre design, conteúdo e engenharia.",
-        en: "Clearer alignment between design, content, and engineering."
+        pt: "Métricas de adoção, versões em uso e consumo de componentes por repositório.",
+        en: "Metrics for adoption, versions in use and component usage per repository."
       }
     ]
   },
@@ -129,29 +140,29 @@ export const caseStudies: CaseStudy[] = [
     company: "Kenlo",
     cover: "/img/projects/kenlo.png",
     link: "https://www.behance.net/gallery/173815939/Kenlo-Design-System",
-    highlights: ["Zeroheight", "Lit", "Sass", "Flutter"],
+    highlights: ["Web Components", "Style Dictionary", "Flutter", "Zeroheight"],
     context: {
-      pt: "Sistema orientado a padronização de produtos web e mobile, com biblioteca compartilhada e documentação para apoiar múltiplas frentes do negócio.",
-      en: "System focused on standardizing web and mobile products with a shared library and documentation supporting multiple business streams."
+      pt: "Design System criado do zero para os cinco produtos da Kenlo: CRM, locação, sites, marketplace e BI.",
+      en: "Design System built from scratch for Kenlo's five products: CRM, rentals, websites, marketplace and BI."
     },
     decisions: [
       {
-        pt: "Organização de componentes e guidelines para uso consistente entre times.",
-        en: "Organized components and guidelines for consistent usage across teams."
+        pt: "Web Components para atender React, Angular e Vue com a mesma biblioteca.",
+        en: "Web Components so React, Angular and Vue apps could share one library."
       },
       {
-        pt: "Extensão da base para cenários web e Flutter sem perder coerência visual.",
-        en: "Extended the foundation to web and Flutter scenarios without losing visual coherence."
+        pt: "Tokens no Style Dictionary distribuídos para web, Flutter, iOS e Android.",
+        en: "Tokens in Style Dictionary, shipped to web, Flutter, iOS and Android."
       }
     ],
     impact: [
       {
-        pt: "Maior reuso de interface em produtos distintos do ecossistema Kenlo.",
-        en: "Higher interface reuse across distinct products in the Kenlo ecosystem."
+        pt: "Biblioteca Flutter que acelerou a entrega do app da Kenlo.",
+        en: "A Flutter library that sped up delivery of the Kenlo app."
       },
       {
-        pt: "Documentação mais acionável para design e desenvolvimento.",
-        en: "More actionable documentation for design and engineering."
+        pt: "Time de engenharia de Design System trabalhando com mais de 20 pessoas de design.",
+        en: "A Design System engineering team working with 20+ designers."
       }
     ]
   }

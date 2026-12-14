@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
-import type { Localized, Locale } from "../../types";
+import type { Localized, Locale, MaybeLocalized } from "../../types";
 
 export type CareerEntry = {
   company: string;
   period: Localized;
+  title: Localized;
   role: Localized;
-  projects: string[];
+  projects: MaybeLocalized[];
   technologies: string[];
 };
 

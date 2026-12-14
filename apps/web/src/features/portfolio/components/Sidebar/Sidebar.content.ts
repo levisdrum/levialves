@@ -3,11 +3,11 @@ import type { SidebarCopy, SidebarSocialLink } from "./Sidebar.types";
 
 export const sidebarCopy: Record<Locale, SidebarCopy> = {
   pt: {
-    role: "Design System Architect",
+    role: "Engenheiro Frontend Sênior · Design Systems",
     heroDateLabel: "Atualizado em",
-    heroTitle: "Arquitetura de Design System para escalar produto, time e qualidade.",
+    heroTitle: "Frontend desde 2012. Design System desde 2020.",
     heroLead:
-      "Mais de 15 anos em frontend, com foco atual em Design System enterprise: tokens, componentes, documentação, adoção e governança em escala.",
+      "Hoje estou na Adapta, no Maestro Web. Antes, cuidei do Flora no Grupo Boticário (26 marcas, mais de 3.000 pessoas de engenharia) e trabalhei na criação dos Design Systems da Kenlo e do Banco Carrefour.",
     nav: {
       about: "Sobre",
       technology: "Tecnologias",
@@ -16,15 +16,15 @@ export const sidebarCopy: Record<Locale, SidebarCopy> = {
       contact: "Contato"
     },
     ctas: {
-      cv: "Curriculo"
+      cv: "Currículo"
     }
   },
   en: {
-    role: "Design System Architect",
+    role: "Senior Frontend Engineer · Design Systems",
     heroDateLabel: "Updated on",
-    heroTitle: "Design System architecture to scale product, teams, and quality.",
+    heroTitle: "Frontend since 2012. Design Systems since 2020.",
     heroLead:
-      "15+ years in frontend engineering, now focused on enterprise Design Systems: tokens, components, documentation, adoption, and governance at scale.",
+      "Now at Adapta, working on Maestro Web. Before that I worked on Flora at Grupo Boticário (26 brands, 3,000+ engineers) and helped create the Design Systems at Kenlo and Banco Carrefour.",
     nav: {
       about: "About",
       technology: "Technology",
