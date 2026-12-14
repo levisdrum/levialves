@@ -8,6 +8,7 @@ import {
 } from "./AboutSection.content";
 import type { AboutSectionProps } from "./AboutSection.types";
 import { withBasePath } from "../../asset-path";
+import { localize } from "../../localize";
 import "./AboutSection.css";
 
 export function AboutSection({ locale, style }: AboutSectionProps) {
@@ -68,8 +69,8 @@ export function AboutSection({ locale, style }: AboutSectionProps) {
         <p>{copy.glossaryText}</p>
         <dl className="DSLEVIS-about__glossary">
           {glossary.map((item) => (
-            <div key={item.term}>
-              <dt>{item.term}</dt>
+            <div key={localize(item.term, "en")}>
+              <dt>{localize(item.term, locale)}</dt>
               <dd>{item.description[locale]}</dd>
             </div>
           ))}

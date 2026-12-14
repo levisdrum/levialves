@@ -3,6 +3,7 @@ import { Button } from "@levi/ui";
 import { caseStudies, casesSectionCopy } from "./CasesSection.content";
 import type { CasesSectionProps } from "./CasesSection.types";
 import { withBasePath } from "../../asset-path";
+import { localize } from "../../localize";
 import "./CasesSection.css";
 
 export function CasesSection({ locale, style }: CasesSectionProps) {
@@ -32,9 +33,10 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
               </div>
 
               <ul className="DSLEVIS-cases__highlights">
-                {item.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
+                {item.highlights.map((highlight) => {
+                  const label = localize(highlight, locale);
+                  return <li key={label}>{label}</li>;
+                })}
               </ul>
 
               <div className="DSLEVIS-cases__columns">

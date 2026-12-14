@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Localized, Locale } from "../../types";
+import type { Localized, Locale, MaybeLocalized } from "../../types";
 
 export type FocusPillar = {
   title: Localized;
@@ -12,7 +12,7 @@ export type ThinkingCard = {
 };
 
 export type GlossaryItem = {
-  term: string;
+  term: MaybeLocalized;
   description: Localized;
 };
 

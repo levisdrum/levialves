@@ -16,5 +16,8 @@ const resolveBasePath = () => {
 
 export default defineConfig({
   plugins: [react()],
-  base: resolveBasePath()
+  base: resolveBasePath(),
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString())
+  }
 });

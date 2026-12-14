@@ -5,14 +5,14 @@ export const experienceSectionCopy: Record<Locale, ExperienceSectionCopy> = {
   pt: {
     navLabel: "Experiência",
     careerTitle: "Empresas e projetos",
-    careerText: "Experiências profissionais, produtos e stacks que marcaram minha atuação em frontend e Design Systems.",
+    careerText: "Da mais recente para a mais antiga.",
     projectsLabel: "Projetos e contextos",
     technologiesLabel: "Tecnologias e práticas"
   },
   en: {
     navLabel: "Experience",
     careerTitle: "Companies and projects",
-    careerText: "Professional experiences, product contexts, and stacks that shaped my work in frontend and Design Systems.",
+    careerText: "Most recent first.",
     projectsLabel: "Projects and contexts",
     technologiesLabel: "Technologies and practices"
   }
@@ -20,63 +20,109 @@ export const experienceSectionCopy: Record<Locale, ExperienceSectionCopy> = {
 
 export const careerJourney: CareerEntry[] = [
   {
+    company: "Adapta",
+    period: { pt: "2026 – hoje", en: "2026 – present" },
+    title: { pt: "Engenheiro Frontend Sênior", en: "Senior Frontend Engineer" },
+    role: {
+      pt: "Frontend do Maestro Web, a plataforma de agentes de IA da Adapta, e antes do chat do Adapta ONE. Montei a base do Tourmaline, o Design System, e cuido de performance: num teste local com 400 mensagens, a resposta a cliques e teclas caiu de uns 200 ms para 48 ms.",
+      en: "Frontend for Maestro Web, Adapta's AI agents platform, and before that the Adapta ONE chat. I built the foundation of Tourmaline, the Design System, and work a lot on performance: in a local test with 400 messages, response to clicks and key presses dropped from about 200 ms to 48 ms."
+    },
+    projects: [
+      "Maestro Web",
+      "Adapta ONE",
+      "Tourmaline Design System",
+      { pt: "Modo Bot", en: "Bot Mode" },
+      { pt: "UI generativa", en: "Generative UI" }
+    ],
+    technologies: ["React", "TypeScript", "Next.js", "Vite", "Storybook", "Playwright", "Claude Code", "Codex"]
+  },
+  {
     company: "Grupo Boticário",
-    period: { pt: "Atual", en: "Current" },
+    period: { pt: "2022 – 2026", en: "2022 – 2026" },
+    title: { pt: "Engenheiro de Design System Especialista", en: "Specialist Design System Engineer" },
     role: {
-      pt: "Senior Frontend Engineer focado na arquitetura, evolução e adoção de Design Systems web e mobile em escala enterprise.",
-      en: "Senior Frontend Engineer focused on the architecture, evolution, and adoption of enterprise Design Systems across web and mobile."
+      pt: "Cuidei do Flora, o Design System usado por 26 marcas e produtos e por mais de 3.000 pessoas de engenharia, na web e no mobile. Escrevi codemods para migrar centenas de repositórios, liderei a troca do Stitches e do Radix por soluções internas e criei um assistente de IA interno (MCP) para os times montarem telas com o Flora.",
+      en: "I worked on Flora, the Design System used by 26 brands and products and more than 3,000 engineers, on web and mobile. I wrote codemods to migrate hundreds of repositories, led the move away from Stitches and Radix to in-house solutions, and built an internal AI assistant (MCP) that teams used to build screens with Flora."
     },
-    projects: ["Flora Design System", "Flora Tokens", "UX Flora Icons", "Acessibilidade e governança"],
-    technologies: ["React", "TypeScript", "Storybook", "Design Tokens", "Figma", "Stitches", "Flutter", "WCAG", "GitHub Actions"]
-  },
-  {
-    company: "Livelo",
-    period: { pt: "Projeto", en: "Project" },
-    role: {
-      pt: "Atuação na criação do Prisma Design System e em jornadas de e-commerce com foco em padronização, governança e consistência de interface.",
-      en: "Worked on the Prisma Design System and e-commerce journeys focused on standardization, governance, and interface consistency."
-    },
-    projects: ["Prisma Design System", "Compre com pontos", "Compre com dinheiro", "Documentação e adoção"],
-    technologies: ["React", "Knockout.js", "Sass", "Design Tokens", "Documentation", "Governance", "HTML", "JavaScript"]
-  },
-  {
-    company: "Banco Carrefour",
-    period: { pt: "Projeto", en: "Project" },
-    role: {
-      pt: "Atuação em operação de Design System com foco em documentação viva, acessibilidade, padronização e suporte à evolução do Annecy em diferentes fluxos do banco.",
-      en: "Worked on Design System operations focused on living documentation, accessibility, standardization, and Annecy evolution across multiple banking flows."
-    },
-    projects: ["Annecy Design System", "Guidelines", "Documentação viva", "Integração design-dev"],
-    technologies: ["HTML", "Zeroheight", "Lit", "Sass", "Design Tokens", "Accessibility", "Component Library"]
+    projects: [
+      "Flora Design System",
+      "Flora Tokens",
+      "UX Flora Icons",
+      "DSGB AI Assistant",
+      { pt: "Codemods de migração", en: "Migration codemods" }
+    ],
+    technologies: ["React", "TypeScript", "Flutter", "React Native", "Storybook", "Design Tokens", "Figma", "WCAG", "GitHub Actions"]
   },
   {
     company: "Kenlo",
-    period: { pt: "Projeto", en: "Project" },
+    period: { pt: "2021 – 2022", en: "2021 – 2022" },
+    title: { pt: "Líder de Design System", en: "Design System Lead" },
     role: {
-      pt: "Contribuição na evolução do KDLS com biblioteca de componentes, documentação e base compartilhada para produtos web e mobile do ecossistema imobiliário.",
-      en: "Contributed to KDLS evolution with component libraries, documentation, and shared foundations for web and mobile products in the real estate ecosystem."
+      pt: "Criei o KDLS do zero para os cinco produtos da Kenlo (CRM, locação, sites, marketplace e BI) e liderei o time de engenharia do Design System, junto com mais de 20 pessoas de design. Web Components para atender React, Angular e Vue, Flutter no mobile e tokens no Style Dictionary para web, Flutter, iOS e Android.",
+      en: "I built KDLS from scratch for Kenlo's five products (CRM, rentals, websites, marketplace and BI) and led the Design System engineering team, working with 20+ designers. Web Components so React, Angular and Vue apps could share it, Flutter on mobile, and Style Dictionary shipping tokens to web, Flutter, iOS and Android."
     },
-    projects: ["KDLS Design System", "Biblioteca multicanal", "Guidelines", "Suporte web e Flutter"],
-    technologies: ["HTML", "Zeroheight", "Lit", "Sass", "Flutter", "Documentation", "Component Library"]
+    projects: ["KDLS Design System", { pt: "Biblioteca Flutter", en: "Flutter library" }, "Style Dictionary", "Guidelines"],
+    technologies: ["Web Components", "Lit", "Flutter", "TypeScript", "Sass", "Zeroheight"]
   },
   {
-    company: "Wunderman Brasil",
-    period: { pt: "Liderança técnica", en: "Technical leadership" },
+    company: "Banco Carrefour",
+    period: { pt: "2020 – 2021", en: "2020 – 2021" },
+    title: { pt: "Engenheiro de Design System", en: "Design System Engineer" },
     role: {
-      pt: "Liderança técnica em plataformas digitais enterprise, conectando arquitetura frontend, performance e colaboração entre times multidisciplinares.",
-      en: "Technical leadership for enterprise digital platforms, connecting frontend architecture, performance, and multidisciplinary collaboration."
+      pt: "Fui referência técnica na criação do Annecy, o Design System multimarca do Banco Carrefour e de outros produtos do grupo, como o Atacadão. Com a Meiuca, entregamos os primeiros 30 componentes prontos para produção em cerca de um mês e meio, em Web Components para atender times de Angular e React.",
+      en: "I was the technical reference for Annecy, the multi-brand Design System for Banco Carrefour and other Carrefour products such as Atacadão. With Meiuca, we shipped the first 30 production-ready components in about six weeks, built as Web Components so both Angular and React teams could use them."
     },
-    projects: ["Arquitetura frontend", "Qualidade e performance", "Times multidisciplinares", "Projetos institucionais e campanhas"],
+    projects: [
+      "Annecy Design System",
+      { pt: "Métricas de adoção", en: "Adoption metrics" },
+      { pt: "Documentação no Zeroheight", en: "Zeroheight docs" },
+      "WCAG AA"
+    ],
+    technologies: ["Web Components", "Lit", "Angular", "React", "Sass", "Storybook", "Zeroheight", "Figma"]
+  },
+  {
+    company: "Livelo",
+    period: { pt: "2018 – 2020", en: "2018 – 2020" },
+    title: { pt: "Desenvolvedor Frontend", en: "Frontend Developer" },
+    role: {
+      pt: "Primeiro pela Compasso e depois contratado direto pela Livelo, trabalhei no e-commerce de pontos e na migração para o Oracle Commerce Cloud. Participei do começo do Prisma, o Design System da Livelo.",
+      en: "First through Compasso, then hired directly by Livelo, I worked on the points e-commerce and its move to Oracle Commerce Cloud. I was part of the early work on Prisma, Livelo's Design System."
+    },
+    projects: [
+      "Prisma Design System",
+      { pt: "Compre com pontos", en: "Pay with points" },
+      { pt: "Compre com dinheiro", en: "Pay with cash" },
+      "Oracle Commerce Cloud"
+    ],
+    technologies: ["React", "Knockout.js", "Sass", "Design Tokens", "HTML", "JavaScript"]
+  },
+  {
+    company: "Wunderman Thompson",
+    period: { pt: "2018", en: "2018" },
+    title: { pt: "Tech Lead Frontend", en: "Frontend Tech Lead" },
+    role: {
+      pt: "Liderança técnica de frontend em projetos digitais de clientes da agência, com atenção a arquitetura e performance.",
+      en: "Frontend tech lead on client projects at the agency, with a focus on architecture and performance."
+    },
+    projects: [
+      { pt: "Sites institucionais e campanhas", en: "Corporate sites and campaigns" },
+      { pt: "Arquitetura frontend", en: "Frontend architecture" }
+    ],
     technologies: ["React", "Angular", "Node.js", "Webpack", "Sass", "JavaScript", "SEO", "Responsive Design"]
   },
   {
     company: "MJV Technology & Innovation",
-    period: { pt: "Consultoria", en: "Consulting" },
+    period: { pt: "2015 – 2018", en: "2015 – 2018" },
+    title: { pt: "Desenvolvedor Frontend", en: "Frontend Developer" },
     role: {
-      pt: "Atuação em produtos digitais, prototipação e experiências de inovação com interface e implementação frontend.",
-      en: "Worked on digital products, prototyping, and innovation experiences with interface design and frontend implementation."
+      pt: "Frontend de produtos digitais e protótipos de alta fidelidade nos projetos de inovação da consultoria.",
+      en: "Frontend for digital products and high-fidelity prototypes in the consultancy's innovation projects."
     },
-    projects: ["Produtos digitais", "Protótipos de alta fidelidade", "Experiências de inovação"],
+    projects: [
+      { pt: "Produtos digitais", en: "Digital products" },
+      { pt: "Protótipos de alta fidelidade", en: "High-fidelity prototypes" },
+      { pt: "Projetos de inovação", en: "Innovation projects" }
+    ],
     technologies: ["HTML", "CSS", "JavaScript", "UX", "UI", "Prototyping"]
   }
 ];

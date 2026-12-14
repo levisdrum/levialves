@@ -43,6 +43,12 @@
   line-height: 1.55;
 }
 
+.DSLEVIS-experience__content .DSLEVIS-experience__title {
+  margin-top: 0.2rem;
+  color: var(--DSLEVIS-color-foreground);
+  font-size: 0.86rem;
+}
+
 .DSLEVIS-experience__group {
   margin-top: 0.7rem;
 }

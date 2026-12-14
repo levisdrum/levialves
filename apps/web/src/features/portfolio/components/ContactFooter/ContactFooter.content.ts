@@ -4,17 +4,15 @@ import type { ContactFooterCopy } from "./ContactFooter.types";
 export const contactFooterCopy: Record<Locale, ContactFooterCopy> = {
   pt: {
     navLabel: "Contato",
-    footerTitle: "Vamos construir algo sólido em Design Systems",
-    footerText:
-      "Disponível para conversar sobre arquitetura de Design System, governança, acessibilidade e evolução de bibliotecas de componentes.",
+    footerTitle: "Vamos conversar",
+    footerText: "Para falar de Design System, frontend ou performance, o e-mail é o melhor caminho.",
     emailLabel: "E-mail",
     phoneLabel: "Celular"
   },
   en: {
     navLabel: "Contact",
-    footerTitle: "Let’s build solid Design Systems",
-    footerText:
-      "Open to discussions about Design System architecture, governance, accessibility, and component library evolution.",
+    footerTitle: "Get in touch",
+    footerText: "For Design Systems, frontend or performance, email is the best way to reach me.",
     emailLabel: "E-mail",
     phoneLabel: "Phone"
   }

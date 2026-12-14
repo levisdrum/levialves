@@ -5,14 +5,12 @@ export const technologySectionCopy: Record<Locale, TechnologySectionCopy> = {
   pt: {
     navLabel: "Tecnologias",
     title: "Base técnica e stack que eu uso",
-    text:
-      "Conjunto de tecnologias e práticas que sustentam minha atuação em arquitetura frontend, Design Systems, documentação e qualidade de engenharia."
+    text: "O que uso no dia a dia e o que já usei em projetos anteriores."
   },
   en: {
     navLabel: "Technology",
     title: "Technical foundation and stack I use",
-    text:
-      "Technologies and practices that support my work across frontend architecture, Design Systems, documentation, and engineering quality."
+    text: "What I use day to day, and what I've used on past projects."
   }
 };
 
@@ -24,7 +22,7 @@ export const technologyGroups: TechnologyGroup[] = [
       pt: "Arquitetura de tokens, bibliotecas de componentes, documentação viva e governança.",
       en: "Token architecture, component libraries, living documentation, and governance."
     },
-    items: ["Design Tokens", "Storybook", "Figma", "Zeroheight", "Accessibility", "WCAG", "Governance", "Documentation"]
+    items: ["Design Tokens", "Style Dictionary", "Storybook", "Figma", "Zeroheight", "Accessibility", "WCAG", "Governance", "Documentation"]
   },
   {
     id: "frontend",
@@ -33,7 +31,7 @@ export const technologyGroups: TechnologyGroup[] = [
       pt: "Stack principal para produto digital, interfaces escaláveis e componentização.",
       en: "Primary stack for digital products, scalable interfaces, and component architecture."
     },
-    items: ["HTML5", "CSS", "Sass", "JavaScript", "TypeScript", "React", "Vue", "Lit", "Stencil", "Angular"]
+    items: ["HTML5", "CSS", "Sass", "JavaScript", "TypeScript", "React", "Next.js", "Vue", "Angular", "Web Components", "Lit", "Stencil"]
   },
   {
     id: "mobile",
@@ -51,7 +49,7 @@ export const technologyGroups: TechnologyGroup[] = [
       pt: "Ferramentas de build, automação, versionamento e fluxos de entrega contínua.",
       en: "Build, automation, versioning, and continuous delivery tooling."
     },
-    items: ["Vite", "Vitest", "Jest Axe", "Webpack", "Gulp", "Node.js", "Git", "GitHub Actions", "JFrog", "NVM", "FVM"]
+    items: ["Vite", "Vitest", "Playwright", "Jest Axe", "Webpack", "Gulp", "Node.js", "Git", "GitHub Actions", "JFrog", "NVM", "FVM", "Claude Code", "Codex", "MCP"]
   },
   {
     id: "legacy",
