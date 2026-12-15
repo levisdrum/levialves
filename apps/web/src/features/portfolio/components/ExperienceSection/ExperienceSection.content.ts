@@ -24,12 +24,13 @@ export const careerJourney: CareerEntry[] = [
     period: { pt: "2026 – hoje", en: "2026 – present" },
     title: { pt: "Engenheiro Frontend Sênior", en: "Senior Frontend Engineer" },
     role: {
-      pt: "Frontend do Maestro Web, a plataforma de agentes de IA da Adapta, e antes do chat do Adapta ONE. Montei a base do Tourmaline, o Design System, e cuido de performance: num teste local com 400 mensagens, a resposta a cliques e teclas caiu de uns 200 ms para 48 ms.",
-      en: "Frontend for Maestro Web, Adapta's AI agents platform, and before that the Adapta ONE chat. I built the foundation of Tourmaline, the Design System, and work a lot on performance: in a local test with 400 messages, response to clicks and key presses dropped from about 200 ms to 48 ms."
+      pt: "Frontend do Maestro Web, a plataforma de agentes de IA da Adapta, e antes do chat do Adapta ONE, onde criei o motor de apresentações que substituiu a API paga do Gamma por geração própria com IA e baixou o custo de cada apresentação. Montei a base do Tourmaline, o Design System, e cuido de performance: num teste local com 400 mensagens, a resposta a cliques e teclas caiu de uns 200 ms para 48 ms.",
+      en: "Frontend for Maestro Web, Adapta's AI agents platform, and before that the Adapta ONE chat, where I built the presentation engine that replaced the paid Gamma API with in-house AI generation and lowered the cost of each deck. I laid the foundation of Tourmaline, the Design System, and work a lot on performance: in a local test with 400 messages, response to clicks and key presses dropped from about 200 ms to 48 ms."
     },
     projects: [
       "Maestro Web",
       "Adapta ONE",
+      { pt: "Motor de apresentações", en: "Presentation engine" },
       "Tourmaline Design System",
       { pt: "Modo Bot", en: "Bot Mode" },
       { pt: "UI generativa", en: "Generative UI" }
