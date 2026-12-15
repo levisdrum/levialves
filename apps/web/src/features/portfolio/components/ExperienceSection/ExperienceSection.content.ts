@@ -58,7 +58,7 @@ export const careerJourney: CareerEntry[] = [
     period: { pt: "2021 – 2022", en: "2021 – 2022" },
     title: { pt: "Líder de Design System", en: "Design System Lead" },
     role: {
-      pt: "Criei o KDLS do zero para os cinco produtos da Kenlo (CRM, locação, sites, marketplace e BI) e liderei o time de engenharia do Design System, junto com mais de 20 pessoas de design. Web Components para atender React, Angular e Vue, Flutter no mobile e tokens no Style Dictionary para web, Flutter, iOS e Android.",
+      pt: "Criei o KDLS do zero para os cinco produtos da Kenlo (CRM, locação, sites, marketplace e BI) e liderei o time de engenharia do Design System, trabalhando com mais de 20 pessoas de design. Web Components para atender React, Angular e Vue, Flutter no mobile e tokens no Style Dictionary para web, Flutter, iOS e Android.",
       en: "I built KDLS from scratch for Kenlo's five products (CRM, rentals, websites, marketplace and BI) and led the Design System engineering team, working with 20+ designers. Web Components so React, Angular and Vue apps could share it, Flutter on mobile, and Style Dictionary shipping tokens to web, Flutter, iOS and Android."
     },
     projects: ["KDLS Design System", { pt: "Biblioteca Flutter", en: "Flutter library" }, "Style Dictionary", "Guidelines"],
