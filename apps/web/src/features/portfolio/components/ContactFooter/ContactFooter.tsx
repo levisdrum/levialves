@@ -7,8 +7,13 @@ import "./ContactFooter.css";
 export function ContactFooter({ locale }: ContactFooterProps) {
   const copy = contactFooterCopy[locale];
   return (
-    <footer id="contact" className="DSLEVIS-section DSLEVIS-footer">
-      <h2 className="DSLEVIS-section__title">{copy.footerTitle}</h2>
+    <footer id="contact" className="DSLEVIS-footer">
+      <h2>
+        {copy.footerTitle}
+        <svg className="DSLEVIS-footer__mark" viewBox="-50 -50 100 100" aria-hidden="true">
+          <path d="M0 -44V44M-44 0H44M-31 -31L31 31M-31 31L31 -31" stroke="currentColor" strokeWidth="12" />
+        </svg>
+      </h2>
       <a className="DSLEVIS-footer__mail" href={`mailto:${contactLinks.email}`}>
         {contactLinks.email} <ArrowUpRight aria-hidden="true" />
       </a>

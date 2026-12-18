@@ -1,34 +1,71 @@
 .DSLEVIS-footer {
-  border: none;
-  width: 100%;
-  border-radius: clamp(1.4rem, 2.5vw, 3rem);
-  padding: clamp(1.25rem, 4vw, 5rem);
-  margin-bottom: 1.5rem;
+  container-type: inline-size;
+  padding-block: clamp(2.5rem, 5vw, 6rem) clamp(1rem, 2vw, 2rem);
   background: var(--DSLEVIS-orange);
+  /* Extend the ink past the page gutters without widening the scroll area. */
+  border-image: linear-gradient(var(--DSLEVIS-orange) 0 0) 0 fill / 0 / 0 100vw;
   color: #181713;
-  --DSLEVIS-color-focus-ring: #181713;
+  --DSLEVIS-color-focus-ring: currentColor;
 }
-.DSLEVIS-footer .DSLEVIS-section__title {
-  margin: 0 0 1.4rem;
-  font-size: clamp(3.5rem, 9.6vw, 11.5rem);
+
+.DSLEVIS-footer h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  margin-inline-start: -.04em;
+  font-size: 9.6cqw;
+  font-weight: 800;
+  line-height: .94;
   letter-spacing: -.025em;
 }
-.DSLEVIS-footer a { text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
-.DSLEVIS-footer a:hover { text-decoration: underline; }
-.DSLEVIS-footer__mail { font-size: clamp(1.1rem, 2.6vw, 3rem); letter-spacing: -.035em; font-weight: 700; }
+
+.DSLEVIS-footer h2:lang(en) { font-size: 16cqw; }
+.DSLEVIS-footer__mark { flex: none; width: 15cqw; rotate: 13deg; }
+
+.DSLEVIS-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.DSLEVIS-footer a:is(:hover, :focus-visible),
+.DSLEVIS-footer .DSLEVIS-footer__mail { text-decoration: underline; text-decoration-thickness: .06em; }
+
+.DSLEVIS-footer__mail {
+  margin-block-start: clamp(.85rem, 1.75cqw, 2rem);
+  font-size: clamp(1.125rem, 2.8cqw, 2.75rem);
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+
+.DSLEVIS-footer__mail svg { width: 1em; height: 1em; }
 .DSLEVIS-footer__row {
-  margin-top: 2.75rem;
   display: flex;
   flex-wrap: wrap;
-  gap: .2rem 1.6rem;
-  font-size: .92rem;
+  column-gap: clamp(1rem, 3cqw, 3rem);
+  margin-block-start: clamp(1.5rem, 5cqw, 5rem);
+  padding-block-start: 1rem;
+  border-top: 1px solid #18171366;
+  font-size: clamp(.9rem, 1.2cqw, 1.1rem);
   font-weight: 700;
-  border-top: 1px solid #18171355;
-  padding-top: 1rem;
 }
-.DSLEVIS-footer__row a:last-child { margin-left: auto; }
-@media (max-width: 600px) {
-  .DSLEVIS-footer__row { margin-top: 1.4rem; }
-  .DSLEVIS-footer__row a:first-child { width: 100%; }
+
+.DSLEVIS-footer__row a:last-child { margin-inline-start: auto; }
+
+@container (width < 38rem) {
+  .DSLEVIS-footer h2 { font-size: 15.4cqw; }
+  .DSLEVIS-footer__row a:first-child { flex-basis: 100%; }
+}
+
+@container (width < 25rem) {
+  .DSLEVIS-footer__row { justify-content: space-between; }
   .DSLEVIS-footer__row a:last-child { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .DSLEVIS-footer__mark { transition: rotate .4s cubic-bezier(.2,.75,.2,1); }
+  .DSLEVIS-footer:has(.DSLEVIS-footer__mail:is(:hover, :focus-visible)) .DSLEVIS-footer__mark { rotate: 45deg; }
 }

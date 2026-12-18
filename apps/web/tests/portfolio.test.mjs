@@ -42,6 +42,8 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     const photos = intro.match(/<img\b[^>]*>/g).map(attributes);
     assert.equal(photos.length, 1);
     assert.ok(photos[0].src.endsWith("/img/levi-alves.png"));
+    assert.equal(photos[0].fetchPriority ?? photos[0].fetchpriority, "high");
+    assert.match(text(intro), path ? /15 years of experience/ : /15 anos de experiência/);
     assert.match(text(intro), /Senior Frontend Engineer.*Adapta/);
     assert.ok(intro.includes('href="#cases"'));
     assert.ok(intro.includes(`href="${meta("app-base-url")}cv.html${path ? "#en-title" : ""}"`));
@@ -71,6 +73,21 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.deepEqual(cases.match(/<h3\b.*?<\/h3>/gs).map(text), [
       "Maestro Web", "Adapta ONE", "Tourmaline Design System", "Flora Design System", "KDLS Design System", "Annecy Design System", "Livelo Design System"
     ]);
+  });
+
+  test(`${lang} pairs the initial preview with the first project and keeps every cover available without JS`, () => {
+    const cases = html.match(/<section\b[^>]*id="cases".*?<\/section>/s)[0];
+    const [, preview, image] = cases.match(/(<div\b[^>]*class="DSLEVIS-cases__preview"[^>]*>).*?(<img\b[^>]*>)/s);
+    assert.equal(attributes(preview)["aria-hidden"], "true");
+    const summaries = cases.match(/<summary\b.*?<\/summary>/gs);
+    const covers = summaries.map(summary => attributes(summary.match(/<img\b[^>]*>/)[0]));
+    assert.equal(new Set(covers.map(cover => cover.src)).size, 7);
+    assert.equal(attributes(image).src, covers[0].src);
+    for (const cover of covers) {
+      assert.equal(cover.alt, "");
+      assert.equal(cover.loading, "lazy");
+      assert.ok(existsSync(new URL(cover.src.slice(meta("app-base-url").length), dist)));
+    }
   });
 
   test(`${lang} credits Tourmaline component automation and the team's delivery time`, () => {

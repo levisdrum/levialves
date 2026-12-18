@@ -20,22 +20,23 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 ::selection { background: #ffcbaf; color: #1a1816; }
 .DSLEVIS-app {
   --DSLEVIS-font-family-heading: "Bricolage Grotesque", "Manrope", "Helvetica Neue", sans-serif;
-  width: min(115rem, 100% - 2 * clamp(.65rem, 1.5vw, 2rem));
+  --portfolio-ease: cubic-bezier(.22, .78, .19, 1);
+  width: min(96rem, 100% - 2 * clamp(1.15rem, 5.3vw, 7rem));
   margin-inline: auto;
 }
 .DSLEVIS-section {
-  width: min(84rem, 100% - 2 * clamp(.65rem, 3vw, 4rem));
+  width: 100%;
   margin-inline: auto;
-  padding-block: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(3.25rem, 6.2vw, 6.5rem);
   border-top: 1px solid var(--DSLEVIS-color-border);
 }
 .DSLEVIS-section__title {
-  font-size: clamp(2.6rem, 6.4vw, 6.5rem);
+  font-size: clamp(3rem, 6.9vw, 7.5rem);
   font-weight: 800;
-  letter-spacing: -.013em;
+  letter-spacing: -.025em;
   line-height: 1;
   text-wrap: balance;
-  margin-block-end: clamp(1.5rem, 3.2vw, 2.25rem);
+  margin-block-end: clamp(1.75rem, 3.5vw, 3.75rem);
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -49,21 +50,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .DSLEVIS-section__title,
-    .DSLEVIS-cases__media,
-    .DSLEVIS-technology__group,
-    .DSLEVIS-about__bio img {
-      animation: DSLEVIS-enter linear both;
+    .DSLEVIS-about__bio img,
+    .DSLEVIS-cases__project summary:not(:focus-visible) .DSLEVIS-cases__media {
+      animation: DSLEVIS-unfold linear both;
       animation-timeline: view();
       animation-range: entry 0% cover min(18vh, 10rem);
     }
     .DSLEVIS-section__title { animation-name: DSLEVIS-wipe; }
-    .DSLEVIS-cases__media { animation-name: DSLEVIS-unfold; }
-    @media (min-width: 48rem) {
-      .DSLEVIS-cases__list article:nth-child(even) .DSLEVIS-cases__media {
-        animation-range: entry 3rem cover min(26vh, 15rem);
-      }
-    }
-    summary:focus-visible .DSLEVIS-cases__media { animation: none; }
   }
 }
 @keyframes DSLEVIS-wipe {
