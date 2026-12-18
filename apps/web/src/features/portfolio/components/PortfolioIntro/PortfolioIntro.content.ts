@@ -1,5 +1,6 @@
 export const introCopy = {
   pt: {
+    welcome: "Bem-vindo ao meu escritório",
     experience: "15 anos de experiência",
     story: "Comecei desenhando sites. Hoje, na Adapta, crio interfaces que transformam conversas com IA em gráficos, formulários e apresentações.",
     projects: "Ver projetos",
@@ -17,6 +18,7 @@ export const introCopy = {
     }
   },
   en: {
+    welcome: "Welcome to my office",
     experience: "15 years of experience",
     story: "I started out designing websites. Today at Adapta, I build interfaces that turn AI conversations into charts, forms and slide decks.",
     projects: "View projects",

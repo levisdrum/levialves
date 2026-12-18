@@ -33,10 +33,10 @@ export function useStudioCamera() {
       if (tour.dataset.camera !== phase) tour.dataset.camera = phase;
       if (phase === "page") return;
 
-      const name = ease(.015, .095, p);
+      const welcome = ease(.015, .095, p);
       const story = ease(.085, .19, p);
       const fade = ease(.25, .32, p);
-      stage.style.setProperty("--name-exit", String(name));
+      stage.style.setProperty("--welcome-exit", String(welcome));
       stage.style.setProperty("--story-enter", String(story));
       stage.style.setProperty("--room-exit", String(fade));
 

@@ -9,7 +9,9 @@ const dist = new URL("../dist/", import.meta.url);
 const site = "https://levisdrum.github.io/levialves/";
 
 for (const viewport of [
-  { width: 390, height: 768, sceneWidth: 421, sceneY: 305 },
+  { width: 320, height: 496, sceneWidth: 346, sceneY: 221 },
+  { width: 390, height: 768, sceneWidth: 421, sceneY: 342 },
+  { width: 768, height: 936, sceneWidth: 768, sceneY: 468 },
   { width: 1152, height: 648, sceneWidth: 1152, sceneY: 305 },
   { width: 2560, height: 832, sceneWidth: 1664, sceneY: 391 }
 ]) {
@@ -64,7 +66,7 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.equal(attributes(html.match(/<html\b[^>]*>/i)[0]).lang, lang);
     const root = html.match(/<div\b[^>]*\bid=["']root["'][^>]*>([\s\S]*)<\/div>/i);
     assert.ok(root, "missing root element");
-    assert.equal(text(root[1].match(/<h1\b.*?<\/h1>/s)?.[0] ?? ""), "Levi Alves");
+    assert.match(text(root[1].match(/<header\b.*?<\/header>/s)?.[0] ?? ""), /Levi Alves/);
     assert.ok(html.includes('href="https://www.linkedin.com/in/levioliveira/"'));
   });
 
@@ -87,8 +89,9 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.equal(photos[0].width, "1839");
     assert.equal(photos[0].height, "855");
     assert.equal(photos[0].fetchPriority ?? photos[0].fetchpriority, "high");
-    assert.match(text(intro), path ? /15 years of experience/ : /15 anos de experiência/);
-    assert.match(text(intro), /Senior Frontend Engineer.*Adapta/);
+    const experience = intro.match(/<h2\b.*?<\/h2>/s)[0];
+    assert.equal(text(experience), path ? "15 years of experience" : "15 anos de experiência");
+    assert.match(text(intro), /Adapta/);
     assert.equal(intro.match(/href="#cases"/g).length, 2);
     assert.ok(intro.includes(`href="${meta("app-base-url")}cv.html${path ? "#en-title" : ""}"`));
     assert.doesNotMatch(intro, /aria-keyshortcuts|<audio\b/);
@@ -106,11 +109,14 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
       : ["Bumbo", "Caixa", "Chimbal", "Tons", "Surdo", "Prato de ataque", "Prato de condução"]);
   });
 
-  test(`${lang} keeps code symbols out of the accessible name and contact headings`, () => {
-    const name = html.match(/<h1\b.*?<\/h1>/s)[0];
+  test(`${lang} welcomes visitors to the office and keeps decorative symbols out of headings`, () => {
+    const headings = html.match(/<h1\b.*?<\/h1>/gs);
+    assert.equal(headings.length, 1);
+    const [welcome] = headings;
     const contact = html.match(/<footer\b.*?(<h2\b.*?<\/h2>)/s)[1];
-    assert.equal(text(name), "Levi Alves");
-    assert.doesNotMatch(name, /<(svg|img)\b/);
+    assert.equal(text(welcome), path ? "Welcome to my office" : "Bem-vindo ao meu escritório");
+    assert.doesNotMatch(welcome, /<(svg|img|em)\b/);
+    assert.doesNotMatch(head, /Newsreader/);
     assert.match(contact, /<svg\b[^>]*aria-hidden="true"/);
     assert.equal(text(contact), path ? "Let’s talk" : "Vamos conversar?");
   });

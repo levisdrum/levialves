@@ -9,16 +9,15 @@ import "./PortfolioIntro.css";
 export function PortfolioIntro({ locale }: PortfolioIntroProps) {
   const copy = introCopy[locale];
   return (
-    <section className="DSLEVIS-intro" aria-labelledby="intro-name">
+    <section className="DSLEVIS-intro" aria-labelledby="intro-title">
       <div className="DSLEVIS-intro__journey">
         <div className="DSLEVIS-intro__stage">
-          <div className="DSLEVIS-intro__identity">
-            <h1 id="intro-name">Levi <em>Alves</em></h1>
-            <p lang="en">Senior Frontend Engineer</p>
+          <div className="DSLEVIS-intro__welcome">
+            <h1 id="intro-title" className="DSLEVIS-intro__heading">{copy.welcome}</h1>
           </div>
           <Studio locale={locale} />
           <div className="DSLEVIS-intro__story">
-            <p>{copy.experience}</p>
+            <h2 className="DSLEVIS-intro__heading">{copy.experience}</h2>
             <p>{copy.story}</p>
           </div>
           <div className="DSLEVIS-intro__actions">

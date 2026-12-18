@@ -3,14 +3,15 @@
 :root[data-theme] {
   --DSLEVIS-font-family-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --DSLEVIS-font-family-heading: var(--DSLEVIS-font-family-sans);
-  --DSLEVIS-color-background: light-dark(#f4f4f5, #08090c);
-  --DSLEVIS-color-surface: light-dark(#fff, #111216);
-  --DSLEVIS-color-surface-soft: light-dark(#e7e7e9, #1a1c21);
-  --DSLEVIS-color-foreground: light-dark(#0c0e12, #f6f6f7);
-  --DSLEVIS-color-foreground-muted: light-dark(#51545d, #aeb1ba);
-  --DSLEVIS-color-border: light-dark(#ceced1, #2e3036);
+  --studio-background: #0b0b0b;
+  --DSLEVIS-color-background: light-dark(#f5f5f5, var(--studio-background));
+  --DSLEVIS-color-surface: light-dark(#fff, #141414);
+  --DSLEVIS-color-surface-soft: light-dark(#e8e8e8, #1c1c1c);
+  --DSLEVIS-color-foreground: light-dark(#101010, #f6f6f6);
+  --DSLEVIS-color-foreground-muted: light-dark(#545454, #b2b2b2);
+  --DSLEVIS-color-border: light-dark(#cecece, #303030);
   --DSLEVIS-color-accent: var(--DSLEVIS-color-foreground);
-  --DSLEVIS-color-focus-ring: light-dark(#153565, #d9e7ff);
+  --DSLEVIS-color-focus-ring: var(--DSLEVIS-color-foreground);
 }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; overflow-x: clip; }
 body {
@@ -29,10 +30,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   outline: 3px solid var(--DSLEVIS-color-focus-ring);
   outline-offset: 4px;
 }
-::selection { background: #d4dceb; color: #0a0b0c; }
+::selection { background: #dadada; color: #0b0b0b; }
 .DSLEVIS-app {
   --masthead: clamp(4.5rem, 9svh, 5.5rem);
   --portfolio-ease: cubic-bezier(.22, .78, .19, 1);
+  --portfolio-copy-size: clamp(1rem, 1.32vw, 1.22rem);
   width: min(96rem, 100% - 2 * clamp(1.15rem, 4.15vw, 7rem));
   margin-inline: auto;
 }
@@ -45,12 +47,14 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 @media (orientation: landscape) and (max-height: 34.99rem) {
   .DSLEVIS-app { --masthead: 3.5rem; }
 }
-.DSLEVIS-section__title {
-  font-size: clamp(3rem, 6.9vw, 7.5rem);
+.DSLEVIS-section__title, .DSLEVIS-intro__heading {
   font-weight: 700;
   letter-spacing: -.065em;
-  line-height: 1;
   text-wrap: balance;
+}
+.DSLEVIS-section__title {
+  font-size: clamp(3rem, 6.9vw, 7.5rem);
+  line-height: 1;
   margin-block-end: clamp(1.75rem, 3.5vw, 3.75rem);
 }
 @media (prefers-reduced-motion: reduce) {

@@ -13,11 +13,11 @@
     top: var(--masthead);
     height: var(--frame);
     padding: 0;
-    background: #08090c;
+    background: var(--studio-background);
   }
-  .DSLEVIS-intro__identity {
-    opacity: calc(1 - var(--name-exit));
-    transform: translateY(calc(-2.25rem * var(--name-exit)));
+  .DSLEVIS-intro__welcome {
+    opacity: calc(1 - var(--welcome-exit));
+    transform: translateY(calc(-2.25rem * var(--welcome-exit)));
   }
   .DSLEVIS-intro__story {
     position: absolute;
@@ -59,11 +59,11 @@
     background: var(--DSLEVIS-color-background);
     border-radius: .22rem;
     box-shadow:
-      0 0 0 .3rem #030406,
-      0 .35rem 0 .42rem #080a0e,
-      0 .22rem 0 .53rem #42454d,
-      0 .35rem 0 .58rem #08090c,
-      0 0 8rem 1rem #18356099;
+      0 0 0 .3rem #030303,
+      0 .35rem 0 .42rem #0a0a0a,
+      0 .22rem 0 .53rem #444,
+      0 .35rem 0 .58rem var(--studio-background),
+      0 0 8rem 1rem #0009;
   }
   .DSLEVIS-cases__projection {
     margin-top: calc(-1 * var(--travel));
