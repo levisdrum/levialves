@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { caseFilters, caseStudies, casesSectionCopy } from "./CasesSection.content";
 import type { CaseFilter, CasesSectionProps, CaseStudy } from "./CasesSection.types";
@@ -6,9 +6,13 @@ import type { Locale } from "../../types";
 import { withBasePath } from "../../asset-path";
 import "./CasesSection.css";
 
-function ProjectCover({ item }: { item: CaseStudy }) {
+function projectId(item: CaseStudy) {
+  return item.id ?? item.title.toLowerCase().replaceAll(" ", "-");
+}
+
+function ProjectCover({ item, active }: { item: CaseStudy; active?: boolean }) {
   return (
-    <span className="DSLEVIS-cases__media" data-cover={item.coverStyle}>
+    <span className="DSLEVIS-cases__media" data-cover={item.coverStyle} data-active={active}>
       <span className="DSLEVIS-cases__art">
         <img src={withBasePath(item.cover)} alt="" loading="lazy" />
       </span>
@@ -76,22 +80,67 @@ function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
 
 export function CasesSection({ locale, style }: CasesSectionProps) {
   const copy = casesSectionCopy[locale];
+  const previewRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<CaseFilter>("all");
   const [preview, setPreview] = useState<CaseStudy>();
   const visible = caseStudies.filter(item => filter === "all" || item.category === filter);
-  const current = preview ?? visible[0];
+  const position = Math.max(0, visible.findIndex(item => item === preview));
+  const current = visible[position];
 
   useEffect(() => {
+    let frame = 0;
     function selectLinkedProject() {
-      const linked = caseStudies.find(item => item.id && `#${item.id}` === location.hash);
-      if (linked) {
+      cancelAnimationFrame(frame);
+      const linked = caseStudies.find(item => `#${projectId(item)}` === location.hash);
+      if (!linked) return;
+      const article = document.getElementById(projectId(linked));
+      const details = article?.querySelector("details");
+      if (details) details.open = true;
+      if (article?.hidden) {
+        // Native hash navigation ran while the target was filtered out.
         setFilter("all");
-        setPreview(linked);
+        frame = requestAnimationFrame(() => article.scrollIntoView());
       }
+      setPreview(linked);
     }
     selectLinkedProject();
     window.addEventListener("hashchange", selectLinkedProject);
-    return () => window.removeEventListener("hashchange", selectLinkedProject);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", selectLinkedProject);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    let observer: IntersectionObserver | undefined;
+
+    function observeReadingPosition() {
+      observer?.disconnect();
+      if (!previewRef.current?.offsetWidth) return;
+
+      // One horizontal scan line works for both collapsed and expanded projects.
+      const height = window.innerHeight;
+      const line = Math.round(Math.min(height * .46, 460));
+      observer = new IntersectionObserver(entries => {
+        const entry = entries.find(entry => entry.isIntersecting);
+        if (!entry) return;
+        const selected = caseStudies.find(item => projectId(item) === entry.target.id);
+        if (selected) setPreview(selected);
+      }, { rootMargin: `-${line}px 0px ${line + 1 - height}px 0px` });
+
+      for (const item of caseStudies) {
+        const article = document.getElementById(projectId(item));
+        if (article) observer.observe(article);
+      }
+    }
+
+    observeReadingPosition();
+    window.addEventListener("resize", observeReadingPosition);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observeReadingPosition);
+    };
   }, []);
 
   return (
@@ -121,18 +170,25 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
         </span>
       </div>
       <div className="DSLEVIS-cases__gallery">
-        <div className="DSLEVIS-cases__preview" aria-hidden="true">
-          <ProjectCover key={current.cover} item={current} />
+        <div className="DSLEVIS-cases__preview" aria-hidden="true" ref={previewRef}>
+          <div className="DSLEVIS-cases__stack">
+            {caseStudies.map(item => (
+              <ProjectCover key={item.cover} item={item} active={item === current} />
+            ))}
+          </div>
           <div className="DSLEVIS-cases__caption">
-            <span>{String(visible.indexOf(current) + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}</span>
-            <ProjectStory item={current} locale={locale} />
+            <span>{String(position + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}</span>
+            <span className="DSLEVIS-cases__track">
+              <span style={{ transform: `scaleX(${(position + 1) / visible.length})` }} />
+            </span>
+            <span>{current.title}</span>
           </div>
         </div>
         <div className="DSLEVIS-cases__list">
           {caseStudies.map(item => (
             <article
               key={item.title}
-              id={item.id}
+              id={projectId(item)}
               hidden={!visible.includes(item)}
               data-current={item === current}
               onFocus={() => setPreview(item)}

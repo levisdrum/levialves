@@ -7,6 +7,15 @@
 }
 .DSLEVIS-about__bio p { color: var(--DSLEVIS-color-foreground-muted); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.7; }
 .DSLEVIS-about__bio p + p { margin-top: 1.2em; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 10vh) {
+    .DSLEVIS-about__bio p {
+      animation: DSLEVIS-enter auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover min(19vh, 10rem);
+    }
+  }
+}
 .DSLEVIS-about img { width: 100%; height: auto; border-radius: var(--DSLEVIS-radius-lg); }
 .DSLEVIS-about__mosaic img { aspect-ratio: 1.45; object-fit: cover; }
 .DSLEVIS-about details { border-top: 1px solid var(--DSLEVIS-color-border); }

@@ -32,6 +32,24 @@
   text-wrap: pretty;
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 10vh) {
+    .DSLEVIS-technology__group {
+      --column-offset: 0vh;
+      animation: DSLEVIS-enter auto linear both;
+      animation-timeline: view();
+      animation-range: cover var(--column-offset) cover calc(var(--column-offset) + min(15vh, 8rem));
+    }
+    @media (width > 55rem) {
+      .DSLEVIS-technology__group:nth-child(3n + 2) { --column-offset: 3vh; }
+      .DSLEVIS-technology__group:nth-child(3n) { --column-offset: 6vh; }
+    }
+    @media (36rem < width <= 55rem) {
+      .DSLEVIS-technology__group:nth-child(even) { --column-offset: 3vh; }
+    }
+  }
+}
+
 @media (max-width: 55rem) {
   .DSLEVIS-technology__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

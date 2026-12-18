@@ -1,6 +1,18 @@
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+:root[data-theme] {
+  --DSLEVIS-font-family-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --DSLEVIS-font-family-heading: var(--DSLEVIS-font-family-sans);
+  --DSLEVIS-color-background: light-dark(#f4f4f5, #08090c);
+  --DSLEVIS-color-surface: light-dark(#fff, #111216);
+  --DSLEVIS-color-surface-soft: light-dark(#e7e7e9, #1a1c21);
+  --DSLEVIS-color-foreground: light-dark(#0c0e12, #f6f6f7);
+  --DSLEVIS-color-foreground-muted: light-dark(#51545d, #aeb1ba);
+  --DSLEVIS-color-border: light-dark(#ceced1, #2e3036);
+  --DSLEVIS-color-accent: var(--DSLEVIS-color-foreground);
+  --DSLEVIS-color-focus-ring: light-dark(#153565, #d9e7ff);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; overflow-x: clip; }
 body {
   margin: 0;
   color: var(--DSLEVIS-color-foreground);
@@ -17,11 +29,11 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   outline: 3px solid var(--DSLEVIS-color-focus-ring);
   outline-offset: 4px;
 }
-::selection { background: #ffcbaf; color: #1a1816; }
+::selection { background: #d4dceb; color: #0a0b0c; }
 .DSLEVIS-app {
-  --DSLEVIS-font-family-heading: "Bricolage Grotesque", "Manrope", "Helvetica Neue", sans-serif;
+  --masthead: clamp(4.5rem, 9svh, 5.5rem);
   --portfolio-ease: cubic-bezier(.22, .78, .19, 1);
-  width: min(96rem, 100% - 2 * clamp(1.15rem, 5.3vw, 7rem));
+  width: min(96rem, 100% - 2 * clamp(1.15rem, 4.15vw, 7rem));
   margin-inline: auto;
 }
 .DSLEVIS-section {
@@ -30,10 +42,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   padding-block: clamp(3.25rem, 6.2vw, 6.5rem);
   border-top: 1px solid var(--DSLEVIS-color-border);
 }
+@media (orientation: landscape) and (max-height: 34.99rem) {
+  .DSLEVIS-app { --masthead: 3.5rem; }
+}
 .DSLEVIS-section__title {
   font-size: clamp(3rem, 6.9vw, 7.5rem);
-  font-weight: 800;
-  letter-spacing: -.025em;
+  font-weight: 700;
+  letter-spacing: -.065em;
   line-height: 1;
   text-wrap: balance;
   margin-block-end: clamp(1.75rem, 3.5vw, 3.75rem);

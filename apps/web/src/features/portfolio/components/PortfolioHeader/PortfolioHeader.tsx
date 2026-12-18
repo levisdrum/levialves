@@ -43,10 +43,8 @@ export function PortfolioHeader({ locale }: PortfolioHeaderProps) {
         }}
       >
         <a href="#top" aria-label={`Levi Alves · ${copy.home}`} onClick={() => setOpen(false)} className="DSLEVIS-header__mark">
-          <svg viewBox="0 0 66 40" width="58" height="36" fill="currentColor" aria-hidden="true">
-            <path d="M1 3h9v26h11l-3 8H1zM20 37 34 3h10l13 34h-9l-2.6-7.5H33L30 37zm16-15h6.7L39.4 12z" fillRule="evenodd" />
-            <circle cx="62" cy="33" r="4" fill="var(--DSLEVIS-orange)" />
-          </svg>
+          <img src={withBasePath("/img/levi-alves.png")} width="44" height="44" alt="" fetchPriority="high" />
+          <span>Levi Alves</span>
         </a>
         <div className="DSLEVIS-header__tools">
           <div className="DSLEVIS-lang" role="group" aria-label={copy.language}>

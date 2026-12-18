@@ -20,12 +20,29 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: clamp(4.5rem, 9svh, 6rem);
+  min-height: var(--masthead);
   background: var(--DSLEVIS-color-background);
   border-bottom: 1px solid var(--DSLEVIS-color-border);
 }
 .DSLEVIS-header a { text-decoration: none; }
-.DSLEVIS-header__mark { display: flex; width: fit-content; }
+.DSLEVIS-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw) -1px;
+  background: inherit;
+  border-bottom: inherit;
+}
+.DSLEVIS-header__mark {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.DSLEVIS-header__mark img { border-radius: 50%; object-fit: cover; }
 .DSLEVIS-header__nav, .DSLEVIS-header__tools, .DSLEVIS-lang {
   display: flex;
   align-items: center;
@@ -37,7 +54,7 @@
   position: absolute;
   inset: auto 0 .55rem;
   height: 2px;
-  background: var(--DSLEVIS-orange);
+  background: currentColor;
   transform-origin: left;
   transform: scaleX(0);
   transition: transform .25s var(--portfolio-ease);
@@ -61,7 +78,6 @@
 .DSLEVIS-header .DSLEVIS-header__toggle { display: none; }
 .DSLEVIS-header :is(a,button):hover { color: var(--DSLEVIS-color-accent); }
 @media (max-width: 920px) {
-  .DSLEVIS-header { min-height: 4.6rem; }
   .DSLEVIS-header__tools { gap: .6rem; }
   .DSLEVIS-header .DSLEVIS-header__toggle { display: grid; border-color: transparent; }
   .DSLEVIS-header__nav {
@@ -78,6 +94,8 @@
     gap: 0;
   }
   .DSLEVIS-header__nav[data-open="true"] { display: grid; }
-  .DSLEVIS-header__mark svg { width: 48px; }
   .DSLEVIS-header__nav a { width: fit-content; }
+}
+@media (max-width: 25rem) {
+  .DSLEVIS-header__mark span { display: none; }
 }

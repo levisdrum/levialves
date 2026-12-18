@@ -24,6 +24,23 @@
   }
 }
 @media (min-width: 961px) {
+  .DSLEVIS-experience__summary {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -1rem;
+      inset-block: 1.25rem;
+      width: 2px;
+      background: var(--DSLEVIS-color-accent);
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+  }
+  .DSLEVIS-experience__item[data-active="true"] .DSLEVIS-experience__summary::before {
+    transform: scaleY(1);
+  }
   .DSLEVIS-experience__item[data-active="true"] .DSLEVIS-experience__company {
     color: var(--DSLEVIS-color-accent);
   }
@@ -31,7 +48,21 @@
 @media (prefers-reduced-motion: no-preference) {
   .DSLEVIS-experience__milestone strong { animation: DSLEVIS-enter .38s ease-out; }
   .DSLEVIS-experience__milestone p, .DSLEVIS-experience__description { animation: DSLEVIS-enter .35s .06s ease-out backwards; }
+  .DSLEVIS-experience__summary::before { transition: transform .3s var(--portfolio-ease); }
   .DSLEVIS-experience__company { transition: color .3s; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 10vh) {
+    @keyframes DSLEVIS-experience-arrive {
+      from { opacity: .55; translate: .65rem 0; }
+    }
+    /* Keep the hit area still and show the whole row immediately on focus. */
+    .DSLEVIS-experience__summary:not(:focus-visible) .DSLEVIS-experience__heading {
+      animation: DSLEVIS-experience-arrive auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover min(13vh, 6rem);
+    }
+  }
 }
 @media (max-width: 960px) {
   .DSLEVIS-section--experience { display: block; }

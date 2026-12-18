@@ -1,0 +1,160 @@
+.DSLEVIS-studio__scene {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(var(--stage-height) * .47);
+  translate: -50% -50%;
+  width: min(100vw, var(--stage-height) * 2, 125rem);
+}
+.DSLEVIS-studio__scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(transparent, black 16% 82%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .DSLEVIS-studio__scene::before,
+  .DSLEVIS-studio__scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(to right, #08090c 35%, transparent 60%);
+    animation: DSLEVIS-lights-on .85s ease-out both;
+  }
+  .DSLEVIS-studio__scene::after {
+    background: linear-gradient(to left, #08090c 35%, transparent 60%);
+    animation-delay: .2s;
+  }
+}
+@keyframes DSLEVIS-lights-on {
+  from { opacity: .86; }
+  to { opacity: 0; }
+}
+@media (min-aspect-ratio: 9/5), (min-width: 125rem) {
+  .DSLEVIS-studio__scene { mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent); }
+}
+.DSLEVIS-studio__drum,
+.DSLEVIS-studio__screen {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  min-width: 24px;
+  min-height: 24px;
+  touch-action: manipulation;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.DSLEVIS-studio__drum {
+  border-radius: 50%;
+  transition: background .18s;
+}
+.DSLEVIS-studio__drum:is(:hover, :focus-visible, :active) {
+  background: radial-gradient(#e4efff3d, transparent 73%);
+}
+.DSLEVIS-studio__drum span {
+  pointer-events: none;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  border: 1px solid #c3d4ef;
+  border-radius: inherit;
+  box-shadow: 0 0 12px #7395c7, inset 0 0 18px #7395c7;
+}
+.DSLEVIS-studio__meter {
+  position: absolute;
+  left: 21.9%;
+  top: 73%;
+  translate: -50% -50%;
+  width: 5.5%;
+  pointer-events: none;
+  color: #d9e1f4;
+}
+.DSLEVIS-studio__meter path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(.24);
+}
+.DSLEVIS-studio__screen {
+  text-decoration: none;
+  font: 500 clamp(.65rem, 1.15vw, 1.4rem) var(--DSLEVIS-font-family-mono);
+  transition: background .2s, box-shadow .25s;
+}
+.DSLEVIS-studio__screen span {
+  opacity: 0;
+  transition: opacity .2s;
+}
+.DSLEVIS-studio__screen:is(:hover, :focus-visible) {
+  background: #081323ed;
+  box-shadow: 0 0 2.5rem #6b93d578;
+}
+.DSLEVIS-studio__screen:is(:hover, :focus-visible) span { opacity: 1; }
+
+.DSLEVIS-studio__controls {
+  position: absolute;
+  top: var(--controls-y);
+  translate: 0 -50%;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #b8bcc7;
+  font-size: .875rem;
+}
+.DSLEVIS-studio__sound {
+  min-height: 3rem;
+  min-width: 9.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  border: 1px solid #ffffff50;
+  padding-inline: 1.25rem;
+  border-radius: 3rem;
+  font-size: .94rem;
+  font-weight: 600;
+  color: white;
+  background: #0d1018a8;
+  transition: background .2s, border-color .2s;
+}
+.DSLEVIS-studio__sound:is(:hover,[data-enabled="true"]) {
+  background: #1b293e;
+  border-color: #9eabc0;
+}
+.DSLEVIS-studio__sound:disabled { cursor: default; color: #c4c7cf; }
+#drum-instructions span:last-child { display: none; }
+@media (hover: none), (max-width: 40rem) {
+  #drum-instructions span:first-child { display: none; }
+  #drum-instructions span:last-child { display: inline; }
+}
+@media (max-width: 53rem) {
+  .DSLEVIS-studio__controls { flex-direction: column; gap: .5rem; }
+}
+@media (max-width: 40rem) {
+  .DSLEVIS-studio__scene {
+    top: calc(var(--stage-height) * .445);
+    width: min(108vw, var(--stage-height) * .96);
+  }
+  .DSLEVIS-studio__controls {
+    top: calc(var(--controls-y) - 5.5rem);
+    left: 50%;
+    translate: -50% -50%;
+    width: max-content;
+  }
+}
+@media (orientation: landscape) and (max-height: 34.99rem) and (min-width: 35rem) {
+  .DSLEVIS-studio__scene {
+    top: calc(var(--stage-height) * .43);
+    width: min(100vw, var(--stage-height) * 1.85);
+    mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+  }
+  .DSLEVIS-studio__controls {
+    left: var(--gutter);
+    top: var(--controls-y);
+    translate: 0 -50%;
+  }
+  #drum-instructions { display: none; }
+  .DSLEVIS-studio__sound { min-height: 2.75rem; }
+}

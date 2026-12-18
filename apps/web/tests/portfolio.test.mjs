@@ -33,28 +33,45 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     const images = html.match(/<img\b[^>]*>/g).map(attributes);
     const portraits = images.filter(({ src }) => src.endsWith("/img/levi-alves.png"));
     assert.equal(portraits.length, 1);
-    assert.equal(portraits[0].alt, "Levi Alves");
+    assert.equal(portraits[0].alt, "");
+    assert.match(html, /<a\b[^>]*href="#top"[^>]*aria-label="Levi Alves · [^"]+"[^>]*><img\b[^>]*levi-alves\.png/);
+    assert.equal(portraits[0].fetchPriority ?? portraits[0].fetchpriority, "high");
     assert.ok(html.includes('href="https://www.linkedin.com/in/levioliveira/"'));
   });
 
-  test(`${lang} opens with Levi’s portrait, his work at Adapta, projects and résumé`, () => {
+  test(`${lang} opens with the studio, Levi’s work at Adapta, projects and résumé`, () => {
     const intro = html.match(/<main\b[^>]*>.*?<section\b.*?<\/section>/s)[0];
     const photos = intro.match(/<img\b[^>]*>/g).map(attributes);
     assert.equal(photos.length, 1);
-    assert.ok(photos[0].src.endsWith("/img/levi-alves.png"));
+    assert.ok(photos[0].src.endsWith("/img/studio.webp"));
+    assert.equal(photos[0].alt, "");
+    assert.equal(photos[0].width, "1839");
+    assert.equal(photos[0].height, "855");
     assert.equal(photos[0].fetchPriority ?? photos[0].fetchpriority, "high");
     assert.match(text(intro), path ? /15 years of experience/ : /15 anos de experiência/);
     assert.match(text(intro), /Senior Frontend Engineer.*Adapta/);
-    assert.ok(intro.includes('href="#cases"'));
+    assert.equal(intro.match(/href="#cases"/g).length, 2);
     assert.ok(intro.includes(`href="${meta("app-base-url")}cv.html${path ? "#en-title" : ""}"`));
     assert.doesNotMatch(intro, /aria-keyshortcuts|<audio\b/);
+  });
+
+  test(`${lang} starts muted and provides seven labelled drum buttons after the audio control`, () => {
+    const intro = html.match(/<main\b[^>]*>.*?<section\b.*?<\/section>/s)[0];
+    const [sound, ...drums] = intro.match(/<button\b.*?<\/button>/gs);
+    assert.equal(text(sound), path ? "Enable sound" : "Ativar som");
+    assert.equal(attributes(sound)["data-enabled"], "false");
+    assert.ok(intro.includes('aria-describedby="drum-instructions"'));
+    assert.ok(intro.includes('id="drum-instructions"'));
+    assert.deepEqual(drums.map(drum => attributes(drum)["aria-label"]), path
+      ? ["Kick drum", "Snare", "Hi-hat", "Rack toms", "Floor tom", "Crash cymbal", "Ride cymbal"]
+      : ["Bumbo", "Caixa", "Chimbal", "Tons", "Surdo", "Prato de ataque", "Prato de condução"]);
   });
 
   test(`${lang} keeps code symbols out of the accessible name and contact headings`, () => {
     const name = html.match(/<h1\b.*?<\/h1>/s)[0];
     const contact = html.match(/<footer\b.*?(<h2\b.*?<\/h2>)/s)[1];
-    assert.match(name, /<h1\b[^>]*aria-label="Levi Alves"/);
-    assert.match(name, /<span\b[^>]*aria-hidden="true"[^>]*>\s*<img\b[^>]*>\s*<svg\b/);
+    assert.equal(text(name), "Levi Alves");
+    assert.doesNotMatch(name, /<(svg|img)\b/);
     assert.match(contact, /<svg\b[^>]*aria-hidden="true"/);
     assert.equal(text(contact), path ? "Let’s talk" : "Vamos conversar?");
   });
@@ -76,6 +93,9 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.deepEqual(filters.map(input => input.value), ["all", "ai", "systems"]);
     assert.deepEqual(filters.filter(input => "checked" in input).map(input => input.value), ["all"]);
     assert.equal(cases.match(/<article\b(?![^>]*\bhidden\b)/g).length, 7);
+    assert.match(cases, /<article\b[^>]*id="maestro-web"/);
+    assert.match(cases, /<article\b[^>]*id="adapta-one"/);
+    assert.equal(cases.match(/data-active="true"/g).length, 1);
     const summaries = cases.match(/<summary\b.*?<\/summary>/gs);
     assert.equal(summaries.length, 7);
     for (const item of summaries) assert.match(item, /<strong>[^<]+<\/strong>/);

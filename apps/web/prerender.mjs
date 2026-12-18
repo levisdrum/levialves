@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 
 const site = "https://levisdrum.github.io/levialves/";
-const image = site + "levi-alves.png?v=3";
+const image = site + "levi-alves.png?v=4";
 const pages = [
   {
     locale: "pt", lang: "pt-BR", path: "",
@@ -44,12 +44,12 @@ function metadata(page) {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${page.title} · Adapta" />
+    <meta property="og:image:alt" content="${page.title}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${page.title}" />
     <meta name="twitter:description" content="${page.description}" />
     <meta name="twitter:image" content="${image}" />
-    <meta name="twitter:image:alt" content="${page.title} · Adapta" />
+    <meta name="twitter:image:alt" content="${page.title}" />
     <script type="application/ld+json">${JSON.stringify(person)}</script>`;
 }
 
