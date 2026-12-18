@@ -81,7 +81,7 @@ This keeps structure, copy, styles, and types isolated per feature component.
 - component styles live next to the component
 - CSS classes use the `DSLEVIS` prefix
 - CSS nesting is used where it improves readability
-- the app consumes only one visual theme: dark monochrome
+- the app and the résumé share a light/dark preference, initialized by `public/theme.js` before first paint
 
 ## Content model
 
@@ -91,7 +91,8 @@ Instead:
 
 - layout/orchestration stays in React components
 - content lives in per-feature `*.content.ts` files
-- locale switching uses `pt` and `en` content objects
+- locale switching uses `pt` and `en` content objects and separate URLs for the root page and `en/`
+- `prerender.mjs` writes both versions to static HTML after the Vite build. React hydrates the existing content. The canonical URLs and share image point to the public GitHub Pages site.
 
 This makes copy changes safer and reduces UI/component churn.
 

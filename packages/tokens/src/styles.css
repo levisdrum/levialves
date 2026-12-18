@@ -55,3 +55,35 @@
 
   --font-family-sans: var(--DSLEVIS-font-family-sans);
 }
+
+:root[data-theme] {
+  --DSLEVIS-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --DSLEVIS-orange: #ff5e27;
+  --color-brand-hover: var(--DSLEVIS-color-foreground);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --DSLEVIS-color-background: #faf9f6;
+  --DSLEVIS-color-surface: #fff;
+  --DSLEVIS-color-surface-soft: #f1efe9;
+  --DSLEVIS-color-surface-soft-2: #e8e5dd;
+  --DSLEVIS-color-foreground: #1b1b19;
+  --DSLEVIS-color-foreground-muted: #53534e;
+  --DSLEVIS-color-border: #d6d4cd;
+  --DSLEVIS-color-accent: #b4360b;
+  --DSLEVIS-color-focus-ring: #b4360b;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --DSLEVIS-color-background: #161615;
+  --DSLEVIS-color-surface: #1d1d1b;
+  --DSLEVIS-color-surface-soft: #242422;
+  --DSLEVIS-color-surface-soft-2: #32322f;
+  --DSLEVIS-color-foreground: #faf9f6;
+  --DSLEVIS-color-foreground-muted: #bdbcb5;
+  --DSLEVIS-color-border: #3d3d39;
+  --DSLEVIS-color-accent: #ff9367;
+  --DSLEVIS-color-focus-ring: #ff9367;
+}

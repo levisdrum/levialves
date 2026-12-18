@@ -1,1 +1,1 @@
-declare const __BUILD_DATE__: string;
+/// <reference types="vite/client" />

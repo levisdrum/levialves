@@ -1,120 +1,19 @@
-import type { Locale } from "../../types";
-import type {
-  AboutSectionCopy,
-  FocusPillar,
-  GalleryItem,
-  GlossaryItem,
-  ThinkingCard
-} from "./AboutSection.types";
+import type { GalleryItem, GlossaryItem } from "./AboutSection.types";
 
-export const aboutSectionCopy: Record<Locale, AboutSectionCopy> = {
+export const aboutSectionCopy = {
   pt: {
-    navLabel: "Sobre",
-    aboutTitle: "Sobre mim",
-    aboutText:
-      "Sou engenheiro frontend. Comecei como web designer e, desde 2020, trabalho principalmente com Design System: tokens, componentes, documentação e a parte difícil, que é fazer os times adotarem.",
-    personalityTitle: "Personalidade e forma de trabalhar",
-    galleryTitle: "Vida além do código",
-    galleryText: "Fora do trabalho: bateria, banda, família e amigos.",
-    focusTitle: "Design System: foco atual",
-    focusText:
-      "Minha atuação prioriza arquitetura de tokens, bibliotecas de componentes, integração com design e adoção transversal por múltiplos produtos.",
-    thinkingTitle: "Design System thinking",
-    thinkingText: "Princípios para manter consistência, autonomia dos times e evolução contínua do sistema.",
-    glossaryTitle: "Glossário rápido de Design System",
-    glossaryText:
-      "Vocabulário consistente para alinhar design, engenharia e produto com menos ruído e mais velocidade.",
-    profileFacts: [
-      "Frontend desde 2012, com foco em Design System desde 2020.",
-      "Design Systems no Grupo Boticário, na Kenlo e no Banco Carrefour, para web e mobile.",
-      "Hoje na Adapta, no Maestro Web: React, TypeScript, performance e acessibilidade.",
-      "Trabalho perto de design e meço antes de otimizar."
-    ],
-    personality: [
-      "Baterista desde os 13 anos e formado em percussão pelo Instituto Tom Jobim (ULM).",
-      "Projetos musicais com John Wayne, Savant Inc, Erik Moraes e Broad and Sharp.",
-      "Tocar em banda me ensinou disciplina e a ouvir os outros, e isso vale para o trabalho em time.",
-      "Gosto de liderar escrevendo código junto com o time, de olho em acessibilidade e qualidade."
-    ]
+    title: "Sobre mim",
+    work: "Comecei como web designer em 2012. Hoje desenvolvo o Maestro Web na Adapta. Gosto de trabalhar com design e engenharia desde o primeiro protótipo e de medir o que muda para quem usa o produto. No Grupo Boticário, levei esse olhar para o Flora, usado por 26 marcas e produtos.",
+    music: "Toco bateria desde os 13 anos e estudei percussão no Instituto Tom Jobim. Já toquei com John Wayne, Savant Inc, Erik Moraes e Broad and Sharp. Foi nos ensaios que aprendi a escutar o grupo antes de decidir o que tocar.",
+    gallery: "Fora do trabalho", glossary: "Glossário de Design Systems"
   },
   en: {
-    navLabel: "About",
-    aboutTitle: "About me",
-    aboutText:
-      "I'm a frontend engineer. I started out as a web designer, and since 2020 most of my work has been Design Systems: tokens, components, docs, and the hard part, getting teams to adopt them.",
-    personalityTitle: "Personality and working style",
-    galleryTitle: "Life beyond code",
-    galleryText: "Outside work: drums, bands, family and friends.",
-    focusTitle: "Design Systems: current focus",
-    focusText:
-      "My work prioritizes token architecture, component libraries, design integration, and cross-product adoption.",
-    thinkingTitle: "Design System thinking",
-    thinkingText: "Principles to keep consistency, team autonomy, and continuous system evolution.",
-    glossaryTitle: "Quick Design System glossary",
-    glossaryText:
-      "Shared vocabulary to align design, engineering, and product with less friction and faster delivery.",
-    profileFacts: [
-      "Frontend since 2012, focused on Design Systems since 2020.",
-      "Design Systems at Grupo Boticário, Kenlo and Banco Carrefour, for web and mobile.",
-      "Now at Adapta, on Maestro Web: React, TypeScript, performance and accessibility.",
-      "I work close to design and measure before optimizing."
-    ],
-    personality: [
-      "Drummer since age 13 and formally trained in percussion at Tom Jobim Institute (ULM).",
-      "Music projects with John Wayne, Savant Inc, Erik Moraes, and Broad and Sharp.",
-      "Playing in bands taught me discipline and how to listen, which carries over to working in a team.",
-      "I like to lead hands-on, writing code with the team, with an eye on accessibility and quality."
-    ]
+    title: "About me",
+    work: "I started as a web designer in 2012. Today I build Maestro Web at Adapta. I like working with designers and engineers from the first prototype and measuring what changes for people using the product. At Grupo Boticário, I brought that approach to Flora, a design system used across 26 brands and products.",
+    music: "I’ve played drums since I was 13 and studied percussion at Instituto Tom Jobim. I’ve played with John Wayne, Savant Inc, Erik Moraes and Broad and Sharp. Rehearsals taught me to listen to the band before deciding what to play.",
+    gallery: "Outside work", glossary: "Design systems glossary"
   }
 };
-
-export const focusPillars: FocusPillar[] = [
-  {
-    title: { pt: "Arquitetura de Tokens", en: "Token Architecture" },
-    description: {
-      pt: "Tokens como contrato entre design e código para múltiplos produtos e marcas.",
-      en: "Tokens as a contract between design and code across products and brands."
-    }
-  },
-  {
-    title: { pt: "Governança de Componentes", en: "Component Governance" },
-    description: {
-      pt: "Padrões, ownership e versionamento para reduzir divergência visual.",
-      en: "Standards, ownership, and versioning to reduce visual drift."
-    }
-  },
-  {
-    title: { pt: "Design-to-Code", en: "Design-to-Code" },
-    description: {
-      pt: "Integração entre Figma, documentação e implementação com foco em adoção.",
-      en: "Integration between Figma, documentation, and implementation with adoption focus."
-    }
-  }
-];
-
-export const thinkingCards: ThinkingCard[] = [
-  {
-    title: { pt: "Sistema antes da tela", en: "System over screens" },
-    description: {
-      pt: "Decisões guiadas por consistência sistêmica, não por ajustes isolados em páginas.",
-      en: "Decisions guided by system consistency, not isolated page-level fixes."
-    }
-  },
-  {
-    title: { pt: "A11y como baseline", en: "A11y as baseline" },
-    description: {
-      pt: "Acessibilidade entra desde a fundação de componentes e tokens.",
-      en: "Accessibility starts at the foundation level of components and tokens."
-    }
-  },
-  {
-    title: { pt: "Governança com adoção", en: "Governance with adoption" },
-    description: {
-      pt: "Governança só funciona quando os times conseguem usar e evoluir o sistema com autonomia.",
-      en: "Governance works when teams can adopt and evolve the system autonomously."
-    }
-  }
-];
 
 export const glossary: GlossaryItem[] = [
   {
@@ -162,67 +61,11 @@ export const glossary: GlossaryItem[] = [
 ];
 
 export const galleryItems: GalleryItem[] = [
-  {
-    src: "/img/instagram/Cx6aNEdu68J.jpg",
-    alt: "Levi tocando bateria em apresentação ao vivo",
-    title: { pt: "Palco e energia", en: "Stage energy" },
-    caption: {
-      pt: "Tocando ao vivo.",
-      en: "Playing live."
-    }
-  },
-  {
-    src: "/img/instagram/DMO2586sSKH.jpg",
-    alt: "Levi com amigos em viagem internacional",
-    title: { pt: "Viagens", en: "Travel" },
-    caption: {
-      pt: "Viagem com amigos.",
-      en: "Traveling with friends."
-    }
-  },
-  {
-    src: "/img/instagram/CwVzEB6uYTw.jpg",
-    alt: "Levi com a mãe em momento de lazer",
-    title: { pt: "Família", en: "Family" },
-    caption: {
-      pt: "Férias em família.",
-      en: "Vacation with family."
-    }
-  },
-  {
-    src: "/img/instagram/C_IsnOyuJgl.jpg",
-    alt: "Levi em celebração com amigos",
-    title: { pt: "Amigos", en: "Friends" },
-    caption: {
-      pt: "Comemoração com amigos.",
-      en: "Celebrating with friends."
-    }
-  },
-  {
-    src: "/img/instagram/DEA9AZohIFV.jpg",
-    alt: "Levi em celebração de Natal",
-    title: { pt: "Datas especiais", en: "Special dates" },
-    caption: {
-      pt: "Natal.",
-      en: "Christmas."
-    }
-  },
-  {
-    src: "/img/instagram/CmkoWhVOdYs.jpg",
-    alt: "Levi em celebração de fim de ano",
-    title: { pt: "Fim de ano", en: "Year-end" },
-    caption: {
-      pt: "Festa de fim de ano.",
-      en: "Year-end celebration."
-    }
-  },
-  {
-    src: "/img/gallery/03.jpg",
-    alt: "Levi tocando bateria com banda",
-    title: { pt: "Bastidores de show", en: "Show backstage" },
-    caption: {
-      pt: "Fotos antigas de shows e gravações com banda.",
-      en: "Old photos from shows and recording sessions."
-    }
-  }
+  { src: "/img/instagram/Cx6aNEdu68J.jpg", alt: { pt: "Levi tocando bateria em apresentação ao vivo", en: "Levi playing drums live" } },
+  { src: "/img/instagram/DMO2586sSKH.jpg", alt: { pt: "Levi com amigos em viagem internacional", en: "Levi traveling with friends" } },
+  { src: "/img/instagram/CwVzEB6uYTw.jpg", alt: { pt: "Levi com a mãe em momento de lazer", en: "Levi on holiday with his mother" } },
+  { src: "/img/instagram/C_IsnOyuJgl.jpg", alt: { pt: "Levi em celebração com amigos", en: "Levi celebrating with friends" } },
+  { src: "/img/instagram/DEA9AZohIFV.jpg", alt: { pt: "Levi em celebração de Natal", en: "Levi celebrating Christmas" } },
+  { src: "/img/instagram/CmkoWhVOdYs.jpg", alt: { pt: "Levi em celebração de fim de ano", en: "Levi at a year-end gathering" } },
+  { src: "/img/gallery/03.webp", alt: { pt: "Levi tocando bateria com banda", en: "Levi on drums with his band" } }
 ];

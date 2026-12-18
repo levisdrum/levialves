@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="base" x2="0.94" y2="1">
+      <stop stop-color="#1b1c20"/><stop offset=".75" stop-color="#101113"/><stop offset="1" stop-color="#301b1a"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#e14012" stop-opacity=".48"/><stop offset="1" stop-color="#c13407" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x2="1" y2=".2">
+      <stop stop-color="#ff9860"/><stop offset=".47" stop-color="#ff531a"/><stop offset="1" stop-color="#ea271c"/>
+    </linearGradient>
+    <path id="wave" d="M-100 406C147 163 229 662 451 437S714 127 1068 455"/>
+    <g id="ribbon" stroke-width="1.5">
+      <use href="#wave"/><use href="#wave" transform="rotate(1 510 340)"/>
+      <use href="#wave" transform="rotate(2 510 340)"/><use href="#wave" transform="rotate(3 510 340)"/>
+      <use href="#wave" transform="rotate(4 510 340)"/><use href="#wave" transform="rotate(5 510 340)"/>
+    </g>
+    <g id="flow" stroke="url(#line)">
+      <use href="#ribbon"/><use href="#ribbon" transform="rotate(6 510 340)"/>
+      <use href="#ribbon" transform="rotate(12 510 340)"/><use href="#ribbon" transform="rotate(18 510 340)"/>
+      <use href="#ribbon" transform="rotate(24 510 340)"/><use href="#ribbon" transform="rotate(30 510 340)"/>
+      <use href="#ribbon" transform="rotate(36 510 340)"/>
+    </g>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#fff" opacity=".14"/></pattern>
+  </defs>
+  <path fill="url(#base)" d="M0 0h960v540H0z"/>
+  <path fill="url(#dots)" d="M0 0h960v540H0z"/>
+  <ellipse cx="787" cy="427" rx="460" ry="323" fill="url(#halo)"/>
+  <use href="#flow" transform="translate(125 120) rotate(-41 560 260)" />
+  <use href="#flow" transform="translate(975 285) rotate(153 0 0)" opacity=".6"/>
+  <g transform="translate(95 184)" stroke="#ff7446" stroke-width="9" stroke-linecap="round">
+    <path d="M0 10v13m16-29v39m16-56v78m16-92v71m16-49v38m16-27V9"/>
+  </g>
+  <text x="84" y="334" fill="#fffbf5" font-family="Helvetica Neue, Arial, sans-serif" font-size="116" font-weight="bold" letter-spacing="-6">Maestro</text>
+</svg>

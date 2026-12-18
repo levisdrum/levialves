@@ -2,128 +2,108 @@ import type { Locale } from "../../types";
 import type { CareerEntry, ExperienceSectionCopy } from "./ExperienceSection.types";
 
 export const experienceSectionCopy: Record<Locale, ExperienceSectionCopy> = {
-  pt: {
-    navLabel: "Experiência",
-    careerTitle: "Empresas e projetos",
-    careerText: "Da mais recente para a mais antiga.",
-    projectsLabel: "Projetos e contextos",
-    technologiesLabel: "Tecnologias e práticas"
-  },
-  en: {
-    navLabel: "Experience",
-    careerTitle: "Companies and projects",
-    careerText: "Most recent first.",
-    projectsLabel: "Projects and contexts",
-    technologiesLabel: "Technologies and practices"
-  }
+  pt: { careerTitle: "Trajetória profissional" },
+  en: { careerTitle: "Work experience" }
 };
 
 export const careerJourney: CareerEntry[] = [
   {
     company: "Adapta",
-    period: { pt: "2026 – hoje", en: "2026 – present" },
-    title: { pt: "Engenheiro Frontend Sênior", en: "Senior Frontend Engineer" },
+    period: { pt: "ago 2026 – hoje", en: "Aug 2026 – present" },
+    title: "Senior Frontend Engineer",
     role: {
-      pt: "Frontend do Maestro Web, a plataforma de agentes de IA da Adapta, e antes do chat do Adapta ONE, onde criei o motor de apresentações que substituiu a API paga do Gamma por geração própria com IA e baixou o custo de cada apresentação. Montei a base do Tourmaline, o Design System, e cuido de performance: num teste local com 400 mensagens, a resposta a cliques e teclas caiu de uns 200 ms para 48 ms.",
-      en: "Frontend for Maestro Web, Adapta's AI agents platform, and before that the Adapta ONE chat, where I built the presentation engine that replaced the paid Gamma API with in-house AI generation and lowered the cost of each deck. I laid the foundation of Tourmaline, the Design System, and work a lot on performance: in a local test with 400 messages, response to clicks and key presses dropped from about 200 ms to 48 ms."
-    },
-    projects: [
-      "Maestro Web",
-      "Adapta ONE",
-      { pt: "Motor de apresentações", en: "Presentation engine" },
-      "Tourmaline Design System",
-      { pt: "Modo Bot", en: "Bot Mode" },
-      { pt: "UI generativa", en: "Generative UI" }
-    ],
-    technologies: ["React", "TypeScript", "Next.js", "Vite", "Storybook", "Playwright", "Claude Code", "Codex"]
+      pt: "No Maestro Web, desenvolvo interfaces para acompanhar agentes de IA em tempo real e interagir com gráficos, tabelas e formulários no chat. No Adapta ONE, criei o motor de apresentações com IA e estruturei a base do Tourmaline, o design system da Adapta.",
+      en: "On Maestro Web, I build interfaces that let people track AI agents in real time and interact with charts, tables and forms in chat. On Adapta ONE, I built the AI presentation engine and laid the foundations for Tourmaline, Adapta’s design system."
+    }
   },
   {
     company: "Grupo Boticário",
-    period: { pt: "2022 – 2026", en: "2022 – 2026" },
-    title: { pt: "Engenheiro de Design System Especialista", en: "Specialist Design System Engineer" },
+    period: { pt: "ago 2022 – jul 2026", en: "Aug 2022 – Jul 2026" },
+    title: "Specialist Frontend Engineer",
     role: {
-      pt: "Cuidei do Flora, o Design System usado por 26 marcas e produtos e por mais de 3.000 pessoas de engenharia, na web e no mobile. Escrevi codemods para migrar centenas de repositórios, liderei a troca do Stitches e do Radix por soluções internas e criei um assistente de IA interno (MCP) para os times montarem telas com o Flora.",
-      en: "I worked on Flora, the Design System used by 26 brands and products and more than 3,000 engineers, on web and mobile. I wrote codemods to migrate hundreds of repositories, led the move away from Stitches and Radix to in-house solutions, and built an internal AI assistant (MCP) that teams used to build screens with Flora."
-    },
-    projects: [
-      "Flora Design System",
-      "Flora Tokens",
-      "UX Flora Icons",
-      "DSGB AI Assistant",
-      { pt: "Codemods de migração", en: "Migration codemods" }
-    ],
-    technologies: ["React", "TypeScript", "Flutter", "React Native", "Storybook", "Design Tokens", "Figma", "WCAG", "GitHub Actions"]
+      pt: "Liderei a evolução técnica do Flora, usado por mais de 3 mil engenheiros em 26 marcas e produtos. Escrevi codemods para automatizar migrações em centenas de repositórios e criei um assistente de IA com MCP para montar interfaces com os componentes do Flora.",
+      en: "I led the technical development of Flora, used by over 3,000 engineers across 26 brands and products. I wrote codemods to automate migrations across hundreds of repositories and built an AI assistant using MCP to help teams build interfaces with Flora components."
+    }
   },
   {
     company: "Kenlo",
-    period: { pt: "2021 – 2022", en: "2021 – 2022" },
-    title: { pt: "Líder de Design System", en: "Design System Lead" },
+    period: { pt: "ago 2021 – ago 2022", en: "Aug 2021 – Aug 2022" },
+    title: "Lead Frontend Engineer",
     role: {
-      pt: "Criei o KDLS do zero para os cinco produtos da Kenlo (CRM, locação, sites, marketplace e BI) e liderei o time de engenharia do Design System, trabalhando com mais de 20 pessoas de design. Web Components para atender React, Angular e Vue, Flutter no mobile e tokens no Style Dictionary para web, Flutter, iOS e Android.",
-      en: "I built KDLS from scratch for Kenlo's five products (CRM, rentals, websites, marketplace and BI) and led the Design System engineering team, working with 20+ designers. Web Components so React, Angular and Vue apps could share it, Flutter on mobile, and Style Dictionary shipping tokens to web, Flutter, iOS and Android."
-    },
-    projects: ["KDLS Design System", { pt: "Biblioteca Flutter", en: "Flutter library" }, "Style Dictionary", "Guidelines"],
-    technologies: ["Web Components", "Lit", "Flutter", "TypeScript", "Sass", "Zeroheight"]
+      pt: "Liderei a equipe de engenharia que criou o KDLS para os cinco produtos da Kenlo. Com mais de 20 designers, desenvolvemos uma biblioteca de Web Components para React, Angular e Vue e distribuímos tokens para web, Flutter, iOS e Android.",
+      en: "I led the engineering team that built KDLS for Kenlo’s five products. Working with over 20 designers, we built a Web Components library for React, Angular and Vue and distributed design tokens to the web, Flutter, iOS and Android."
+    }
   },
   {
     company: "Banco Carrefour",
-    period: { pt: "2020 – 2021", en: "2020 – 2021" },
-    title: { pt: "Engenheiro de Design System", en: "Design System Engineer" },
+    period: { pt: "nov 2020 – ago 2021", en: "Nov 2020 – Aug 2021" },
+    title: "Senior Frontend Engineer",
     role: {
-      pt: "Fui referência técnica na criação do Annecy, o Design System multimarca do Banco Carrefour e de outros produtos do grupo, como o Atacadão. Com a Meiuca, entregamos os primeiros 30 componentes prontos para produção em cerca de um mês e meio, em Web Components para atender times de Angular e React.",
-      en: "I was the technical reference for Annecy, the multi-brand Design System for Banco Carrefour and other Carrefour products such as Atacadão. With Meiuca, we shipped the first 30 production-ready components in about six weeks, built as Web Components so both Angular and React teams could use them."
-    },
-    projects: [
-      "Annecy Design System",
-      { pt: "Métricas de adoção", en: "Adoption metrics" },
-      { pt: "Documentação no Zeroheight", en: "Zeroheight docs" },
-      "WCAG AA"
-    ],
-    technologies: ["Web Components", "Lit", "Angular", "React", "Sass", "Storybook", "Zeroheight", "Figma"]
+      pt: "Liderei a implementação do frontend do Annecy, o design system do Banco Carrefour e de outras marcas do grupo. Em parceria com a Meiuca, entregamos os primeiros 30 componentes para Angular e React em cerca de seis semanas.",
+      en: "I led the frontend implementation of Annecy, a design system for Banco Carrefour and other Carrefour brands. In partnership with Meiuca, we shipped the first 30 components for Angular and React in about six weeks."
+    }
   },
   {
     company: "Livelo",
-    period: { pt: "2018 – 2020", en: "2018 – 2020" },
-    title: { pt: "Desenvolvedor Frontend", en: "Frontend Developer" },
+    period: { pt: "fev 2020 – nov 2020", en: "Feb 2020 – Nov 2020" },
+    title: "Senior Frontend Engineer",
     role: {
-      pt: "Primeiro pela Compasso e depois contratado direto pela Livelo, trabalhei no e-commerce de pontos e na migração para o Oracle Commerce Cloud. Participei do começo do Prisma, o Design System da Livelo.",
-      en: "First through Compasso, then hired directly by Livelo, I worked on the points e-commerce and its move to Oracle Commerce Cloud. I was part of the early work on Prisma, Livelo's Design System."
-    },
-    projects: [
-      "Prisma Design System",
-      { pt: "Compre com pontos", en: "Pay with points" },
-      { pt: "Compre com dinheiro", en: "Pay with cash" },
-      "Oracle Commerce Cloud"
-    ],
-    technologies: ["React", "Knockout.js", "Sass", "Design Tokens", "HTML", "JavaScript"]
+      pt: "Depois de atuar como consultor, entrei na Livelo para continuar a migração para o Oracle Commerce Cloud. Orientei decisões de frontend em 5 a 10 equipes de checkout, pagamentos, fidelidade e aplicativo e ajudei a criar o design system da empresa.",
+      en: "After working as a consultant, I joined Livelo to continue the migration to Oracle Commerce Cloud. I guided frontend decisions for 5 to 10 teams working on checkout, payments, loyalty and the mobile app, and helped build Livelo’s design system."
+    }
+  },
+  {
+    company: "Compasso",
+    period: { pt: "jul 2019 – fev 2020", en: "Jul 2019 – Feb 2020" },
+    title: "Specialist Frontend Engineer",
+    role: {
+      pt: "Com a promoção a especialista, passei a orientar a arquitetura do e-commerce de pontos da Livelo em várias equipes. Defini padrões de código, orientei desenvolvedores e contribuí para o primeiro guia de estilos.",
+      en: "After my promotion to specialist, I guided frontend architecture across teams expanding Livelo’s points-based store. I set coding standards, mentored developers and contributed to the first style guide."
+    }
+  },
+  {
+    company: "Compasso",
+    period: { pt: "jul 2018 – jun 2019", en: "Jul 2018 – Jun 2019" },
+    title: "Senior Frontend Engineer",
+    role: {
+      pt: "Liderei a migração do frontend do marketplace da Livelo do Oracle ATG para o Oracle Commerce Cloud. Investiguei integrações sem documentação e criei componentes reutilizáveis para as páginas da loja.",
+      en: "I led the frontend migration of Livelo’s marketplace from Oracle ATG to Oracle Commerce Cloud. I reverse-engineered undocumented integrations and built reusable storefront components."
+    }
   },
   {
     company: "Wunderman Thompson",
-    period: { pt: "2018", en: "2018" },
-    title: { pt: "Tech Lead Frontend", en: "Frontend Tech Lead" },
+    period: { pt: "mar 2018 – mai 2018", en: "Mar 2018 – May 2018" },
+    title: "Lead Frontend Engineer",
     role: {
-      pt: "Liderança técnica de frontend em projetos digitais de clientes da agência, com atenção a arquitetura e performance.",
-      en: "Frontend tech lead on client projects at the agency, with a focus on architecture and performance."
-    },
-    projects: [
-      { pt: "Sites institucionais e campanhas", en: "Corporate sites and campaigns" },
-      { pt: "Arquitetura frontend", en: "Frontend architecture" }
-    ],
-    technologies: ["React", "Angular", "Node.js", "Webpack", "Sass", "JavaScript", "SEO", "Responsive Design"]
+      pt: "Liderei 10 desenvolvedores frontend nas campanhas digitais da Vivo. Coordenei lançamentos simultâneos, implementei o GitFlow e resolvi incidentes de produção e falhas nos pipelines de publicação.",
+      en: "I led 10 frontend developers delivering digital campaigns for Vivo. I coordinated concurrent launches, introduced GitFlow and resolved production incidents and deployment pipeline failures."
+    }
   },
   {
     company: "MJV Technology & Innovation",
-    period: { pt: "2015 – 2018", en: "2015 – 2018" },
-    title: { pt: "Desenvolvedor Frontend", en: "Frontend Developer" },
+    period: { pt: "out 2015 – fev 2018", en: "Oct 2015 – Feb 2018" },
+    title: "Senior Frontend Engineer",
     role: {
-      pt: "Frontend de produtos digitais e protótipos de alta fidelidade nos projetos de inovação da consultoria.",
-      en: "Frontend for digital products and high-fidelity prototypes in the consultancy's innovation projects."
-    },
-    projects: [
-      { pt: "Produtos digitais", en: "Digital products" },
-      { pt: "Protótipos de alta fidelidade", en: "High-fidelity prototypes" },
-      { pt: "Projetos de inovação", en: "Innovation projects" }
-    ],
-    technologies: ["HTML", "CSS", "JavaScript", "UX", "UI", "Prototyping"]
+      pt: "Redesenhei a interface dos caixas da Leroy Merlin e trabalhei na ativação de chips pré-pagos da Claro para clientes sem acesso à internet móvel. No Bradesco Seguros, desenvolvi interfaces para o marketplace e ferramentas para corretores.",
+      en: "I redesigned Leroy Merlin’s point-of-sale interface and worked on Claro’s prepaid SIM activation flow for customers without mobile data. At Bradesco Seguros, I built interfaces for the insurance marketplace and tools for brokers."
+    }
+  },
+  {
+    company: "ID360° New Media",
+    period: { pt: "jan 2013 – jun 2015", en: "Jan 2013 – Jun 2015" },
+    title: "Senior Frontend Engineer",
+    role: {
+      pt: "Desenvolvi sites, portais e landing pages responsivos para clientes como Setin, Natural One e Ibis. Criei templates reutilizáveis em WordPress e Joomla e trabalhei com HTML semântico e SEO.",
+      en: "I built responsive sites, portals and landing pages for clients including Setin, Natural One and Ibis. I created reusable WordPress and Joomla templates and worked on semantic HTML and SEO."
+    }
+  },
+  {
+    company: "M.Thomaz Comunicação",
+    period: { pt: "ago 2012 – jan 2013", en: "Aug 2012 – Jan 2013" },
+    title: "Web Designer & Frontend Engineer",
+    role: {
+      pt: "Criei sites e landing pages para lançamentos imobiliários. Trabalhei diretamente com as equipes de marketing, do desenho das telas à implementação, configuração dos domínios e publicação.",
+      en: "I designed and built websites and landing pages for real estate launches. I worked directly with marketing teams, taking projects from the first layouts through development, domain setup and publication."
+    }
   }
 ];

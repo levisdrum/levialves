@@ -1,31 +1,28 @@
 import type { CSSProperties } from "react";
-import type { Localized, Locale, MaybeLocalized } from "../../types";
+import type { Locale, Localized } from "../../types";
 
 export type CaseStudy = {
   title: string;
   company: string;
   cover: string;
-  link: string;
-  highlights: MaybeLocalized[];
+  coverStyle?: "wordmark" | "monogram";
   context: Localized;
-  decisions: Localized[];
-  impact: Localized[];
+  work: Localized;
+  result: Localized;
+  reference?: {
+    href: string;
+    label: Localized;
+  };
 };
 
 export type CasesSectionCopy = {
-  navLabel: string;
   casesTitle: string;
-  casesText: string;
-  labels: {
-    decisions: string;
-    impact: string;
-  };
-  ctas: {
-    openReference: string;
-  };
+  workLabel: string;
+  resultLabel: string;
+  newTab: string;
 };
 
 export type CasesSectionProps = {
   locale: Locale;
-  style: CSSProperties;
+  style?: CSSProperties;
 };

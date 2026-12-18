@@ -1,73 +1,71 @@
-import { ArrowUpRight, FolderKanban } from "lucide-react";
-import { Button } from "@levi/ui";
+import { useId, useState } from "react";
+import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { caseStudies, casesSectionCopy } from "./CasesSection.content";
-import type { CasesSectionProps } from "./CasesSection.types";
+import type { CasesSectionProps, CaseStudy } from "./CasesSection.types";
+import type { Locale } from "../../types";
 import { withBasePath } from "../../asset-path";
-import { localize } from "../../localize";
 import "./CasesSection.css";
+
+function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
+  const copy = casesSectionCopy[locale];
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
+  const Icon = expanded ? Minus : Plus;
+
+  return (
+    <article className="DSLEVIS-cases__item">
+      <div className="DSLEVIS-cases__overview">
+        <div className="DSLEVIS-cases__media" data-cover={item.coverStyle}>
+          <img src={withBasePath(item.cover)} alt="" loading="lazy" />
+        </div>
+
+        <p className="DSLEVIS-cases__company">{item.company}</p>
+        <h3 className="DSLEVIS-cases__title">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            onClick={() => setExpanded((open) => !open)}
+          >
+            {item.title}
+            <Icon aria-hidden="true" size={20} />
+          </button>
+        </h3>
+        <p className="DSLEVIS-cases__context">{item.context[locale]}</p>
+      </div>
+
+      <div id={detailsId} className="DSLEVIS-cases__details" hidden={!expanded}>
+        <dl>
+          <dt>{copy.workLabel}</dt>
+          <dd>{item.work[locale]}</dd>
+          <dt>{copy.resultLabel}</dt>
+          <dd>{item.result[locale]}</dd>
+        </dl>
+        {item.reference && (
+          <a
+            href={item.reference.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${item.reference.label[locale]} (${copy.newTab})`}
+          >
+            {item.reference.label[locale]}
+            <ArrowUpRight aria-hidden="true" size={16} />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
 
 export function CasesSection({ locale, style }: CasesSectionProps) {
   const copy = casesSectionCopy[locale];
 
   return (
-    <section id="cases" className="DSLEVIS-section DSLEVIS-section--cases DSLEVIS-reveal" style={style}>
-      <p className="DSLEVIS-section__kicker">
-        <FolderKanban aria-hidden="true" size={15} />
-        <span>{copy.navLabel}</span>
-      </p>
-      <h3 className="DSLEVIS-section__title">{copy.casesTitle}</h3>
-      <p className="DSLEVIS-section__lead">{copy.casesText}</p>
-
+    <section id="cases" className="DSLEVIS-section DSLEVIS-section--cases" style={style}>
+      <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
       <div className="DSLEVIS-cases__list">
         {caseStudies.map((item) => (
-          <article className="DSLEVIS-cases__item" key={item.title}>
-            <div className="DSLEVIS-cases__media">
-              <img src={withBasePath(item.cover)} alt={item.title} loading="lazy" />
-            </div>
-
-            <div className="DSLEVIS-cases__content">
-              <div className="DSLEVIS-cases__header">
-                <p className="DSLEVIS-cases__company">{item.company}</p>
-                <h4>{item.title}</h4>
-                <p className="DSLEVIS-cases__context">{item.context[locale]}</p>
-              </div>
-
-              <ul className="DSLEVIS-cases__highlights">
-                {item.highlights.map((highlight) => {
-                  const label = localize(highlight, locale);
-                  return <li key={label}>{label}</li>;
-                })}
-              </ul>
-
-              <div className="DSLEVIS-cases__columns">
-                <div>
-                  <h5>{copy.labels.decisions}</h5>
-                  <ul>
-                    {item.decisions.map((decision) => (
-                      <li key={decision[locale]}>{decision[locale]}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h5>{copy.labels.impact}</h5>
-                  <ul>
-                    {item.impact.map((impact) => (
-                      <li key={impact[locale]}>{impact[locale]}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="DSLEVIS-cases__actions">
-                <Button asChild size="sm" variant="secondary">
-                  <a className="DSLEVIS-cases__button" href={item.link} target="_blank" rel="noreferrer">
-                    <span>{copy.ctas.openReference}</span>
-                    <ArrowUpRight aria-hidden="true" size={16} />
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </article>
+          <Project key={item.title} item={item} locale={locale} />
         ))}
       </div>
     </section>

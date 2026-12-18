@@ -1,49 +1,25 @@
-import { BriefcaseBusiness } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { careerJourney, experienceSectionCopy } from "./ExperienceSection.content";
 import type { ExperienceSectionProps } from "./ExperienceSection.types";
-import { localize } from "../../localize";
 import "./ExperienceSection.css";
 
 export function ExperienceSection({ locale, style }: ExperienceSectionProps) {
-  const copy = experienceSectionCopy[locale];
-
   return (
-    <section id="experience" className="DSLEVIS-section DSLEVIS-section--experience DSLEVIS-reveal" style={style}>
-      <p className="DSLEVIS-section__kicker">
-        <BriefcaseBusiness aria-hidden="true" size={15} />
-        <span>{copy.navLabel}</span>
-      </p>
-      <h3 className="DSLEVIS-section__title">{copy.careerTitle}</h3>
-      <p className="DSLEVIS-section__lead">{copy.careerText}</p>
-
+    <section id="experience" className="DSLEVIS-section DSLEVIS-section--experience" style={style}>
+      <h2 className="DSLEVIS-section__title">{experienceSectionCopy[locale].careerTitle}</h2>
       <div className="DSLEVIS-experience__list">
-        {careerJourney.map((item) => (
-          <article key={item.company} className="DSLEVIS-experience__item">
-            <p className="DSLEVIS-experience__period">{item.period[locale]}</p>
-            <div className="DSLEVIS-experience__content">
-              <h4>{item.company}</h4>
-              <p className="DSLEVIS-experience__title">{item.title[locale]}</p>
-              <p>{item.role[locale]}</p>
-              <div className="DSLEVIS-experience__group">
-                <span className="DSLEVIS-experience__label">{copy.projectsLabel}</span>
-                <ul className="DSLEVIS-experience__tags">
-                  {item.projects.map((project) => {
-                    const label = localize(project, locale);
-                    return <li key={label}>{label}</li>;
-                  })}
-                </ul>
-              </div>
-
-              <div className="DSLEVIS-experience__group">
-                <span className="DSLEVIS-experience__label">{copy.technologiesLabel}</span>
-                <ul className="DSLEVIS-experience__tags DSLEVIS-experience__tags--stack">
-                  {item.technologies.map((technology) => (
-                    <li key={technology}>{technology}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </article>
+        {careerJourney.map((item, index) => (
+          <details className="DSLEVIS-experience__item" key={`${item.company}-${item.title}`} open={index === 0}>
+            <summary className="DSLEVIS-experience__summary">
+              <h3 className="DSLEVIS-experience__heading">
+                <span className="DSLEVIS-experience__period">{item.period[locale]}</span>
+                <span className="DSLEVIS-experience__company">{item.company}</span>
+                <span className="DSLEVIS-experience__title" lang="en">{item.title}</span>
+                <ChevronDown className="DSLEVIS-experience__icon" size={20} aria-hidden="true" />
+              </h3>
+            </summary>
+            <p className="DSLEVIS-experience__description">{item.role[locale]}</p>
+          </details>
         ))}
       </div>
     </section>

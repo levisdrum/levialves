@@ -3,167 +3,139 @@ import type { CasesSectionCopy, CaseStudy } from "./CasesSection.types";
 
 export const casesSectionCopy: Record<Locale, CasesSectionCopy> = {
   pt: {
-    navLabel: "Casos",
-    casesTitle: "Casos de uso de Design Systems",
-    casesText: "Contexto, decisões e resultado dos Design Systems em que trabalhei. Sem código proprietário.",
-    labels: {
-      decisions: "Decisões",
-      impact: "Impacto"
-    },
-    ctas: {
-      openReference: "Abrir referência"
-    }
+    casesTitle: "Projetos selecionados",
+    workLabel: "O que fiz",
+    resultLabel: "Resultado",
+    newTab: "abre em nova aba"
   },
   en: {
-    navLabel: "Use cases",
-    casesTitle: "Design System use cases",
-    casesText: "Context, decisions and results from the Design Systems I worked on. No proprietary code.",
-    labels: {
-      decisions: "Decisions",
-      impact: "Impact"
-    },
-    ctas: {
-      openReference: "Open reference"
-    }
+    casesTitle: "Selected work",
+    workLabel: "My role",
+    resultLabel: "Outcome",
+    newTab: "opens in a new tab"
   }
 };
 
 export const caseStudies: CaseStudy[] = [
   {
+    title: "Maestro Web",
+    company: "Adapta",
+    cover: "/img/projects/maestro.svg",
+    context: {
+      pt: "Uma interface para criar agentes de IA e acompanhar em tempo real como eles trabalham juntos no chat.",
+      en: "A chat interface for creating AI agents and following their collaboration in real time."
+    },
+    work: {
+      pt: "Desenvolvi a nova interface web, do editor de mensagens ao histórico de conversas. Implementei a criação de bots no chat e usei UI generativa para que os agentes pudessem responder com gráficos, tabelas e formulários interativos.",
+      en: "I built the new web interface, from the message composer to conversation history. I added bot creation in chat and implemented generative UI so agents could respond with interactive charts, tables and forms."
+    },
+    result: {
+      pt: "Em um teste local com 400 mensagens e CPU desacelerada em 4×, a latência de interação no p75 caiu de cerca de 200 ms para 48 ms. Também reduzi de 21 para 17 as chamadas de API necessárias para abrir uma conversa.",
+      en: "In a local test with 400 messages and 4× CPU throttling, p75 interaction latency fell from about 200 ms to 48 ms. I also reduced the number of API calls needed to open a conversation from 21 to 17."
+    }
+  },
+  {
+    title: "Adapta ONE",
+    company: "Adapta",
+    cover: "/img/projects/adapta-one.svg",
+    context: {
+      pt: "Um motor de IA para gerar e editar apresentações no próprio chat e exportar os slides em PDF e PPTX.",
+      en: "An AI presentation engine for generating and editing slides directly in chat and exporting them to PDF and PPTX."
+    },
+    work: {
+      pt: "Criei o motor de apresentações que substituiu a API paga do Gamma. Também separei o novo chat do frontend legado e estruturei a base do Tourmaline, o design system da Adapta, com componentes acessíveis e testes automatizados.",
+      en: "I built the presentation engine that replaced the paid Gamma API. I also isolated the new chat from the legacy frontend and laid the foundations of Tourmaline, Adapta’s design system, with accessible components and automated tests."
+    },
+    result: {
+      pt: "A geração própria reduziu o custo por apresentação. Em testes locais do chat, a latência de digitação no p75 caiu de 224 ms para 128 ms com 200 mensagens. Com 800 mensagens, o maior intervalo entre quadros durante o streaming caiu de 50,1 ms para 16,8 ms.",
+      en: "In-house generation reduced the cost per presentation. In local chat benchmarks, p75 typing latency dropped from 224 ms to 128 ms with 200 messages. With 800 messages, the longest gap between frames during streaming fell from 50.1 ms to 16.8 ms."
+    }
+  },
+  {
     title: "Flora Design System",
     company: "Grupo Boticário",
     cover: "/img/projects/flora.png",
-    link: "https://medium.com/gbtech/cultivando-design-systems-no-grupo-botic%C3%A1rio-6a6c57dfe137",
-    highlights: ["Tokens", "Codemods", "MCP", "Web + mobile"],
+    coverStyle: "wordmark",
     context: {
-      pt: "26 marcas e produtos, mais de 3.000 pessoas de engenharia e 120 de design usando a mesma base, na web e no mobile.",
-      en: "26 brands and products, 3,000+ engineers and 120 designers on the same foundation, across web and mobile."
+      pt: "Uma biblioteca compartilhada por mais de 3 mil engenheiros e 120 designers em 26 marcas e produtos.",
+      en: "A shared library used by more than 3,000 engineers and 120 designers across 26 brands and products."
     },
-    decisions: [
-      {
-        pt: "Arquitetura de longo prazo para React, Flutter e React Native.",
-        en: "Long-term architecture for React, Flutter and React Native."
-      },
-      {
-        pt: "Troca do Stitches e do Radix por soluções internas, com codemods para migrar centenas de repositórios.",
-        en: "Replaced Stitches and Radix with in-house solutions, with codemods to migrate hundreds of repositories."
-      },
-      {
-        pt: "Modelo de inner source para outros times contribuírem.",
-        en: "Inner source model so other teams could contribute."
-      }
-    ],
-    impact: [
-      {
-        pt: "425+ repositórios React usando o Flora.",
-        en: "425+ React repositories using Flora."
-      },
-      {
-        pt: "Assistente de IA interno (MCP) para montar dashboards e MVPs com o Flora em semanas, não meses.",
-        en: "An internal AI assistant (MCP) for building dashboards and MVPs with Flora in weeks, not months."
-      },
-      {
-        pt: "Palestras no Web Summit e no TDC sobre estratégia e ROI de Design System.",
-        en: "Talks at Web Summit and TDC on Design System strategy and ROI."
-      }
-    ]
-  },
-  {
-    title: "Prisma Design System",
-    company: "Livelo",
-    cover: "/img/projects/prisma.png",
-    link: "https://designsystem.livelo.com.br/",
-    highlights: [
-      { pt: "Governança", en: "Governance" },
-      { pt: "Documentação", en: "Documentation" },
-      "E-commerce",
-      { pt: "Adoção", en: "Adoption" }
-    ],
-    context: {
-      pt: "Construção de base única para reduzir redundância de UI em ecossistema de produto complexo.",
-      en: "Creation of a shared foundation to reduce UI redundancy in a complex product ecosystem."
+    work: {
+      pt: "Defini a arquitetura para React, Flutter e React Native e liderei a substituição do Stitches e do Radix por soluções internas. Escrevi codemods para automatizar migrações em centenas de repositórios e abri o projeto a contribuições dos times de produto.",
+      en: "I defined the architecture for React, Flutter and React Native and led the move from Stitches and Radix to in-house solutions. I wrote codemods to automate migrations across hundreds of repositories and opened the project to contributions from product teams."
     },
-    decisions: [
-      {
-        pt: "Estruturação de pilares técnicos e práticas de governança desde o início.",
-        en: "Technical pillars and governance practices structured from day one."
-      },
-      {
-        pt: "Documentação orientada à adoção e onboarding rápido.",
-        en: "Documentation designed for adoption and faster onboarding."
-      }
-    ],
-    impact: [
-      {
-        pt: "Aumento de reuso e redução de retrabalho de interface.",
-        en: "Higher reuse and reduced interface rework."
-      },
-      {
-        pt: "Entrega mais consistente entre squads e canais.",
-        en: "More consistent delivery across squads and channels."
-      }
-    ]
-  },
-  {
-    title: "Annecy Design System",
-    company: "Banco Carrefour",
-    cover: "/img/projects/annecy.png",
-    link: "https://www.awards.zeroheight.com/voting/a11y-bc",
-    highlights: ["Web Components", "Zeroheight", "WCAG AA", { pt: "Multimarca", en: "Multi-brand" }],
-    context: {
-      pt: "Design System multimarca para o Banco Carrefour e outros produtos do grupo, como o Atacadão: mais de 20 produtos digitais e cerca de 1.000 pessoas de engenharia.",
-      en: "Multi-brand Design System for Banco Carrefour and other Carrefour products such as Atacadão: 20+ digital products and about 1,000 engineers."
+    result: {
+      pt: "Mais de 425 repositórios React usavam o Flora. Com o assistente de IA e o servidor MCP que desenvolvi, os times passaram a criar dashboards e MVPs em semanas em vez de meses. Apresentei esse trabalho no Web Summit e no TDC.",
+      en: "More than 425 React repositories used Flora. With the AI assistant and MCP server I built, teams could create dashboards and MVPs in weeks instead of months. I presented this work at Web Summit and TDC."
     },
-    decisions: [
-      {
-        pt: "Web Components para atender times de Angular e React.",
-        en: "Web Components so both Angular and React teams could use it."
-      },
-      {
-        pt: "WCAG AA como requisito de todo componente.",
-        en: "WCAG AA as the baseline for every component."
-      }
-    ],
-    impact: [
-      {
-        pt: "Primeiros 30 componentes prontos para produção em cerca de um mês e meio, com a Meiuca.",
-        en: "First 30 production-ready components in about six weeks, with Meiuca."
-      },
-      {
-        pt: "Métricas de adoção, versões em uso e consumo de componentes por repositório.",
-        en: "Metrics for adoption, versions in use and component usage per repository."
-      }
-    ]
+    reference: {
+      href: "https://medium.com/gbtech/cultivando-design-systems-no-grupo-botic%C3%A1rio-6a6c57dfe137",
+      label: { pt: "Ler o artigo sobre o Flora", en: "Read about Flora" }
+    }
   },
   {
     title: "KDLS Design System",
     company: "Kenlo",
     cover: "/img/projects/kenlo.png",
-    link: "https://www.behance.net/gallery/173815939/Kenlo-Design-System",
-    highlights: ["Web Components", "Style Dictionary", "Flutter", "Zeroheight"],
+    coverStyle: "monogram",
     context: {
-      pt: "Design System criado do zero para os cinco produtos da Kenlo: CRM, locação, sites, marketplace e BI.",
-      en: "Design System built from scratch for Kenlo's five products: CRM, rentals, websites, marketplace and BI."
+      pt: "Componentes e tokens para cinco produtos do mercado imobiliário, do CRM à gestão de locações.",
+      en: "Components and design tokens for five real estate products, from CRM to rental management."
     },
-    decisions: [
-      {
-        pt: "Web Components para atender React, Angular e Vue com a mesma biblioteca.",
-        en: "Web Components so React, Angular and Vue apps could share one library."
-      },
-      {
-        pt: "Tokens no Style Dictionary distribuídos para web, Flutter, iOS e Android.",
-        en: "Tokens in Style Dictionary, shipped to web, Flutter, iOS and Android."
-      }
-    ],
-    impact: [
-      {
-        pt: "Biblioteca Flutter que acelerou a entrega do app da Kenlo.",
-        en: "A Flutter library that sped up delivery of the Kenlo app."
-      },
-      {
-        pt: "Time de engenharia de Design System trabalhando com mais de 20 pessoas de design.",
-        en: "A Design System engineering team working with 20+ designers."
-      }
-    ]
+    work: {
+      pt: "Liderei o time de engenharia e trabalhei com mais de 20 designers na criação do KDLS. Escolhi Web Components para a biblioteca web e usei o Style Dictionary para distribuir tokens para web, Flutter, iOS e Android.",
+      en: "I led the engineering team and worked with more than 20 designers to build KDLS. I chose Web Components for the web library and used Style Dictionary to distribute design tokens to web, Flutter, iOS and Android."
+    },
+    result: {
+      pt: "Times de React, Angular e Vue puderam usar a mesma biblioteca. No mobile, a reutilização dos componentes em Flutter acelerou o desenvolvimento do aplicativo da Kenlo.",
+      en: "Teams using React, Angular and Vue could share a single library. On mobile, reusable Flutter components sped up development of the Kenlo app."
+    },
+    reference: {
+      href: "https://www.behance.net/gallery/173815939/Kenlo-Design-System",
+      label: { pt: "Ver o KDLS no Behance", en: "View KDLS on Behance" }
+    }
+  },
+  {
+    title: "Annecy Design System",
+    company: "Banco Carrefour",
+    cover: "/img/projects/annecy.png",
+    coverStyle: "wordmark",
+    context: {
+      pt: "Um design system para mais de 20 produtos digitais do Banco Carrefour, do Atacadão e de outras marcas do grupo.",
+      en: "A design system for more than 20 digital products across Banco Carrefour, Atacadão and other Carrefour brands."
+    },
+    work: {
+      pt: "Liderei a implementação de frontend em parceria com a Meiuca. Adotamos Web Components para atender Angular e React e definimos o nível AA das WCAG como referência de acessibilidade para cada componente.",
+      en: "I led the frontend implementation with Meiuca. We chose Web Components to support Angular and React, with WCAG Level AA as the accessibility baseline for every component."
+    },
+    result: {
+      pt: "Entregamos os primeiros 30 componentes prontos para produção em cerca de seis semanas. Com o time de dados, passei a acompanhar as versões da biblioteca e o uso de cada componente nos repositórios.",
+      en: "We shipped the first 30 production-ready components in about six weeks. I worked with the data team to track library versions and component usage across repositories."
+    },
+    reference: {
+      href: "https://www.awards.zeroheight.com/voting/a11y-bc",
+      label: { pt: "Ver o Annecy no Zeroheight", en: "View Annecy on Zeroheight" }
+    }
+  },
+  {
+    title: "Livelo Design System",
+    company: "Livelo",
+    cover: "/img/projects/livelo2.png",
+    context: {
+      pt: "Um guia de estilos e componentes reutilizáveis para o e-commerce de pontos durante a migração para o Oracle Commerce Cloud.",
+      en: "A style guide and reusable components for a points-based marketplace migrating to Oracle Commerce Cloud."
+    },
+    work: {
+      pt: "Como consultor na Compasso, liderei a migração do frontend do marketplace. Já na Livelo, ajudei a criar as bases do design system e desenvolvi componentes que os times podiam usar fora da aplicação legada em Knockout.js.",
+      en: "As a consultant at Compasso, I led the marketplace frontend migration. After joining Livelo, I helped build the foundations of its design system and developed components that teams could use outside the legacy Knockout.js app."
+    },
+    result: {
+      pt: "A documentação e a biblioteca permitiram que os times reaproveitassem padrões de interface nos fluxos de compra e de pagamento, reduzindo o retrabalho.",
+      en: "The documentation and component library helped teams reuse interface patterns across shopping and payment flows, reducing duplicate work."
+    },
+    reference: {
+      href: "https://designsystem.livelo.com.br/",
+      label: { pt: "Explorar o design system da Livelo", en: "Explore Livelo’s design system" }
+    }
   }
 ];

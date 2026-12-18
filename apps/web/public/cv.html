@@ -3,8 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Levi Alves | Resume</title>
-    <!-- Mesmas fontes do portfólio (App.css): Manrope no texto, Space Grotesk nos títulos. -->
+    <title>Levi Alves | Currículo · Senior Frontend Engineer</title>
+    <meta name="description" content="Currículo em português e inglês de Levi Alves. Engenharia frontend, produtos de IA na Adapta, performance web e Design Systems." />
+    <link rel="canonical" href="https://levisdrum.github.io/levialves/cv.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Levi Alves | Senior Frontend Engineer" />
+    <meta property="og:description" content="Currículo em português e inglês. AI products, web performance and design systems." />
+    <meta property="og:url" content="https://levisdrum.github.io/levialves/cv.html" />
+    <meta property="og:image" content="https://levisdrum.github.io/levialves/levi-alves.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -152,6 +162,19 @@
         color: #c2c2c2;
       }
 
+      .DSLEVIS-cv { overflow-wrap: anywhere; }
+      #en-title { scroll-margin-top: 6rem; }
+      @media screen {
+        :root[data-theme="light"] { color-scheme: light; }
+        [data-theme="light"] body { background: #faf9f6; color: #1b1b19; }
+        [data-theme="light"] .DSLEVIS-cv :is(p, li, a, .DSLEVIS-cv__meta) { color: #34342f; }
+        [data-theme="light"] .DSLEVIS-cv :is(.DSLEVIS-cv__back, .DSLEVIS-cv__lang) {
+          background: #fff;
+          border-color: #d6d4cd;
+        }
+        [data-theme="light"] .DSLEVIS-cv__back:focus-visible { outline-color: #b4360b; }
+      }
+
       @media (max-width: 680px) {
         .DSLEVIS-cv {
           width: min(980px, calc(100% - 1.2rem));
@@ -283,7 +306,7 @@
 
       <p class="DSLEVIS-cv__eyebrow">Currículo · Resume</p>
       <h1 class="DSLEVIS-cv__name">Levi Alves</h1>
-      <p class="DSLEVIS-cv__role">Senior Frontend Engineer · Design Systems</p>
+      <p class="DSLEVIS-cv__role">Senior Frontend Engineer · AI Products &amp; Design Systems</p>
 
       <div class="DSLEVIS-cv__meta">
         <span>São Paulo, Brasil</span>
@@ -316,7 +339,7 @@
         <h2>Experiência</h2>
 
         <h3>Adapta</h3>
-        <p class="DSLEVIS-cv__muted">Engenheiro Frontend Sênior · ago. 2026 – hoje · remoto</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · ago. 2026 – hoje · remoto</p>
         <ul>
           <li>Maestro Web, a plataforma de agentes de IA: construí o novo app web e fiz dele a única interface. Modo Bot, UI generativa no chat e visualizador de arquivos.</li>
           <li>Conversas longas: latência de interação p75 de cerca de 200 ms para 48 ms num teste local com 400 mensagens e CPU 4x mais lenta. Abrir uma conversa passou de 21 para 17 chamadas de API.</li>
@@ -326,7 +349,7 @@
         </ul>
 
         <h3>Grupo Boticário</h3>
-        <p class="DSLEVIS-cv__muted">Engenheiro de Design System Especialista · ago. 2022 – jul. 2026 · remoto</p>
+        <p class="DSLEVIS-cv__muted">Specialist Frontend Engineer · ago. 2022 – jul. 2026 · remoto</p>
         <ul>
           <li>Flora, o Design System de 26 marcas e produtos, com mais de 3.000 pessoas de engenharia e 120 de design, na web e no mobile (React, Flutter, React Native).</li>
           <li>Liderei a troca do Stitches e do Radix por soluções internas e escrevi codemods para migrar centenas de repositórios.</li>
@@ -336,35 +359,35 @@
         </ul>
 
         <h3>Kenlo</h3>
-        <p class="DSLEVIS-cv__muted">Líder de Design System · ago. 2021 – ago. 2022</p>
+        <p class="DSLEVIS-cv__muted">Lead Frontend Engineer · ago. 2021 – ago. 2022</p>
         <ul>
           <li>Criei o KDLS do zero para cinco produtos (CRM, locação, sites, marketplace e BI) e liderei o time de engenharia do Design System, trabalhando com mais de 20 pessoas de design.</li>
           <li>Web Components para React, Angular e Vue; Flutter no mobile; tokens com Style Dictionary para web, Flutter, iOS e Android.</li>
         </ul>
 
         <h3>Banco Carrefour</h3>
-        <p class="DSLEVIS-cv__muted">Engenheiro de Design System · nov. 2020 – ago. 2021</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · nov. 2020 – ago. 2021</p>
         <ul>
           <li>Referência técnica na criação do Annecy, Design System multimarca para mais de 20 produtos digitais e cerca de 1.000 pessoas de engenharia.</li>
           <li>Com a Meiuca, os primeiros 30 componentes prontos para produção em cerca de um mês e meio. Web Components para Angular e React, WCAG AA em todo componente.</li>
         </ul>
 
         <h3>Livelo</h3>
-        <p class="DSLEVIS-cv__muted">Desenvolvedor Frontend · fev. 2020 – nov. 2020</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · fev. 2020 – nov. 2020</p>
         <p>Contratado direto depois do projeto pela Compasso. Migração do e-commerce para o Oracle Commerce Cloud e começo do Prisma, o Design System da Livelo.</p>
 
         <h3>Compasso</h3>
-        <p class="DSLEVIS-cv__muted">Desenvolvedor Frontend, depois Especialista · jul. 2018 – fev. 2020</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer → Specialist Frontend Engineer · jul. 2018 – fev. 2020</p>
         <p>E-commerce de pontos da Livelo.</p>
 
         <h3>Wunderman Thompson</h3>
-        <p class="DSLEVIS-cv__muted">Tech Lead Frontend · mar. 2018 – mai. 2018</p>
+        <p class="DSLEVIS-cv__muted">Lead Frontend Engineer · mar. 2018 – mai. 2018</p>
 
         <h3>MJV Technology &amp; Innovation</h3>
-        <p class="DSLEVIS-cv__muted">Desenvolvedor Frontend · out. 2015 – fev. 2018</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · out. 2015 – fev. 2018</p>
 
         <h3>Antes</h3>
-        <p>ID360° New Media, desenvolvedor frontend (jan. 2013 – jun. 2015). M.Thomaz Comunicação, web designer (ago. 2012 – jan. 2013).</p>
+        <p>ID360° New Media, Senior Frontend Engineer (jan. 2013 – jun. 2015). M.Thomaz Comunicação, Web Designer &amp; Frontend Engineer (ago. 2012 – jan. 2013).</p>
 
         <h2>Idiomas</h2>
         <ul>
@@ -406,7 +429,7 @@
         </ul>
 
         <h3>Grupo Boticário</h3>
-        <p class="DSLEVIS-cv__muted">Specialist Design System Engineer · Aug 2022 – Jul 2026 · remote</p>
+        <p class="DSLEVIS-cv__muted">Specialist Frontend Engineer · Aug 2022 – Jul 2026 · remote</p>
         <ul>
           <li>Flora, the Design System for 26 brands and products, 3,000+ engineers and 120 designers, on web and mobile (React, Flutter, React Native).</li>
           <li>Led the move away from Stitches and Radix to in-house solutions and wrote codemods to migrate hundreds of repositories.</li>
@@ -416,35 +439,35 @@
         </ul>
 
         <h3>Kenlo</h3>
-        <p class="DSLEVIS-cv__muted">Design System Lead · Aug 2021 – Aug 2022</p>
+        <p class="DSLEVIS-cv__muted">Lead Frontend Engineer · Aug 2021 – Aug 2022</p>
         <ul>
           <li>Built KDLS from scratch for five products (CRM, rentals, websites, marketplace and BI) and led the Design System engineering team, working with 20+ designers.</li>
           <li>Web Components for React, Angular and Vue; Flutter on mobile; Style Dictionary tokens for web, Flutter, iOS and Android.</li>
         </ul>
 
         <h3>Banco Carrefour</h3>
-        <p class="DSLEVIS-cv__muted">Design System Engineer · Nov 2020 – Aug 2021</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · Nov 2020 – Aug 2021</p>
         <ul>
           <li>Technical reference for Annecy, a multi-brand Design System for 20+ digital products and about 1,000 engineers.</li>
           <li>With Meiuca, the first 30 production-ready components in about six weeks. Web Components for Angular and React, WCAG AA on every component.</li>
         </ul>
 
         <h3>Livelo</h3>
-        <p class="DSLEVIS-cv__muted">Frontend Developer · Feb 2020 – Nov 2020</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · Feb 2020 – Nov 2020</p>
         <p>Hired directly after the Compasso engagement. Moved the e-commerce to Oracle Commerce Cloud and worked on the early stages of Prisma, Livelo's Design System.</p>
 
         <h3>Compasso</h3>
-        <p class="DSLEVIS-cv__muted">Frontend Developer, then Specialist · Jul 2018 – Feb 2020</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer → Specialist Frontend Engineer · Jul 2018 – Feb 2020</p>
         <p>Livelo's points e-commerce.</p>
 
         <h3>Wunderman Thompson</h3>
-        <p class="DSLEVIS-cv__muted">Frontend Tech Lead · Mar 2018 – May 2018</p>
+        <p class="DSLEVIS-cv__muted">Lead Frontend Engineer · Mar 2018 – May 2018</p>
 
         <h3>MJV Technology &amp; Innovation</h3>
-        <p class="DSLEVIS-cv__muted">Frontend Developer · Oct 2015 – Feb 2018</p>
+        <p class="DSLEVIS-cv__muted">Senior Frontend Engineer · Oct 2015 – Feb 2018</p>
 
         <h3>Earlier</h3>
-        <p>ID360° New Media, frontend developer (Jan 2013 – Jun 2015). M.Thomaz Comunicação, web designer (Aug 2012 – Jan 2013).</p>
+        <p>ID360° New Media, Senior Frontend Engineer (Jan 2013 – Jun 2015). M.Thomaz Comunicação, Web Designer &amp; Frontend Engineer (Aug 2012 – Jan 2013).</p>
 
         <h2>Languages</h2>
         <ul>
@@ -462,7 +485,9 @@
         var idx = path.lastIndexOf("/cv.html");
         var base = idx >= 0 ? path.slice(0, idx + 1) : "/";
 
-        backLink.setAttribute("href", base || "/");
+        const english = window.location.hash === "#en-title";
+        backLink.setAttribute("href", english ? base + "en/" : base);
+        if (english) backLink.textContent = "Back to portfolio";
       })();
     </script>
   </body>
