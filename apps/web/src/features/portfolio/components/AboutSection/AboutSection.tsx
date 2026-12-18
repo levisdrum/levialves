@@ -8,9 +8,9 @@ export function AboutSection({ locale }: AboutSectionProps) {
   const copy = aboutSectionCopy[locale];
   return (
     <section id="about" className="DSLEVIS-section DSLEVIS-about">
-      <h2 className="DSLEVIS-section__title">{copy.title}</h2>
       <div className="DSLEVIS-about__bio">
         <div>
+          <h2 className="DSLEVIS-section__title">{copy.title}</h2>
           <p>{copy.work}</p>
           <p>{copy.music}</p>
         </div>

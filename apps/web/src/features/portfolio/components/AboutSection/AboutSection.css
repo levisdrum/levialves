@@ -1,12 +1,18 @@
 .DSLEVIS-about__bio {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.12fr 1fr;
   align-items: center;
   gap: clamp(1.25rem, 5vw, 5rem);
-  margin-bottom: clamp(3rem, 6vw, 6rem);
+  margin-bottom: clamp(2.25rem, 4.5vw, 4.5rem);
 }
-.DSLEVIS-about__bio p { color: var(--DSLEVIS-color-foreground-muted); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.7; }
-.DSLEVIS-about__bio p + p { margin-top: 1.2em; }
+.DSLEVIS-about__bio .DSLEVIS-section__title { margin-bottom: clamp(1rem, 1.8vw, 2rem); }
+.DSLEVIS-about__bio p {
+  color: var(--DSLEVIS-color-foreground-muted);
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.DSLEVIS-about__bio p + p { margin-top: 1em; }
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% cover 10vh) {
     .DSLEVIS-about__bio p {
@@ -19,7 +25,7 @@
 .DSLEVIS-about img { width: 100%; height: auto; border-radius: var(--DSLEVIS-radius-lg); }
 .DSLEVIS-about__bio img {
   justify-self: center;
-  max-width: min(23rem, 78%);
+  max-width: min(25rem, 88%);
   border-radius: 50%;
 }
 .DSLEVIS-about__mosaic img { aspect-ratio: 1.45; object-fit: cover; }
@@ -36,7 +42,9 @@
 .DSLEVIS-about dd { margin: .4rem 0 0; color: var(--DSLEVIS-color-foreground-muted); }
 @media (max-width: 820px) {
   .DSLEVIS-about__bio, .DSLEVIS-about dl { grid-template-columns: 1fr; }
-  .DSLEVIS-about__bio img { grid-row: 1; max-width: min(17rem, 72%); }
+  .DSLEVIS-about__bio { gap: 1.25rem; }
+  .DSLEVIS-about__bio img { grid-row: 1; max-width: clamp(9rem, 45vw, 13rem); }
+  .DSLEVIS-about__bio .DSLEVIS-section__title { text-align: center; }
   .DSLEVIS-about__mosaic { grid-template-columns: 1fr 1fr; }
   .DSLEVIS-about__mosaic img:first-child { grid-column: 1 / -1; }
 }

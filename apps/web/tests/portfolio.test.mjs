@@ -183,6 +183,9 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
   test(`${lang} shows Levi’s portrait only in the bio and keeps the live show in the gallery`, () => {
     const about = html.match(/<section\b[^>]*id="about".*?<\/section>/s)[0];
     const [bio, gallery] = about.split("<details>");
+    const title = bio.match(/<h2\b.*?<\/h2>/s)[0];
+    assert.equal(text(title), path ? "About me" : "Sobre mim");
+    assert.match(bio, /<\/h2>\s*<p>/);
     const photos = bio.match(/<img\b[^>]*>/g).map(attributes);
     assert.equal(photos.length, 1);
     const [portrait] = photos;
