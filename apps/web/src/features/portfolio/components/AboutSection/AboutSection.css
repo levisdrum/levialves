@@ -7,7 +7,8 @@
 }
 .DSLEVIS-about__bio p { color: var(--DSLEVIS-color-foreground-muted); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.7; }
 .DSLEVIS-about__bio p + p { margin-top: 1.2em; }
-.DSLEVIS-about img { width: 100%; aspect-ratio: 1.45; border-radius: var(--DSLEVIS-radius-lg); object-fit: cover; }
+.DSLEVIS-about img { width: 100%; height: auto; border-radius: var(--DSLEVIS-radius-lg); }
+.DSLEVIS-about__mosaic img { aspect-ratio: 1.45; object-fit: cover; }
 .DSLEVIS-about details { border-top: 1px solid var(--DSLEVIS-color-border); }
 .DSLEVIS-about summary { padding-block: 1.2rem; font-weight: 700; cursor: pointer; }
 .DSLEVIS-about summary::marker { color: var(--DSLEVIS-color-accent); }
@@ -17,26 +18,4 @@
 @media (max-width: 820px) {
   .DSLEVIS-about__bio, .DSLEVIS-about dl { grid-template-columns: 1fr; }
   .DSLEVIS-about__mosaic { grid-template-columns: 1fr 1fr; }
-}
-
-.DSLEVIS-about__photos {
-  position: relative;
-  width: 94%;
-  max-width: 38rem;
-  justify-self: center;
-  isolation: isolate;
-  aspect-ratio: 1.35;
-
-  img {
-    position: absolute;
-    border: clamp(.4rem, 1vw, .85rem) solid #fffaf2;
-    box-shadow: 0 1rem 2.2rem #0003;
-    border-radius: .25rem;
-    transition: transform .3s ease;
-  }
-  img:first-child { width: 54%; aspect-ratio: 1; top: 0; right: 1%; rotate: 9deg; }
-  img:last-child { width: 62%; left: 1%; bottom: 0; rotate: -8deg; }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .DSLEVIS-about__photos img:hover { transform: scale(1.06) rotate(-3deg); z-index: 1; }
 }

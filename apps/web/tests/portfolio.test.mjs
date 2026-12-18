@@ -31,7 +31,9 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.ok(root, "missing root element");
     assert.equal(text(root[1].match(/<h1\b.*?<\/h1>/s)?.[0] ?? ""), "Levi Alves");
     const images = html.match(/<img\b[^>]*>/g).map(attributes);
-    assert.ok(images.some(({ src, alt }) => src.endsWith("/img/levi-alves.png") && alt === "Levi Alves"));
+    const portraits = images.filter(({ src }) => src.endsWith("/img/levi-alves.png"));
+    assert.equal(portraits.length, 1);
+    assert.equal(portraits[0].alt, "Levi Alves");
     assert.ok(html.includes('href="https://www.linkedin.com/in/levioliveira/"'));
   });
 
@@ -44,6 +46,16 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.ok(intro.includes('href="#cases"'));
     assert.ok(intro.includes(`href="${meta("app-base-url")}cv.html${path ? "#en-title" : ""}"`));
     assert.doesNotMatch(intro, /aria-keyshortcuts|<audio\b/);
+  });
+
+  test(`${lang} features one live show photo in the bio and keeps the other photos in the gallery`, () => {
+    const about = html.match(/<section\b[^>]*id="about".*?<\/section>/s)[0];
+    const [bio, gallery] = about.split("<details>");
+    const photos = bio.match(/<img\b[^>]*>/g).map(attributes);
+    assert.equal(photos.length, 1);
+    assert.match(photos[0].alt, path ? /drums/ : /bateria/);
+    assert.equal(gallery.match(/<img\b/g).length, 6);
+    assert.ok(!gallery.includes(photos[0].src));
   });
 
   test(`${lang} shows all six projects with the default filter selected`, () => {

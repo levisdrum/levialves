@@ -51,7 +51,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     .DSLEVIS-section__title,
     .DSLEVIS-cases__media,
     .DSLEVIS-technology__group,
-    .DSLEVIS-about__photos img {
+    .DSLEVIS-about__bio img {
       animation: DSLEVIS-enter linear both;
       animation-timeline: view();
       animation-range: entry 0% cover min(18vh, 10rem);
@@ -59,8 +59,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
     .DSLEVIS-section__title { animation-name: DSLEVIS-wipe; }
     .DSLEVIS-cases__media { animation-name: DSLEVIS-unfold; }
     @media (min-width: 48rem) {
-      .DSLEVIS-cases__list article:nth-child(even) .DSLEVIS-cases__media,
-      .DSLEVIS-about__photos img:last-child {
+      .DSLEVIS-cases__list article:nth-child(even) .DSLEVIS-cases__media {
         animation-range: entry 3rem cover min(26vh, 15rem);
       }
     }
