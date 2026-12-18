@@ -59,23 +59,29 @@
   align-items: center;
   gap: clamp(1.25rem, 2.5vw, 3rem);
 }
-.DSLEVIS-intro__actions a {
+.DSLEVIS-intro__actions a, .DSLEVIS-studio__sound {
   display: inline-flex;
   align-items: center;
-  min-height: 3.15rem;
-  gap: .4rem;
+  min-height: 3rem;
+  font-size: .94rem;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.012em;
+}
+.DSLEVIS-intro__actions a {
+  gap: .4rem;
   text-decoration: none;
 }
 .DSLEVIS-intro__actions a:first-child:hover { text-decoration: underline; }
 .DSLEVIS-intro__actions .DSLEVIS-ui-button {
-  --color-brand: #f6f6f6;
+  --color-brand: #ededed;
   --color-brand-hover: #dedede;
   --color-brand-contrast: #0a0a0a;
   --color-focus-ring: #fff;
   border-radius: 3rem;
-  padding-inline: 1.45rem;
-  gap: .85rem;
+  transition: transform .15s ease;
+  padding-inline: 1.25rem;
+  gap: .65rem;
 }
 .DSLEVIS-intro__actions svg { transition: translate .25s var(--portfolio-ease); }
 .DSLEVIS-intro__actions a:hover svg { translate: .1em -.1em; }
@@ -119,7 +125,6 @@
     right: 50%;
     translate: 50% -50%;
     gap: 1.55rem;
-    font-size: .94rem;
     width: max-content;
   }
   .DSLEVIS-companies { grid-template-columns: repeat(2, 1fr); }
@@ -134,10 +139,9 @@
   .DSLEVIS-intro__actions {
     right: var(--gutter);
     translate: 0 -50%;
-    font-size: .9rem;
     gap: 1rem;
   }
-  .DSLEVIS-intro__actions a { min-height: 2.75rem; }
+  .DSLEVIS-intro__actions a, .DSLEVIS-studio__sound { min-height: 2.75rem; font-size: .9rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

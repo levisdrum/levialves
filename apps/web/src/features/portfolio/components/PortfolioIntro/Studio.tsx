@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, Volume2, VolumeX } from "lucide-react";
 import { withBasePath } from "../../asset-path";
+import { GlassSurface } from "../LiquidGlass";
 import { monitor, room } from "./camera";
 import { introCopy } from "./PortfolioIntro.content";
 import type { PortfolioIntroProps } from "./PortfolioIntro.types";
@@ -81,7 +82,8 @@ export function Studio({ locale }: PortfolioIntroProps) {
   return (
     <div className="DSLEVIS-studio">
       <div className="DSLEVIS-studio__controls">
-        <button type="button" onClick={toggleSound} disabled={unavailable} data-enabled={enabled} className="DSLEVIS-studio__sound">
+        <button type="button" onClick={toggleSound} disabled={unavailable} data-enabled={enabled} data-glass-host="" className="DSLEVIS-studio__sound">
+          <GlassSurface />
           {enabled ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
           {unavailable ? copy.silent : enabled ? copy.soundOff : copy.soundOn}
         </button>
@@ -96,7 +98,7 @@ export function Studio({ locale }: PortfolioIntroProps) {
         <img src={withBasePath("/img/studio.webp")} width={room.width} height={room.height} alt="" fetchPriority="high" />
         <a href="#cases" className="DSLEVIS-studio__screen" aria-label={copy.projects}
           style={bounds(monitor.x, monitor.y, monitor.width, monitor.height)}>
-          <span>{copy.projects} ↗</span>
+          <span aria-hidden="true"><ArrowDown size={18} /></span>
         </a>
         <div role="group" aria-label={copy.kit} aria-describedby="drum-instructions">
           {instruments.map(([name, x, y, width, height]) => {

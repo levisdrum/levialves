@@ -52,78 +52,110 @@
   letter-spacing: -.012em;
   color: var(--DSLEVIS-color-foreground-muted);
 }
-.DSLEVIS-header__nav, .DSLEVIS-header__tools, .DSLEVIS-lang {
+.DSLEVIS-header__links, .DSLEVIS-header__tools, .DSLEVIS-lang {
   display: flex;
   align-items: center;
 }
-.DSLEVIS-header__nav { gap: clamp(1rem, 3vw, 3.4rem); font-size: .925rem; font-weight: 700; }
-.DSLEVIS-header__nav a { position: relative; padding-block: .75rem; }
-.DSLEVIS-header__nav a::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 .55rem;
-  height: 2px;
-  background: currentColor;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform .25s var(--portfolio-ease);
+.DSLEVIS-header__links { gap: inherit; }
+.DSLEVIS-header__nav {
+  font-size: .925rem;
+  font-weight: 700;
 }
-@media (hover: hover) {
-  .DSLEVIS-header__nav a:hover::after { transform: scaleX(.35); }
-}
-.DSLEVIS-header__nav a:is([aria-current="location"], :focus-visible)::after { transform: scaleX(1); }
-.DSLEVIS-header__nav:has([aria-current]) a:not([aria-current], :hover, :focus-visible) {
-  color: var(--DSLEVIS-color-foreground-muted);
-}
-.DSLEVIS-header__tools { grid-column: 3; grid-row: 1; justify-self: end; gap: 1.35rem; }
-.DSLEVIS-lang { font: 600 .83rem var(--DSLEVIS-font-family-mono); }
-.DSLEVIS-lang a { padding: .9rem .62rem; color: var(--DSLEVIS-color-foreground-muted); }
-.DSLEVIS-lang a[aria-current] { color: var(--DSLEVIS-color-accent); text-decoration: underline; text-underline-offset: .34em; text-decoration-thickness: 2px; }
-.DSLEVIS-header button {
-  background: none;
-  border: 1px solid var(--DSLEVIS-color-border);
-  border-radius: 50%;
-  width: 2.65rem;
-  height: 2.65rem;
+.DSLEVIS-header__nav a, .DSLEVIS-lang a {
   display: grid;
   place-items: center;
+  position: relative;
+  isolation: isolate;
+  border-radius: 2rem;
+  min-height: 2.5rem;
+  padding-inline: clamp(.45rem, 2.4vw - 1rem, 1.35rem);
+  white-space: nowrap;
 }
-.DSLEVIS-theme span:first-child, [data-theme="dark"] .DSLEVIS-theme .DSLEVIS-theme__light { display: flex; }
-.DSLEVIS-theme .DSLEVIS-theme__light, [data-theme="dark"] .DSLEVIS-theme .DSLEVIS-theme__dark,
+.DSLEVIS-header__nav:has([aria-current]) a:not([aria-current]), .DSLEVIS-lang a:not([aria-current]) {
+  color: var(--DSLEVIS-color-foreground-muted);
+}
+.DSLEVIS-header .DSLEVIS-glass-group a:not([aria-current]):is(:hover, :focus-visible) {
+  color: var(--DSLEVIS-color-foreground);
+  background: light-dark(#ffffff70, #ffffff12);
+}
+.DSLEVIS-header__tools {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  gap: .75rem;
+  --control-size: 2.875rem;
+}
+.DSLEVIS-lang {
+  font: 600 .83rem var(--DSLEVIS-font-family-mono);
+  gap: 0;
+}
+.DSLEVIS-lang a {
+  min-height: calc(var(--control-size) - .625rem);
+  width: 2.6rem;
+  padding: 0;
+}
+.DSLEVIS-header button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  background: light-dark(#ededed, #282828);
+  border: 1px solid light-dark(#0002, #fff2);
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px #ffffff35, 0 2px 5px #0001;
+}
+.DSLEVIS-theme__dark, [data-theme="dark"] .DSLEVIS-theme__light { display: flex; }
+.DSLEVIS-theme__light, [data-theme="dark"] .DSLEVIS-theme__dark,
 .DSLEVIS-header .DSLEVIS-header__toggle { display: none; }
-.DSLEVIS-header :is(a,button):hover { color: var(--DSLEVIS-color-accent); }
-@media (max-width: 920px) {
+
+@media (max-width: 60rem) {
   .DSLEVIS-header { grid-template-columns: 1fr auto; column-gap: .5rem; }
-  .DSLEVIS-header__tools { grid-column: 2; gap: .6rem; }
-  .DSLEVIS-header .DSLEVIS-header__toggle { display: grid; border-color: transparent; }
+  .DSLEVIS-header__tools { grid-column: 2; gap: .5rem; }
+  .DSLEVIS-header .DSLEVIS-header__toggle { display: grid; }
   .DSLEVIS-header__nav {
     display: none;
     position: absolute;
-    inset: 100% 0 auto;
-    padding: 1rem 1.25rem;
-    background: var(--DSLEVIS-color-surface);
-    border: 1px solid var(--DSLEVIS-color-border);
-    box-shadow: 0 16px 22px #0001;
-    border-radius: var(--DSLEVIS-radius-md);
-    max-height: calc(100dvh - 6rem);
-    overflow: auto;
-    gap: 0;
+    inset: calc(100% + .5rem) 0 auto;
+    padding: .5rem;
+    border-radius: 1.75rem;
+    overflow: clip;
   }
-  .DSLEVIS-header__nav[data-open="true"] { display: grid; }
-  .DSLEVIS-header__nav a { width: fit-content; }
+  .DSLEVIS-header__nav[data-open="true"] { display: block; }
+  .DSLEVIS-header__links {
+    display: grid;
+    max-height: calc(100dvh - var(--masthead) - 2.25rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .DSLEVIS-header__links a:focus-visible { outline-offset: -3px; }
+  .DSLEVIS-header__nav a {
+    justify-items: start;
+    padding-inline: 1.25rem;
+    min-height: 2.875rem;
+  }
 }
-@media (max-width: 27rem) {
-  .DSLEVIS-header__tools { gap: .2rem; }
-  .DSLEVIS-lang a { padding-inline: .42rem; }
-  .DSLEVIS-header button { width: 2.4rem; height: 2.4rem; }
+@media (max-width: 29rem) {
+  .DSLEVIS-header__tools { --control-size: 2.625rem; gap: .375rem; }
+  .DSLEVIS-lang a { width: 2.125rem; }
   .DSLEVIS-header__mark { font-size: 1.03rem; gap: .45rem; }
   .DSLEVIS-header__mark svg { width: 1.9rem; }
-  .DSLEVIS-header__mark small { font-size: .74rem; }
+  .DSLEVIS-header__mark small { font-size: .72rem; }
+}
+@media (max-width: 25rem) {
+  .DSLEVIS-header { column-gap: .3rem; }
+  .DSLEVIS-header__tools { --control-size: 2.5rem; gap: .3rem; }
+  .DSLEVIS-lang a { width: 2rem; }
+  .DSLEVIS-header__mark { gap: .35rem; }
+  .DSLEVIS-header__mark svg { width: 1.65rem; }
+  .DSLEVIS-header__mark small { font-size: .69rem; }
 }
 @media (max-width: 23rem) {
   .DSLEVIS-header { column-gap: .25rem; }
-  .DSLEVIS-header__tools { gap: .06rem; }
+  .DSLEVIS-header__tools { gap: .25rem; }
+  .DSLEVIS-lang a { width: calc(var(--control-size) - .625rem); }
   .DSLEVIS-lang a[aria-current] { display: none; }
-  .DSLEVIS-header__mark svg { width: 1.65rem; }
-  .DSLEVIS-header__mark small { font-size: .7rem; }
+  .DSLEVIS-header__mark { gap: .3rem; }
+  .DSLEVIS-header__mark svg { width: 1.35rem; }
+  .DSLEVIS-header__mark small { font-size: .66rem; letter-spacing: -.025em; }
 }

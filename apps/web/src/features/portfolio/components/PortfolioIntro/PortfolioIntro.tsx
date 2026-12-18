@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@levi/ui";
 import { withBasePath } from "../../asset-path";
+import { GlassSurface } from "../LiquidGlass";
 import { Studio } from "./Studio";
 import { companies, introCopy } from "./PortfolioIntro.content";
 import type { PortfolioIntroProps } from "./PortfolioIntro.types";
@@ -25,7 +26,10 @@ export function PortfolioIntro({ locale }: PortfolioIntroProps) {
               {copy.resume} <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <Button asChild size="lg">
-              <a href="#cases">{copy.projects} <ArrowDown size={18} aria-hidden="true" /></a>
+              <a href="#cases" data-glass-host="">
+                <GlassSurface />
+                {copy.projects} <ArrowDown size={18} aria-hidden="true" />
+              </a>
             </Button>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { caseFilters, caseStudies, casesSectionCopy } from "./CasesSection.conte
 import type { CaseFilter, CasesSectionProps, CaseStudy } from "./CasesSection.types";
 import type { Locale } from "../../types";
 import { withBasePath } from "../../asset-path";
+import { SelectionLens } from "../LiquidGlass";
 import "./CasesSection.css";
 
 function projectId(item: CaseStudy) {
@@ -149,10 +150,11 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
         <div className="DSLEVIS-section DSLEVIS-cases__page">
           <div className="DSLEVIS-cases__bar">
             <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
-            <fieldset className="DSLEVIS-cases__filters">
+            <fieldset className="DSLEVIS-cases__filters DSLEVIS-glass-group" data-glass-host="">
               <legend className="DSLEVIS-sr">{copy.filterLabel}</legend>
+              <SelectionLens value={filter} />
               {caseFilters.map((id) => (
-                <label key={id}>
+                <label key={id} data-glass-option="">
                   <input
                     type="radio"
                     name="projects"
@@ -163,6 +165,7 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
                       setPreview(undefined);
                     }}
                   />
+                  {filter === id && <span data-glass-highlight="" aria-hidden="true" />}
                   <span>{copy.filters[id]}</span>
                 </label>
               ))}

@@ -116,6 +116,24 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.match(html, /class="DSLEVIS-monitor-light" aria-hidden="true"/);
   });
 
+  test(`${lang} keeps the glass controls functional in the static page before WebGL loads`, () => {
+    const header = html.match(/<header\b.*?<\/header>/s)[0];
+    const nav = header.match(/<nav\b.*?<\/nav>/s)[0];
+    assert.match(nav, /data-glass-host/);
+    const languages = header.match(/<div\b[^>]*class="DSLEVIS-lang\b[^>]*>.*?<\/div>/s)[0];
+    assert.match(languages, /data-glass-host/);
+    const options = languages.match(/<a\b[^>]*>/g).map(attributes);
+    const language = a => a.hrefLang ?? a.hreflang;
+    assert.deepEqual(options.map(language), ["pt-BR", "en-US"]);
+    assert.deepEqual(options.filter(a => a["aria-current"] === "page").map(language), [lang]);
+    const buttons = header.match(/<button\b[^>]*>/g).map(attributes);
+    assert.equal(buttons.length, 2);
+    assert.ok(buttons.every(button => button.type === "button" && "data-glass-host" in button));
+    assert.equal(buttons[1]["aria-controls"], attributes(nav).id);
+    assert.equal(buttons[1]["aria-expanded"], "false");
+    assert.doesNotMatch(html, /<canvas\b|data-glass-ready/);
+  });
+
   test(`${lang} opens with the studio, Levi’s work at Adapta, projects and résumé`, () => {
     const intro = html.match(/<main\b[^>]*>.*?<section\b.*?<\/section>/s)[0];
     const photos = intro.match(/<img\b[^>]*>/g).map(attributes);
@@ -128,7 +146,12 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     const experience = intro.match(/<h2\b.*?<\/h2>/s)[0];
     assert.equal(text(experience), path ? "15 years of experience" : "15 anos de experiência");
     assert.match(text(intro), /Adapta/);
-    assert.equal(intro.match(/href="#cases"/g).length, 2);
+    const projectLinks = intro.match(/<a\b[^>]*href="#cases".*?<\/a>/gs);
+    assert.equal(projectLinks.length, 2);
+    const projects = path ? "View projects" : "Ver projetos";
+    assert.equal(attributes(projectLinks[0])["aria-label"], projects);
+    assert.equal(text(projectLinks[0]), "");
+    assert.equal(text(projectLinks[1]), projects);
     assert.ok(intro.includes(`href="${meta("app-base-url")}cv.html${path ? "#en-title" : ""}"`));
     assert.doesNotMatch(intro, /aria-keyshortcuts|<audio\b/);
   });
@@ -184,6 +207,8 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
       .filter(input => input.type === "radio" && input.name === "projects");
     assert.deepEqual(filters.map(input => input.value), ["all", "ai", "systems"]);
     assert.deepEqual(filters.filter(input => "checked" in input).map(input => input.value), ["all"]);
+    assert.equal(cases.match(/<label\b[^>]*data-glass-option/g).length, 3);
+    assert.equal(cases.match(/data-glass-highlight/g).length, 1);
     assert.equal(cases.match(/<article\b(?![^>]*\bhidden\b)/g).length, 7);
     assert.match(cases, /<article\b[^>]*id="maestro-web"/);
     assert.match(cases, /<article\b[^>]*id="adapta-one"/);
