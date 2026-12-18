@@ -99,7 +99,7 @@ function paintOptions(
     // Not a language tag: the default locale's rules apply.
   }
   const walk = (el: Element) => {
-    if (el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-highlight')) return
+    if (el instanceof HTMLCanvasElement || el.hasAttribute('data-glass-highlight') || el.hasAttribute('data-glass-skip')) return
     const st = getComputedStyle(el)
     if (st.display === 'none' || st.visibility === 'hidden') return
     const r = el.getBoundingClientRect()
@@ -231,12 +231,21 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       mr.x = b.r ?? Math.min(b.w, b.h) / 2
       mx.v = my.v = mw.v = mh.v = mr.v = 0
     }
-    const options = () =>
-      [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"], [data-glass-option]')].map((el) => {
-        const a = root.getBoundingClientRect()
-        const b = el.getBoundingClientRect()
-        return { el, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }
-      })
+    // DOM rectangles and pointers include the camera zoom. The canvas inherits it from the host.
+    const coordinates = () => {
+      const { left, top, width, height } = root.getBoundingClientRect()
+      return { left, top, sx: width ? root.offsetWidth / width : 1, sy: height ? root.offsetHeight / height : 1 }
+    }
+    const optionBox = (el: HTMLElement, space = coordinates()) => {
+      const b = el.getBoundingClientRect()
+      const w = b.width * space.sx
+      const h = b.height * space.sy
+      return { x: (b.left - space.left) * space.sx + w / 2, y: (b.top - space.top) * space.sy + h / 2, w, h }
+    }
+    const options = () => {
+      const space = coordinates()
+      return [...root.querySelectorAll<HTMLElement>('[role="radio"], [role="tab"], [data-glass-option]')].map((el) => ({ el, ...optionBox(el, space) }))
+    }
     const isColumn = (list: ReturnType<typeof options>) =>
       list.length >= 2 &&
       Math.min(...list.map((o) => o.x + o.w / 2)) > Math.max(...list.map((o) => o.x - o.w / 2)) &&
@@ -368,8 +377,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
         // The highlight's corners, growing with the glass; a pill stays a pill.
         const radius = pill ? 999 : Math.min(mr.x * swell * s, hx, hy)
         return {
-          left: -padX,
-          top: -padTop,
+          // The option coordinates include the border, the absolute canvas starts inside it.
+          left: -padX - root.clientLeft,
+          top: -padTop - root.clientTop,
           width: root.offsetWidth + 2 * padX,
           height: root.offsetHeight + padTop + padBottom,
           unit,
@@ -445,9 +455,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const hl = root.querySelector<HTMLElement>('[data-glass-highlight]')
       const el = hl?.parentElement
       if (!hl || !el) return null
-      const a = root.getBoundingClientRect()
-      const b = el.getBoundingClientRect()
-      if (b.width < 2 || b.height < 2) return null
+      const { x, y, w, h } = optionBox(el)
+      if (w < 2 || h < 2) return null
       const c = engine.resolveColor(getComputedStyle(hl).backgroundColor)
       color = [c[0], c[1], c[2]]
       const s = engine.resolveColor(surfaceColorOf(root.parentElement))
@@ -457,11 +466,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const st = getComputedStyle(el)
       if (!active) selectedColor = st.color
       // The corners the highlight shows: its own, or its option's when the option clips it.
-      let r = cornerOf(hl, b.width, b.height)
-      if (st.overflowX !== 'visible' || st.overflowY !== 'visible') r = Math.max(r, cornerOf(el, b.width, b.height))
-      const w = b.width
-      const h = b.height
-      return { x: b.left - a.left + w / 2, y: b.top - a.top + h / 2, w, h, r: r >= Math.min(w, h) / 2 - 0.5 ? null : r }
+      let r = cornerOf(hl, w, h)
+      if (st.overflowX !== 'visible' || st.overflowY !== 'visible') r = Math.max(r, cornerOf(el, w, h))
+      return { x, y, w, h, r: r >= Math.min(w, h) / 2 - 0.5 ? null : r }
     }
     const sync = (slide: boolean) => {
       const keepColor = selectedColor
@@ -500,8 +507,10 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     let downX = 0
     let downY = 0
     let moved = false
-    const localX = (e: PointerEvent) => e.clientX - root.getBoundingClientRect().left
-    const localY = (e: PointerEvent) => e.clientY - root.getBoundingClientRect().top
+    const localPoint = (e: PointerEvent) => {
+      const { left, top, sx, sy } = coordinates()
+      return { x: (e.clientX - left) * sx, y: (e.clientY - top) * sy }
+    }
     // Glass appears under a press held on another option: it grows out of the press, already
     // clear, while the selected highlight fades. Nothing is chosen until the press is let go.
     const appear = () => {
@@ -535,8 +544,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     }
     const onMove = (e: PointerEvent) => {
       if (e.pointerId !== finger) return
-      const x = localX(e)
-      const y = localY(e)
+      const { x, y } = localPoint(e)
       if (!moved && Math.abs(vertical ? y - downY : x - downX) < 4) return
       moved = true
       if (vertical) dragY = y
@@ -586,8 +594,9 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       pressed = true
       finger = e.pointerId
       moved = false
-      downX = localX(e)
-      downY = localY(e)
+      const point = localPoint(e)
+      downX = point.x
+      downY = point.y
       // The glass opens where the press lands. On the selected option the lens opens in place,
       // at once. On another, a quick click sends the lens travelling as ever; held (HOLD) or
       // dragged, the press has glass appear under it.
@@ -610,8 +619,12 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     root.addEventListener('dragstart', onDragStart)
     const touchAction = root.style.touchAction
     syncOrientation()
-    const mo = new MutationObserver(() => syncOrientation())
+    const mo = new MutationObserver((records) => {
+      if (records.some(record => record.target === root)) syncOrientation()
+      if (records.some(record => record.attributeName === 'data-theme')) sync(false)
+    })
     mo.observe(root, { attributes: true, attributeFilter: ['aria-orientation', 'data-orientation'] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     const io = new IntersectionObserver((entries) => {
       view.visible = entries.at(-1)?.isIntersecting ?? false
     })

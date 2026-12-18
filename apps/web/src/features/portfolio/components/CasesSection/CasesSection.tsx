@@ -151,10 +151,10 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
           <div className="DSLEVIS-cases__bar">
             <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
             <fieldset className="DSLEVIS-cases__filters DSLEVIS-glass-group" data-glass-host="">
-              <legend className="DSLEVIS-sr">{copy.filterLabel}</legend>
+              <legend className="DSLEVIS-sr" data-glass-skip="">{copy.filterLabel}</legend>
               <SelectionLens value={filter} />
               {caseFilters.map((id) => (
-                <label key={id} data-glass-option="">
+                <label key={id} data-glass-option="" data-glass-skip="">
                   <input
                     type="radio"
                     name="projects"

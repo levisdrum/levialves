@@ -202,6 +202,19 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.match(live.alt, path ? /drums/ : /bateria/);
   });
 
+  test(`${lang} keeps the group name and native project labels out of the glass texture`, () => {
+    const group = html.match(/<fieldset\b[^>]*class="DSLEVIS-cases__filters\b.*?<\/fieldset>/s)[0];
+    const legend = group.match(/<legend\b.*?<\/legend>/s)[0];
+    assert.equal(text(legend), path ? "Filter projects" : "Filtrar projetos");
+    const labels = group.match(/<label\b.*?<\/label>/gs);
+    assert.deepEqual(labels.map(text), path ? ["All", "AI", "Design systems"] : ["Todos", "IA", "Design systems"]);
+    for (const element of [legend, ...labels]) {
+      const attrs = attributes(element.slice(0, element.indexOf(">")));
+      assert.ok("data-glass-skip" in attrs);
+      assert.ok(!("aria-hidden" in attrs));
+    }
+  });
+
   test(`${lang} shows all seven projects with the default filter selected`, () => {
     const cases = html.match(/<section\b[^>]*id="cases".*?<\/section>/s)[0];
     assert.equal(html.match(/id="cases"/g).length, 1);
