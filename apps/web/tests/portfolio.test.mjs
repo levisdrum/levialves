@@ -50,6 +50,15 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.doesNotMatch(intro, /aria-keyshortcuts|<audio\b/);
   });
 
+  test(`${lang} keeps code symbols out of the accessible name and contact headings`, () => {
+    const name = html.match(/<h1\b.*?<\/h1>/s)[0];
+    const contact = html.match(/<footer\b.*?(<h2\b.*?<\/h2>)/s)[1];
+    assert.match(name, /<h1\b[^>]*aria-label="Levi Alves"/);
+    assert.match(name, /<span\b[^>]*aria-hidden="true"[^>]*>\s*<img\b[^>]*>\s*<svg\b/);
+    assert.match(contact, /<svg\b[^>]*aria-hidden="true"/);
+    assert.equal(text(contact), path ? "Let’s talk" : "Vamos conversar?");
+  });
+
   test(`${lang} features one live show photo in the bio and keeps the other photos in the gallery`, () => {
     const about = html.match(/<section\b[^>]*id="about".*?<\/section>/s)[0];
     const [bio, gallery] = about.split("<details>");
@@ -162,6 +171,9 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.ok(meta("og:description")?.trim(), "missing og:description");
     assert.equal(meta("twitter:card"), "summary_large_image");
     const image = new URL(meta("og:image"));
+    const cv = readFileSync(new URL("cv.html", dist), "utf8");
+    assert.equal(meta("twitter:image"), image.href);
+    assert.equal(attributes(cv.match(/<meta\b[^>]*property="og:image"[^>]*>/)[0]).content, image.href);
     assert.ok(image.href.startsWith(site), "og:image must point into the deployed portfolio");
     assert.match(image.pathname, /\.png$/i);
     const png = readFileSync(new URL(image.pathname.slice(new URL(site).pathname.length), dist));

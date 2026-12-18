@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 
 const site = "https://levisdrum.github.io/levialves/";
-const image = site + "levi-alves.png?v=2";
+const image = site + "levi-alves.png?v=3";
 const pages = [
   {
     locale: "pt", lang: "pt-BR", path: "",

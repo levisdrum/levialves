@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   padding-block: clamp(2.5rem, 4.8cqw, 5rem);
-  font-size: 16.65cqw;
+  font-size: 14.85cqw;
   letter-spacing: -.012em;
   font-weight: 800;
   line-height: 1;
@@ -33,14 +33,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 31cqw;
+  width: 35cqw;
   min-width: 0;
-  aspect-ratio: 460 / 436;
   color: var(--DSLEVIS-orange);
 
-  img { display: block; width: 80%; height: auto; border-radius: 50%; }
-  svg { position: absolute; inset: 0; width: 100%; }
-  g path { transform-box: fill-box; transform-origin: center; }
+  /* The closing slash takes more space than the opening bracket. */
+  img { position: absolute; left: 16%; width: 60%; height: auto; border-radius: 50%; }
+  svg { display: block; width: 100%; overflow: visible; }
 }
 
 .DSLEVIS-intro__summary {
@@ -130,27 +129,19 @@
   .DSLEVIS-intro__word { animation: DSLEVIS-name-in .76s var(--portfolio-ease) backwards; }
   .DSLEVIS-intro__word:last-child { animation-delay: 65ms; }
   .DSLEVIS-intro__portrait { animation: DSLEVIS-enter .62s 90ms var(--portfolio-ease) backwards; }
-  .DSLEVIS-intro__portrait svg > path {
+  .DSLEVIS-intro__portrait path {
     stroke-dasharray: 1;
-    animation: DSLEVIS-draw-orbit .77s .18s var(--portfolio-ease) backwards;
+    animation: DSLEVIS-write-tag .42s .24s var(--portfolio-ease) backwards;
   }
+  .DSLEVIS-intro__portrait path:nth-child(2) { animation-delay: .32s; }
+  .DSLEVIS-intro__portrait path:last-child { animation-delay: .4s; }
   .DSLEVIS-intro__summary { animation: DSLEVIS-enter .56s .15s var(--portfolio-ease) backwards; }
-
-  @supports (animation-timeline: view()) {
-    .DSLEVIS-intro h1 { view-timeline-name: --name; }
-    .DSLEVIS-intro__portrait g path {
-      animation: DSLEVIS-rotate linear both;
-      animation-timeline: --name;
-      animation-range: contain 0% exit 70%;
-    }
-  }
 }
 @keyframes DSLEVIS-name-in {
   from { clip-path: inset(0 0 100%); translate: 0 .28em; }
   to { clip-path: inset(-.1em); }
 }
-@keyframes DSLEVIS-rotate { to { transform: rotate(125deg); } }
-@keyframes DSLEVIS-draw-orbit { from { stroke-dashoffset: 1; } }
+@keyframes DSLEVIS-write-tag { from { stroke-dashoffset: 1; } }
 
 @container (max-width: 73rem) {
   .DSLEVIS-intro__social { display: none; }
@@ -168,7 +159,7 @@
     font-size: min(20.8cqw, 7rem);
     padding-block: 1.5rem 1rem;
   }
-  .DSLEVIS-intro__portrait { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(68cqw, 16.5rem); }
+  .DSLEVIS-intro__portrait { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(90cqw, 22rem); }
   .DSLEVIS-intro__summary { display: flex; flex-direction: column; gap: 1.35rem; text-align: center; padding-bottom: 2.1rem; }
   .DSLEVIS-intro__role p:first-child { font-size: clamp(1.125rem, 5.75cqw, 1.6rem); }
   .DSLEVIS-intro__role p + p { font-size: .73rem; margin-top: .5rem; }

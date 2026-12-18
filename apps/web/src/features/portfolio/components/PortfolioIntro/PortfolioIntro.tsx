@@ -14,12 +14,10 @@ export function PortfolioIntro({ locale }: PortfolioIntroProps) {
         <span className="DSLEVIS-intro__word">Levi</span>{" "}
         <span className="DSLEVIS-intro__portrait" aria-hidden="true">
           <img src={withBasePath("/img/levi-alves.png")} alt="Levi Alves" width="800" height="800" fetchPriority="high" />
-          <svg viewBox="0 0 460 436" fill="none" stroke="currentColor">
-            <path pathLength="1" d="M63 240C-10 298 1 335 76 333c110-2 332-102 363-171 11-26-17-34-49-33" strokeWidth="3" />
-            <path pathLength="1" d="M70 234C3 284 3 327 75 326c116-3 324-97 358-159 13-23-4-33-37-35" strokeWidth="1.5" />
-            <g transform="translate(373 71) rotate(13)" strokeWidth="12">
-              <path d="M0 -44V44M-44 0H44M-31 -31L31 31M-31 31L31 -31" />
-            </g>
+          <svg viewBox="0 0 480 320" fill="none" stroke="currentColor" strokeWidth="13">
+            <path pathLength="1" d="M46 127 10 160l36 33" />
+            <path pathLength="1" d="M386 207l26-94" />
+            <path pathLength="1" d="M434 127l36 33-36 33" />
           </svg>
         </span>
         <span className="DSLEVIS-intro__word">Alves</span>

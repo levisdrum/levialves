@@ -10,8 +10,10 @@ export function ContactFooter({ locale }: ContactFooterProps) {
     <footer id="contact" className="DSLEVIS-footer">
       <h2>
         {copy.footerTitle}
-        <svg className="DSLEVIS-footer__mark" viewBox="-50 -50 100 100" aria-hidden="true">
-          <path d="M0 -44V44M-44 0H44M-31 -31L31 31M-31 31L31 -31" stroke="currentColor" strokeWidth="12" />
+        <svg className="DSLEVIS-footer__mark" viewBox="0 0 170 108" fill="none" stroke="currentColor" strokeWidth="13" aria-hidden="true">
+          <path d="M50 21 14 54l36 33" />
+          <path d="M72 101l26-94" />
+          <path d="M120 21l36 33-36 33" />
         </svg>
       </h2>
       <a className="DSLEVIS-footer__mail" href={`mailto:${contactLinks.email}`}>

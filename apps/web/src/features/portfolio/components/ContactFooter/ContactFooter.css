@@ -21,7 +21,7 @@
 }
 
 .DSLEVIS-footer h2:lang(en) { font-size: 16cqw; }
-.DSLEVIS-footer__mark { flex: none; width: 15cqw; rotate: 13deg; }
+.DSLEVIS-footer__mark { flex: none; width: 15cqw; overflow: visible; }
 
 .DSLEVIS-footer a {
   display: inline-flex;
@@ -66,6 +66,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .DSLEVIS-footer__mark { transition: rotate .4s cubic-bezier(.2,.75,.2,1); }
-  .DSLEVIS-footer:has(.DSLEVIS-footer__mail:is(:hover, :focus-visible)) .DSLEVIS-footer__mark { rotate: 45deg; }
+  .DSLEVIS-footer__mark path { transition: transform .3s var(--portfolio-ease); }
+  .DSLEVIS-footer:has(.DSLEVIS-footer__mail:is(:hover, :focus-visible)) .DSLEVIS-footer__mark {
+    path:first-child { transform: translateX(-7px); }
+    path:last-child { transform: translateX(7px); }
+  }
 }
