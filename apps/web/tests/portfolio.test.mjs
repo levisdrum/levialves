@@ -14,6 +14,10 @@ function attributes(tag) {
   );
 }
 
+function text(markup) {
+  return markup.replace(/<[^>]+>/g, " ").replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
+}
+
 for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
   const html = readFileSync(new URL(`${path}index.html`, dist), "utf8");
   const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)[1];
@@ -21,14 +25,45 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
   const metadata = head.match(/<meta\b[^>]*>/gi)?.map(attributes) ?? [];
   const meta = (key) => metadata.find((tag) => (tag.property ?? tag.name) === key)?.content;
 
-  test(`${lang} renders the portfolio and the two Adapta projects in HTML`, () => {
+  test(`${lang} identifies Levi and links to his LinkedIn profile`, () => {
     assert.equal(attributes(html.match(/<html\b[^>]*>/i)[0]).lang, lang);
     const root = html.match(/<div\b[^>]*\bid=["']root["'][^>]*>([\s\S]*)<\/div>/i);
     assert.ok(root, "missing root element");
-    const text = root[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    for (const name of ["Levi Alves", "Maestro Web", "Adapta ONE"]) {
-      assert.ok(text.includes(name), `missing pre-rendered text: ${name}`);
-    }
+    assert.equal(text(root[1].match(/<h1\b.*?<\/h1>/s)?.[0] ?? ""), "Levi Alves");
+    const images = html.match(/<img\b[^>]*>/g).map(attributes);
+    assert.ok(images.some(({ src, alt }) => src.endsWith("/img/levi-alves.png") && alt === "Levi Alves"));
+    assert.ok(html.includes('href="https://www.linkedin.com/in/levioliveira/"'));
+  });
+
+  test(`${lang} renders Bit and the three drum shortcuts`, () => {
+    assert.match(html, /<img\b[^>]*src="[^"]*\/img\/bit\.webp"/);
+    const pads = html.match(/<button\b[^>]*>/g).map(attributes).filter(button => button["aria-keyshortcuts"]);
+    assert.deepEqual(pads.map(button => button["aria-keyshortcuts"]), ["A", "S", "D"]);
+    for (const pad of pads) assert.ok(html.includes(`id="${pad["aria-describedby"]}"`));
+  });
+
+  test(`${lang} shows all six projects with the default filter selected`, () => {
+    const cases = html.match(/<section\b[^>]*id="cases".*?<\/section>/s)[0];
+    const filters = cases.match(/<input\b[^>]*>/g).map(attributes)
+      .filter(input => input.type === "radio" && input.name === "projects");
+    assert.deepEqual(filters.map(input => input.value), ["all", "ai", "systems"]);
+    assert.deepEqual(filters.filter(input => "checked" in input).map(input => input.value), ["all"]);
+    assert.equal(cases.match(/<article\b(?![^>]*\bhidden\b)/g).length, 6);
+    assert.deepEqual(cases.match(/<h3\b.*?<\/h3>/gs).map(text), [
+      "Maestro Web", "Adapta ONE", "Flora Design System", "KDLS Design System", "Annecy Design System", "Livelo Design System"
+    ]);
+  });
+
+  test(`${lang} preserves all roles, including the promotion at Compasso`, () => {
+    const experience = html.match(/<section\b[^>]*id="experience".*?<\/section>/s)[0];
+    const roles = experience.match(/<summary\b.*?<\/summary>/gs).map(text);
+    const expected = [
+      "Adapta Senior", "Grupo Boticário Specialist", "Kenlo Lead", "Banco Carrefour Senior",
+      "Livelo Senior", "Compasso Specialist", "Compasso Senior", "Wunderman Thompson Lead",
+      "MJV Technology & Innovation Senior", "ID360° New Media Senior", "M.Thomaz Comunicação Web Designer &"
+    ];
+    assert.equal(roles.length, expected.length);
+    expected.forEach((role, i) => assert.ok(roles[i].endsWith(`${role} Frontend Engineer`), roles[i]));
   });
 
   test(`${lang} includes canonical, favicon and Person metadata`, () => {

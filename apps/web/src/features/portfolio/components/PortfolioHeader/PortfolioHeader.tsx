@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, Moon, Sun, X } from "lucide-react";
-import { Button } from "@levi/ui";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { withBasePath } from "../../asset-path";
-import { headerCopy, sections, socialLinks } from "./PortfolioHeader.content";
+import { headerCopy, sections } from "./PortfolioHeader.content";
 import type { PortfolioHeaderProps } from "./PortfolioHeader.types";
 import "./PortfolioHeader.css";
 
@@ -70,38 +69,5 @@ export function PortfolioHeader({ locale }: PortfolioHeaderProps) {
         </nav>
       </header>
     </>
-  );
-}
-
-export function PortfolioIntro({ locale }: PortfolioHeaderProps) {
-  const copy = headerCopy[locale];
-  return (
-    <div className="DSLEVIS-hero">
-      <div className="DSLEVIS-hero__content">
-        <p className="DSLEVIS-hero__role">{copy.role}</p>
-        <h1>Levi Alves<span aria-hidden="true">.</span></h1>
-        <p className="DSLEVIS-hero__intro">{copy.intro}</p>
-        <div className="DSLEVIS-hero__actions">
-          <Button asChild size="lg"><a href="#cases">{copy.projects} <ArrowDown size={18} aria-hidden="true" /></a></Button>
-          <Button asChild size="lg" variant="subtle">
-            <a href={withBasePath(locale === "pt" ? "/cv.html" : "/cv.html#en-title")}>{copy.resume} <ArrowUpRight size={18} aria-hidden="true" /></a>
-          </Button>
-          <div className="DSLEVIS-hero__links">
-            <a href={socialLinks.LinkedIn} aria-label="LinkedIn"><Linkedin size={20} aria-hidden="true" /></a>
-            <a href={socialLinks.GitHub} aria-label="GitHub"><Github size={21} aria-hidden="true" /></a>
-          </div>
-        </div>
-      </div>
-      <div className="DSLEVIS-portrait">
-        <img src={withBasePath("/img/levi-alves.png")} alt="Levi Alves" width="800" height="800" fetchPriority="high" />
-        <svg viewBox="0 0 460 436" aria-hidden="true" fill="none">
-          <path d="M63 240C-10 298 1 335 76 333c110-2 332-102 363-171 11-26-17-34-49-33" stroke="currentColor" strokeWidth="2.5" />
-          <path d="M70 234C3 284 3 327 75 326c116-3 324-97 358-159 13-23-4-33-37-35" stroke="currentColor" strokeWidth="1.3" />
-          <g transform="translate(378 82) rotate(13)" stroke="currentColor" strokeWidth="12">
-            <path d="M0 -44V44M-44 0H44M-31 -31L31 31M-31 31L31 -31" />
-          </g>
-        </svg>
-      </div>
-    </div>
   );
 }

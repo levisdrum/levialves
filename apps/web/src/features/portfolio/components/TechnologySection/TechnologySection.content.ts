@@ -2,8 +2,8 @@ import type { Locale } from "../../types";
 import type { TechnologyGroup, TechnologySectionCopy } from "./TechnologySection.types";
 
 export const technologySectionCopy: Record<Locale, TechnologySectionCopy> = {
-  pt: { title: "Tecnologias e ferramentas" },
-  en: { title: "Technologies and tools" }
+  pt: { title: "Tecnologias" },
+  en: { title: "Toolkit" }
 };
 
 export const technologyGroups: TechnologyGroup[] = [

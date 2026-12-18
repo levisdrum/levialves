@@ -19,17 +19,22 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 }
 ::selection { background: #ffcbaf; color: #1a1816; }
 .DSLEVIS-app {
-  width: min(70rem, 100% - 2 * clamp(1.25rem, 5vw, 4rem));
+  --DSLEVIS-font-family-heading: "Bricolage Grotesque", "Manrope", "Helvetica Neue", sans-serif;
+  width: min(115rem, 100% - 2 * clamp(.65rem, 1.5vw, 2rem));
   margin-inline: auto;
 }
 .DSLEVIS-section {
-  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  width: min(84rem, 100% - 2 * clamp(.65rem, 3vw, 4rem));
+  margin-inline: auto;
+  padding-block: clamp(3rem, 6vw, 6rem);
   border-top: 1px solid var(--DSLEVIS-color-border);
 }
 .DSLEVIS-section__title {
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  font-weight: 700;
-  letter-spacing: -.055em;
+  font-size: clamp(2.6rem, 6.4vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -.028em;
+  line-height: 1;
+  text-wrap: balance;
   margin-block-end: clamp(1.5rem, 3.2vw, 2.25rem);
 }
 @media (prefers-reduced-motion: reduce) {

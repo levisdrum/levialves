@@ -1,1 +1,1 @@
-export { PortfolioHeader, PortfolioIntro } from "./PortfolioHeader";
+export { PortfolioHeader } from "./PortfolioHeader";

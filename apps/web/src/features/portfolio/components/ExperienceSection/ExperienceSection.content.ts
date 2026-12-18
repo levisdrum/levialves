@@ -2,8 +2,8 @@ import type { Locale } from "../../types";
 import type { CareerEntry, ExperienceSectionCopy } from "./ExperienceSection.types";
 
 export const experienceSectionCopy: Record<Locale, ExperienceSectionCopy> = {
-  pt: { careerTitle: "Trajetória profissional" },
-  en: { careerTitle: "Work experience" }
+  pt: { careerTitle: "Trajetória" },
+  en: { careerTitle: "Experience" }
 };
 
 export const careerJourney: CareerEntry[] = [

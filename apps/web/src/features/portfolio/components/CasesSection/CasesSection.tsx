@@ -1,40 +1,29 @@
-import { useId, useState } from "react";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
-import { caseStudies, casesSectionCopy } from "./CasesSection.content";
-import type { CasesSectionProps, CaseStudy } from "./CasesSection.types";
+import { useState } from "react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { caseFilters, caseStudies, casesSectionCopy } from "./CasesSection.content";
+import type { CaseFilter, CasesSectionProps, CaseStudy } from "./CasesSection.types";
 import type { Locale } from "../../types";
 import { withBasePath } from "../../asset-path";
 import "./CasesSection.css";
 
 function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
   const copy = casesSectionCopy[locale];
-  const [expanded, setExpanded] = useState(false);
-  const detailsId = useId();
-  const Icon = expanded ? Minus : Plus;
 
   return (
-    <article className="DSLEVIS-cases__item">
-      <div className="DSLEVIS-cases__overview">
-        <div className="DSLEVIS-cases__media" data-cover={item.coverStyle}>
-          <img src={withBasePath(item.cover)} alt="" loading="lazy" />
-        </div>
+    <details className="DSLEVIS-cases__project">
+      <summary>
+        <span className="DSLEVIS-cases__media" data-cover={item.coverStyle}>
+          <span className="DSLEVIS-cases__art">
+            <img src={withBasePath(item.cover)} alt="" loading="lazy" />
+          </span>
+        </span>
+        <h3 className="DSLEVIS-cases__title">{item.title}</h3>
+        <span className="DSLEVIS-cases__company">{item.company}</span>
+        <Plus className="DSLEVIS-cases__toggle" aria-hidden="true" size={21} />
+      </summary>
 
-        <p className="DSLEVIS-cases__company">{item.company}</p>
-        <h3 className="DSLEVIS-cases__title">
-          <button
-            type="button"
-            aria-expanded={expanded}
-            aria-controls={detailsId}
-            onClick={() => setExpanded((open) => !open)}
-          >
-            {item.title}
-            <Icon aria-hidden="true" size={20} />
-          </button>
-        </h3>
-        <p className="DSLEVIS-cases__context">{item.context[locale]}</p>
-      </div>
-
-      <div id={detailsId} className="DSLEVIS-cases__details" hidden={!expanded}>
+      <div className="DSLEVIS-cases__details">
+        <p>{item.context[locale]}</p>
         <dl>
           <dt>{copy.workLabel}</dt>
           <dd>{item.work[locale]}</dd>
@@ -53,19 +42,43 @@ function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
           </a>
         )}
       </div>
-    </article>
+    </details>
   );
 }
 
 export function CasesSection({ locale, style }: CasesSectionProps) {
   const copy = casesSectionCopy[locale];
+  const [filter, setFilter] = useState<CaseFilter>("all");
+  const matches = (item: CaseStudy) => filter === "all" || item.category === filter;
 
   return (
     <section id="cases" className="DSLEVIS-section DSLEVIS-section--cases" style={style}>
-      <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
+      <div className="DSLEVIS-cases__bar">
+        <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
+        <fieldset className="DSLEVIS-cases__filters">
+          <legend className="DSLEVIS-sr">{copy.filterLabel}</legend>
+          {caseFilters.map((id) => (
+            <label key={id}>
+              <input
+                type="radio"
+                name="projects"
+                value={id}
+                checked={filter === id}
+                onChange={() => setFilter(id)}
+              />
+              <span>{copy.filters[id]}</span>
+            </label>
+          ))}
+        </fieldset>
+        <span className="DSLEVIS-sr" role="status">
+          {caseStudies.filter(matches).length} {copy.resultsLabel}
+        </span>
+      </div>
       <div className="DSLEVIS-cases__list">
         {caseStudies.map((item) => (
-          <Project key={item.title} item={item} locale={locale} />
+          <article key={item.title} hidden={!matches(item)}>
+            <Project item={item} locale={locale} />
+          </article>
         ))}
       </div>
     </section>

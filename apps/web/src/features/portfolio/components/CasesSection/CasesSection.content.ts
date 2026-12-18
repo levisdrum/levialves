@@ -1,15 +1,23 @@
 import type { Locale } from "../../types";
-import type { CasesSectionCopy, CaseStudy } from "./CasesSection.types";
+import type { CaseFilter, CasesSectionCopy, CaseStudy } from "./CasesSection.types";
+
+export const caseFilters: CaseFilter[] = ["all", "ai", "systems"];
 
 export const casesSectionCopy: Record<Locale, CasesSectionCopy> = {
   pt: {
-    casesTitle: "Projetos selecionados",
+    casesTitle: "Projetos",
+    filterLabel: "Filtrar projetos",
+    filters: { all: "Todos", ai: "IA", systems: "Design systems" },
+    resultsLabel: "projetos",
     workLabel: "O que fiz",
     resultLabel: "Resultado",
     newTab: "abre em nova aba"
   },
   en: {
-    casesTitle: "Selected work",
+    casesTitle: "Projects",
+    filterLabel: "Filter projects",
+    filters: { all: "All", ai: "AI", systems: "Design systems" },
+    resultsLabel: "projects",
     workLabel: "My role",
     resultLabel: "Outcome",
     newTab: "opens in a new tab"
@@ -20,6 +28,7 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "Maestro Web",
     company: "Adapta",
+    category: "ai",
     cover: "/img/projects/maestro.svg",
     context: {
       pt: "Uma interface para criar agentes de IA e acompanhar em tempo real como eles trabalham juntos no chat.",
@@ -37,6 +46,7 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "Adapta ONE",
     company: "Adapta",
+    category: "ai",
     cover: "/img/projects/adapta-one.svg",
     context: {
       pt: "Um motor de IA para gerar e editar apresentações no próprio chat e exportar os slides em PDF e PPTX.",
@@ -54,8 +64,9 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "Flora Design System",
     company: "Grupo Boticário",
+    category: "systems",
     cover: "/img/projects/flora.png",
-    coverStyle: "wordmark",
+    coverStyle: "flora",
     context: {
       pt: "Uma biblioteca compartilhada por mais de 3 mil engenheiros e 120 designers em 26 marcas e produtos.",
       en: "A shared library used by more than 3,000 engineers and 120 designers across 26 brands and products."
@@ -76,8 +87,9 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "KDLS Design System",
     company: "Kenlo",
+    category: "systems",
     cover: "/img/projects/kenlo.png",
-    coverStyle: "monogram",
+    coverStyle: "kenlo",
     context: {
       pt: "Componentes e tokens para cinco produtos do mercado imobiliário, do CRM à gestão de locações.",
       en: "Components and design tokens for five real estate products, from CRM to rental management."
@@ -98,8 +110,9 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "Annecy Design System",
     company: "Banco Carrefour",
+    category: "systems",
     cover: "/img/projects/annecy.png",
-    coverStyle: "wordmark",
+    coverStyle: "annecy",
     context: {
       pt: "Um design system para mais de 20 produtos digitais do Banco Carrefour, do Atacadão e de outras marcas do grupo.",
       en: "A design system for more than 20 digital products across Banco Carrefour, Atacadão and other Carrefour brands."
@@ -120,6 +133,7 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "Livelo Design System",
     company: "Livelo",
+    category: "systems",
     cover: "/img/projects/livelo2.png",
     context: {
       pt: "Um guia de estilos e componentes reutilizáveis para o e-commerce de pontos durante a migração para o Oracle Commerce Cloud.",

@@ -14,7 +14,10 @@ export function AboutSection({ locale }: AboutSectionProps) {
           <p>{copy.work}</p>
           <p>{copy.music}</p>
         </div>
-        <img src={withBasePath(galleryItems[0].src)} alt={galleryItems[0].alt[locale]} loading="lazy" />
+        <div className="DSLEVIS-about__photos">
+          <img src={withBasePath("/img/levi-alves.png")} alt="Levi Alves" loading="lazy" />
+          <img src={withBasePath(galleryItems[0].src)} alt={galleryItems[0].alt[locale]} loading="lazy" />
+        </div>
       </div>
       <details>
         <summary>{copy.gallery}</summary>

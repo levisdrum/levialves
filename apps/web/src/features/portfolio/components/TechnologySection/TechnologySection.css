@@ -14,7 +14,7 @@
   align-items: center;
   gap: 0.6rem;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: clamp(1.25rem, 1.65vw, 1.55rem);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.025em;

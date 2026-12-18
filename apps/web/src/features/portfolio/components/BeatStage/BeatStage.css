@@ -1,0 +1,279 @@
+.DSLEVIS-stage {
+  --center: 46%;
+  --gutter: clamp(1.3rem, 3.4vw, 4rem);
+  --groove: #5137190f;
+  --plate: #f1ede5;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(1.5rem, 2.6vw, 3rem);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-height: clamp(35rem, 78svh, 58rem);
+  background: radial-gradient(ellipse 55% 84% at var(--center) 45%, #fffaf2, var(--plate));
+}
+
+[data-theme="dark"] .DSLEVIS-stage {
+  --groove: #fffffc0e;
+  --plate: #222220;
+  background: radial-gradient(ellipse 54% 86% at var(--center) 42%, #48443e, var(--plate));
+}
+
+/* The rings are the grooves of a record, centred on Bit. */
+.DSLEVIS-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(circle at var(--center) 45%, transparent 0 14px, var(--groove) 14px 15px);
+  mask-image: radial-gradient(circle at var(--center) 45%, black 10%, transparent 77%);
+}
+
+.DSLEVIS-stage__role {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  position: absolute;
+  inset: var(--gutter) auto auto var(--gutter);
+  font: 700 clamp(.78rem, 1.1cqw, 1.1rem)/1.3 var(--DSLEVIS-font-family-mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+
+  svg { color: var(--DSLEVIS-orange); }
+}
+
+.DSLEVIS-stage__social {
+  position: absolute;
+  top: calc(var(--gutter) - .65rem);
+  right: calc(var(--gutter) - .65rem);
+  display: flex;
+  a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+  a:hover { color: var(--DSLEVIS-color-accent); }
+}
+
+.DSLEVIS-stage h1 {
+  grid-area: 1 / 1 / 2 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 4% 0 3%;
+  line-height: 1;
+  letter-spacing: -.031em;
+  font-size: 14.2cqw;
+  font-weight: 800;
+  user-select: none;
+}
+
+.DSLEVIS-bit {
+  grid-area: 1 / 1 / 2 / -1;
+  position: relative;
+  left: var(--center);
+  translate: -50% 0;
+  width: min(36cqw, max(25rem, 54svh));
+  margin-block: clamp(3.3rem, 6svh, 5rem) 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.DSLEVIS-bit::before {
+  content: "";
+  position: absolute;
+  inset: 97% 5% -11%;
+  background: radial-gradient(ellipse closest-side, #28150742, transparent);
+}
+
+[data-theme="dark"] .DSLEVIS-bit::before { background: radial-gradient(ellipse closest-side, #0009, transparent); }
+.DSLEVIS-bit img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+.DSLEVIS-bit__hint {
+  position: absolute;
+  top: 0;
+  left: 114%;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font: 600 clamp(1.4rem, 2.35cqw, 2.4rem)/1 "Caveat", cursive;
+  white-space: nowrap;
+  rotate: 8deg;
+
+  svg { position: absolute; top: 95%; right: 74%; width: 2.7em; }
+}
+.DSLEVIS-bit:hover .DSLEVIS-bit__hint { color: var(--DSLEVIS-color-accent); }
+
+.DSLEVIS-bit__pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font: 800 clamp(1.6rem, 3.4cqw, 4rem)/1 var(--DSLEVIS-font-family-heading);
+  opacity: 0;
+  animation: DSLEVIS-pop .45s ease-out;
+  span { position: absolute; }
+  span:first-child { left: 0; top: 12%; rotate: -22deg; }
+  span:nth-child(2) { right: -6%; bottom: 20%; rotate: 15deg; }
+  span:last-child { left: 4%; bottom: 3%; color: var(--DSLEVIS-orange); }
+}
+@keyframes DSLEVIS-pop {
+  0% { opacity: 0; scale: .86; }
+  25% { opacity: 1; }
+  100% { opacity: 0; scale: 1.18; translate: 0 -5%; }
+}
+
+.DSLEVIS-stage__kit, .DSLEVIS-stage__bio, .DSLEVIS-stage__actions {
+  grid-row: 2;
+  margin-bottom: var(--gutter);
+  display: flex;
+  align-items: center;
+}
+
+.DSLEVIS-stage__kit {
+  grid-column: 2;
+  gap: .5rem;
+
+  button {
+    isolation: isolate;
+    position: relative;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    color: var(--DSLEVIS-color-foreground);
+    background: var(--DSLEVIS-color-surface-soft);
+    box-shadow: 0 3px var(--DSLEVIS-color-border), 0 5px 6px #0001;
+    border-radius: .75rem;
+    padding: .6rem .78rem;
+    min-height: 2.8rem;
+    display: flex;
+    align-items: center;
+    gap: .46rem;
+    font-size: .78rem;
+    font-weight: 700;
+    touch-action: manipulation;
+  }
+
+  kbd { font: 700 .75rem var(--DSLEVIS-font-family-mono); color: var(--DSLEVIS-color-accent); }
+  button:hover { border-color: var(--DSLEVIS-color-accent); }
+  button:active { translate: 0 2px; box-shadow: none; }
+  i { position: absolute; inset: 0; border-radius: inherit; z-index: -1; animation: DSLEVIS-strike .24s ease-out; }
+}
+@keyframes DSLEVIS-strike {
+  from { background: var(--DSLEVIS-orange); box-shadow: 0 0 1rem #ff6b2677; }
+  to { background: transparent; }
+}
+.DSLEVIS-stage__error {
+  position: absolute;
+  bottom: .45rem;
+  justify-self: center;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.DSLEVIS-stage__bio {
+  grid-column: 1;
+  margin-left: var(--gutter);
+  gap: 1rem;
+  text-wrap: balance;
+  max-width: 25rem;
+  font-size: clamp(.92rem, 1.13cqw, 1.2rem);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  padding-right: .75rem;
+
+  a { border-radius: 50%; }
+  img { display: block; border-radius: 50%; }
+}
+.DSLEVIS-stage__actions {
+  grid-column: 3;
+  justify-self: end;
+  margin-right: var(--gutter);
+  gap: 1.5rem;
+  font-size: .94rem;
+  a { display: inline-flex; align-items: center; gap: .4em; font-weight: 800; min-height: 3rem; text-decoration: none; }
+  a:first-child:hover { text-decoration: underline; }
+  .DSLEVIS-ui-button {
+    --color-brand: var(--DSLEVIS-orange);
+    --color-brand-contrast: #171410;
+    --color-brand-hover: #ff824a;
+    border-radius: 3rem;
+    gap: .85rem;
+  }
+}
+
+.DSLEVIS-credits {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  width: min(95%, 95rem);
+  min-height: max(6rem, 12svh);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--DSLEVIS-color-foreground-muted);
+  font: 800 clamp(1.03rem, 2.2vw, 2.35rem)/1.2 var(--DSLEVIS-font-family-heading);
+  letter-spacing: -.018em;
+  li { display: flex; align-items: center; white-space: nowrap; }
+  li:not(:last-child)::after {
+    content: "";
+    width: .43em;
+    aspect-ratio: 1;
+    margin-left: clamp(.6rem, 2.55vw, 3rem);
+    background: var(--DSLEVIS-orange);
+    clip-path: polygon(41% 0,59% 0,59% 28%,79% 8%,92% 21%,72% 41%,100% 41%,100% 59%,72% 59%,92% 79%,79% 92%,59% 72%,59% 100%,41% 100%,41% 72%,21% 92%,8% 79%,28% 59%,0 59%,0 41%,28% 41%,8% 21%,21% 8%,41% 28%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .DSLEVIS-bit img {
+    transition: transform .4s cubic-bezier(.25,.77,.25,1), translate .2s ease-out;
+    transform: perspective(900px) rotateY(calc(var(--pointer-x, 0) * 14deg)) rotateX(calc(var(--pointer-y, 0) * -12deg));
+  }
+  .DSLEVIS-bit:is(:hover,:focus-visible) img { translate: 0 -1.8%; }
+  .DSLEVIS-bit:active img { translate: 0 1%; }
+  .DSLEVIS-stage h1 { animation: DSLEVIS-stage-in .62s cubic-bezier(.18,.72,.29,1); }
+  @keyframes DSLEVIS-stage-in {
+    from { opacity: 0; translate: 0 1.75rem; }
+  }
+}
+
+@media (max-width: 1100px) {
+  .DSLEVIS-stage { min-height: clamp(30rem, 65vw, 44rem); }
+  .DSLEVIS-stage__actions { gap: .8rem; font-size: .88rem; }
+  .DSLEVIS-stage__actions .DSLEVIS-ui-button { padding-inline: 1rem; gap: .5rem; }
+  .DSLEVIS-stage__bio { max-width: 19rem; gap: .6rem; font-size: .86rem; }
+  .DSLEVIS-stage__bio img { width: 44px; height: 44px; }
+}
+@media (max-width: 920px) {
+  .DSLEVIS-stage { grid-template-rows: 1fr auto auto; }
+  .DSLEVIS-stage__kit { grid-column: 1 / -1; justify-self: center; margin-block: .65rem 2rem; }
+  .DSLEVIS-stage__bio, .DSLEVIS-stage__actions { grid-row: 3; }
+  .DSLEVIS-stage__bio { grid-column: 1 / 3; }
+  .DSLEVIS-stage__role { font-size: .7rem; }
+  .DSLEVIS-bit { margin-top: 4.5rem; }
+}
+@media (max-width: 760px) {
+  .DSLEVIS-stage__social { display: none; }
+  .DSLEVIS-stage {
+    --center: 50%;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    padding-block: 1.5rem 1.8rem;
+  }
+  .DSLEVIS-stage__role { position: static; gap: .4rem; font-size: clamp(.66rem, 3cqw, .88rem); }
+  .DSLEVIS-stage__role svg { width: 18px; }
+  .DSLEVIS-stage h1 { display: block; margin: .6rem 0 0; font-size: 20cqw; word-spacing: .055em; text-align: center; }
+  .DSLEVIS-bit { left: auto; translate: none; width: min(60cqw, 19rem); margin: 1rem 0 1.2rem; }
+  .DSLEVIS-bit__hint { top: 9%; left: 99%; justify-content: center; font-size: clamp(1rem, 5.1cqw, 1.55rem); white-space: normal; width: 3em; line-height: .95; }
+  .DSLEVIS-bit__hint svg { width: 1.55em; right: 46%; rotate: -30deg; }
+  .DSLEVIS-stage__kit { margin: .75rem 0 1.45rem; gap: .35rem; }
+  .DSLEVIS-stage__kit button { padding-inline: clamp(.52rem, 2.5cqw, .88rem); gap: .35rem; }
+  .DSLEVIS-stage__bio { margin: 0; max-width: min(85%, 21rem); padding: 0; font-size: .9rem; }
+  .DSLEVIS-stage__actions { margin: 1.25rem 0 0; gap: 1.45rem; }
+  .DSLEVIS-stage__error { position: static; margin: -.6rem .75rem 1rem; }
+  .DSLEVIS-credits { display: grid; grid-template-columns: repeat(3, auto); gap: .9rem .45rem; font-size: clamp(.875rem, 4.1vw, 1.5rem); justify-items: center; padding-block: 1.5rem; }
+  .DSLEVIS-credits li::after { display: none; }
+}
