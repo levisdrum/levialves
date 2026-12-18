@@ -14,12 +14,12 @@ export function AboutSection({ locale }: AboutSectionProps) {
           <p>{copy.work}</p>
           <p>{copy.music}</p>
         </div>
-        <img src={withBasePath(galleryItems[0].src)} alt={galleryItems[0].alt[locale]} width="1080" height="720" loading="lazy" />
+        <img src={withBasePath("/img/levi-alves.png")} alt="Levi Alves" width="800" height="800" loading="lazy" />
       </div>
       <details>
         <summary>{copy.gallery}</summary>
         <div className="DSLEVIS-about__mosaic">
-          {galleryItems.slice(1).map(item => (
+          {galleryItems.map(item => (
             <img key={item.src} src={withBasePath(item.src)} alt={item.alt[locale]} loading="lazy" />
           ))}
         </div>

@@ -18,7 +18,8 @@
   top: 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  column-gap: 1.5rem;
   align-items: center;
   min-height: var(--masthead);
   background: var(--DSLEVIS-color-background);
@@ -37,12 +38,20 @@
   display: flex;
   width: fit-content;
   align-items: center;
-  gap: .75rem;
+  gap: .7rem;
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -.045em;
+  line-height: 1.15;
 }
-.DSLEVIS-header__mark img { border-radius: 50%; object-fit: cover; }
+.DSLEVIS-header__mark small {
+  display: block;
+  margin-top: .22em;
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  color: var(--DSLEVIS-color-foreground-muted);
+}
 .DSLEVIS-header__nav, .DSLEVIS-header__tools, .DSLEVIS-lang {
   display: flex;
   align-items: center;
@@ -78,7 +87,8 @@
 .DSLEVIS-header .DSLEVIS-header__toggle { display: none; }
 .DSLEVIS-header :is(a,button):hover { color: var(--DSLEVIS-color-accent); }
 @media (max-width: 920px) {
-  .DSLEVIS-header__tools { gap: .6rem; }
+  .DSLEVIS-header { grid-template-columns: 1fr auto; column-gap: .5rem; }
+  .DSLEVIS-header__tools { grid-column: 2; gap: .6rem; }
   .DSLEVIS-header .DSLEVIS-header__toggle { display: grid; border-color: transparent; }
   .DSLEVIS-header__nav {
     display: none;
@@ -96,6 +106,18 @@
   .DSLEVIS-header__nav[data-open="true"] { display: grid; }
   .DSLEVIS-header__nav a { width: fit-content; }
 }
-@media (max-width: 25rem) {
-  .DSLEVIS-header__mark span { display: none; }
+@media (max-width: 27rem) {
+  .DSLEVIS-header__tools { gap: .2rem; }
+  .DSLEVIS-lang a { padding-inline: .42rem; }
+  .DSLEVIS-header button { width: 2.4rem; height: 2.4rem; }
+  .DSLEVIS-header__mark { font-size: 1.03rem; gap: .45rem; }
+  .DSLEVIS-header__mark svg { width: 1.9rem; }
+  .DSLEVIS-header__mark small { font-size: .74rem; }
+}
+@media (max-width: 23rem) {
+  .DSLEVIS-header { column-gap: .25rem; }
+  .DSLEVIS-header__tools { gap: .06rem; }
+  .DSLEVIS-lang a[aria-current] { display: none; }
+  .DSLEVIS-header__mark svg { width: 1.65rem; }
+  .DSLEVIS-header__mark small { font-size: .7rem; }
 }

@@ -65,13 +65,17 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     const root = html.match(/<div\b[^>]*\bid=["']root["'][^>]*>([\s\S]*)<\/div>/i);
     assert.ok(root, "missing root element");
     assert.equal(text(root[1].match(/<h1\b.*?<\/h1>/s)?.[0] ?? ""), "Levi Alves");
-    const images = html.match(/<img\b[^>]*>/g).map(attributes);
-    const portraits = images.filter(({ src }) => src.endsWith("/img/levi-alves.png"));
-    assert.equal(portraits.length, 1);
-    assert.equal(portraits[0].alt, "");
-    assert.match(html, /<a\b[^>]*href="#top"[^>]*aria-label="Levi Alves · [^"]+"[^>]*><img\b[^>]*levi-alves\.png/);
-    assert.equal(portraits[0].fetchPriority ?? portraits[0].fetchpriority, "high");
     assert.ok(html.includes('href="https://www.linkedin.com/in/levioliveira/"'));
+  });
+
+  test(`${lang} links home with the code mark, name and role`, () => {
+    const header = html.match(/<header\b.*?<\/header>/s)[0];
+    const brand = header.match(/<a\b[^>]*href="#top".*?<\/a>/s)?.[0];
+    assert.ok(brand, "missing home link");
+    assert.doesNotMatch(header, /<img\b/);
+    assert.match(brand, /<svg\b[^>]*aria-hidden="true"/);
+    assert.match(text(brand), /Levi Alves Senior Frontend Engineer/);
+    assert.match(text(brand), path ? /Home/ : /Início/);
   });
 
   test(`${lang} opens with the studio, Levi’s work at Adapta, projects and résumé`, () => {
@@ -111,14 +115,23 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.equal(text(contact), path ? "Let’s talk" : "Vamos conversar?");
   });
 
-  test(`${lang} features one live show photo in the bio and keeps the other photos in the gallery`, () => {
+  test(`${lang} shows Levi’s portrait only in the bio and keeps the live show in the gallery`, () => {
     const about = html.match(/<section\b[^>]*id="about".*?<\/section>/s)[0];
     const [bio, gallery] = about.split("<details>");
     const photos = bio.match(/<img\b[^>]*>/g).map(attributes);
     assert.equal(photos.length, 1);
-    assert.match(photos[0].alt, path ? /drums/ : /bateria/);
-    assert.equal(gallery.match(/<img\b/g).length, 6);
-    assert.ok(!gallery.includes(photos[0].src));
+    const [portrait] = photos;
+    assert.equal(portrait.src, `${meta("app-base-url")}img/levi-alves.png`);
+    assert.equal(portrait.alt, "Levi Alves");
+    assert.equal(portrait.width, "800");
+    assert.equal(portrait.height, "800");
+    assert.equal(portrait.loading, "lazy");
+    assert.equal(html.match(/<img\b[^>]*src="[^"]*\/img\/levi-alves\.png"/g).length, 1);
+    const galleryPhotos = gallery.match(/<img\b[^>]*>/g).map(attributes);
+    assert.equal(galleryPhotos.length, 7);
+    const live = galleryPhotos.find(photo => photo.src.endsWith("/img/instagram/Cx6aNEdu68J.jpg"));
+    assert.ok(live, "missing live show photo");
+    assert.match(live.alt, path ? /drums/ : /bateria/);
   });
 
   test(`${lang} shows all seven projects with the default filter selected`, () => {

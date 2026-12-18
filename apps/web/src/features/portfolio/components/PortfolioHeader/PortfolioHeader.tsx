@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { CodeXml, Menu, Moon, Sun, X } from "lucide-react";
 import { withBasePath } from "../../asset-path";
 import { headerCopy, sections } from "./PortfolioHeader.content";
 import type { PortfolioHeaderProps } from "./PortfolioHeader.types";
@@ -42,9 +42,13 @@ export function PortfolioHeader({ locale }: PortfolioHeaderProps) {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }}
       >
-        <a href="#top" aria-label={`Levi Alves · ${copy.home}`} onClick={() => setOpen(false)} className="DSLEVIS-header__mark">
-          <img src={withBasePath("/img/levi-alves.png")} width="44" height="44" alt="" fetchPriority="high" />
-          <span>Levi Alves</span>
+        <a href="#top" onClick={() => setOpen(false)} className="DSLEVIS-header__mark">
+          <CodeXml size={38} strokeWidth={1.8} aria-hidden="true" />
+          <span>
+            Levi Alves
+            <small lang="en">Senior Frontend Engineer</small>
+          </span>
+          <span className="DSLEVIS-sr"> · {copy.home}</span>
         </a>
         <div className="DSLEVIS-header__tools">
           <div className="DSLEVIS-lang" role="group" aria-label={copy.language}>
