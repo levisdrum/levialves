@@ -3,13 +3,13 @@ import type { GalleryItem, GlossaryItem } from "./AboutSection.types";
 export const aboutSectionCopy = {
   pt: {
     title: "Sobre mim",
-    work: "Comecei como web designer em 2012. Hoje desenvolvo o Maestro Web na Adapta. Gosto de trabalhar com design e engenharia desde o primeiro protótipo e de medir o que muda para quem usa o produto. No Grupo Boticário, levei esse olhar para o Flora, usado por 26 marcas e produtos.",
+    work: "Gosto de acompanhar uma ideia do primeiro desenho até o momento em que alguém usa a interface. Às vezes isso significa criar uma biblioteca para 26 marcas e produtos, como fiz com o time do Flora. Em outras, é descobrir por que o chat demora a responder quando a conversa fica longa.",
     music: "Toco bateria desde os 13 anos e estudei percussão no Instituto Tom Jobim. Já toquei com John Wayne, Savant Inc, Erik Moraes e Broad and Sharp. Foi nos ensaios que aprendi a escutar o grupo antes de decidir o que tocar.",
     gallery: "Fora do trabalho", glossary: "Glossário de Design Systems"
   },
   en: {
     title: "About me",
-    work: "I started as a web designer in 2012. Today I build Maestro Web at Adapta. I like working with designers and engineers from the first prototype and measuring what changes for people using the product. At Grupo Boticário, I brought that approach to Flora, a design system used across 26 brands and products.",
+    work: "I like following an idea from the first sketch to the moment someone uses it. Sometimes that means building a library for 26 brands and products, as I did with the Flora team. Other times it means figuring out why a chat starts to lag as the conversation grows.",
     music: "I’ve played drums since I was 13 and studied percussion at Instituto Tom Jobim. I’ve played with John Wayne, Savant Inc, Erik Moraes and Broad and Sharp. Rehearsals taught me to listen to the band before deciding what to play.",
     gallery: "Outside work", glossary: "Design systems glossary"
   }

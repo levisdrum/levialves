@@ -1,39 +1,53 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { careerJourney, experienceSectionCopy } from "./ExperienceSection.content";
 import type { ExperienceSectionProps } from "./ExperienceSection.types";
 import "./ExperienceSection.css";
 
-function RecordSleeve({ track }: { track: number }) {
-  return (
-    <div className="DSLEVIS-record" aria-hidden="true">
-      <div className="DSLEVIS-record__vinyl" key={track} />
-      <div className="DSLEVIS-record__cover">
-        <span>LA. / {String(track + 1).padStart(2, "0")}</span>
-        <svg viewBox="0 0 240 122" fill="none" stroke="currentColor" strokeWidth="2">
-          {Array.from({ length: 22 }, (_, i) => (
-            <ellipse key={i} cx={43 + i * 7.3} cy="61" rx="23" ry="54" transform={`rotate(${(i - 10) * 5 + track * 8} ${43 + i * 7.3} 61)`} />
-          ))}
-        </svg>
-        <strong>{careerJourney[track].company}</strong>
-      </div>
-    </div>
-  );
-}
-
 export function ExperienceSection({ locale, style }: ExperienceSectionProps) {
-  const [track, setTrack] = useState(0);
+  const list = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+  const selected = careerJourney[current];
+
+  useEffect(() => {
+    if (!list.current || !("IntersectionObserver" in window)) return;
+    const rows = Array.from(list.current.querySelectorAll("details"));
+    let observer: IntersectionObserver | undefined;
+    // Only update the year as a row crosses the reading line beside the sticky heading.
+    function observe() {
+      observer?.disconnect();
+      const height = window.innerHeight;
+      if (height < 3 || window.innerWidth <= 960) return;
+      const y = Math.round(height * .42);
+      observer = new IntersectionObserver(entries => {
+        const row = entries.find(entry => entry.isIntersecting);
+        if (row) setCurrent(rows.findIndex(item => item === row.target));
+      }, { rootMargin: `${-y}px 0px ${y + 2 - height}px 0px` });
+      for (const row of rows) observer.observe(row);
+    }
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      window.removeEventListener("resize", observe);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
     <section id="experience" className="DSLEVIS-section DSLEVIS-section--experience" style={style}>
-      <div className="DSLEVIS-experience__album">
+      <div className="DSLEVIS-experience__intro">
         <h2 className="DSLEVIS-section__title">{experienceSectionCopy[locale].careerTitle}</h2>
-        <RecordSleeve track={track} />
+        <div className="DSLEVIS-experience__milestone" aria-hidden="true" key={current}>
+          <strong>{selected.period[locale].match(/\d{4}/)?.[0]}</strong>
+          <p>{selected.milestone[locale]}</p>
+        </div>
       </div>
-      <div className="DSLEVIS-experience__list">
+      <div className="DSLEVIS-experience__list" ref={list}>
         {careerJourney.map((item, index) => (
           <details className="DSLEVIS-experience__item" key={`${item.company}-${item.title}`}
-            open={index === 0} onToggle={event => { if (event.currentTarget.open) setTrack(index); }}>
-            <summary className="DSLEVIS-experience__summary">
+            open={index === 0} data-active={index === current}
+            onToggle={event => { if (event.currentTarget.open) setCurrent(index); }}>
+            <summary className="DSLEVIS-experience__summary" onFocus={() => setCurrent(index)}>
               <h3 className="DSLEVIS-experience__heading">
                 <span className="DSLEVIS-experience__period">{item.period[locale]}</span>
                 <span className="DSLEVIS-experience__company">{item.company}</span>

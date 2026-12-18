@@ -11,6 +11,7 @@ export const casesSectionCopy: Record<Locale, CasesSectionCopy> = {
     resultsLabel: "projetos",
     workLabel: "O que fiz",
     resultLabel: "Resultado",
+    before: "Antes", after: "Depois",
     newTab: "abre em nova aba"
   },
   en: {
@@ -20,6 +21,7 @@ export const casesSectionCopy: Record<Locale, CasesSectionCopy> = {
     resultsLabel: "projects",
     workLabel: "My role",
     resultLabel: "Outcome",
+    before: "Before", after: "After",
     newTab: "opens in a new tab"
   }
 };
@@ -30,6 +32,10 @@ export const caseStudies: CaseStudy[] = [
     company: "Adapta",
     category: "ai",
     cover: "/img/projects/maestro.svg",
+    story: {
+      pt: { lead: "Transformei respostas da IA em", emphasis: "gráficos e formulários interativos." },
+      en: { lead: "I turned AI replies into", emphasis: "interactive charts and forms." }
+    },
     context: {
       pt: "Uma interface para criar agentes de IA e acompanhar em tempo real como eles trabalham juntos no chat.",
       en: "A chat interface for creating AI agents and following their collaboration in real time."
@@ -39,8 +45,15 @@ export const caseStudies: CaseStudy[] = [
       en: "I built the new web interface, from the message composer to conversation history. I added bot creation in chat and implemented generative UI so agents could respond with interactive charts, tables and forms."
     },
     result: {
-      pt: "Em um teste local com 400 mensagens e CPU desacelerada em 4×, a latência de interação no p75 caiu de cerca de 200 ms para 48 ms. Também reduzi de 21 para 17 as chamadas de API necessárias para abrir uma conversa.",
-      en: "In a local test with 400 messages and 4× CPU throttling, p75 interaction latency fell from about 200 ms to 48 ms. I also reduced the number of API calls needed to open a conversation from 21 to 17."
+      pt: "Reduzi de 21 para 17 as chamadas de API necessárias para abrir uma conversa.",
+      en: "I reduced the number of API calls needed to open a conversation from 21 to 17."
+    },
+    benchmark: {
+      before: 200, after: 48, approximateBefore: true,
+      caption: {
+        pt: "Latência de interação no p75. Teste local com 400 mensagens e CPU desacelerada em 4×.",
+        en: "Interaction latency at p75. Local test with 400 messages and 4× CPU throttling."
+      }
     }
   },
   {
@@ -48,6 +61,10 @@ export const caseStudies: CaseStudy[] = [
     company: "Adapta",
     category: "ai",
     cover: "/img/projects/adapta-one.svg",
+    story: {
+      pt: { lead: "No chat, substituí a API do Gamma por um", emphasis: "gerador próprio de slides." },
+      en: { lead: "I replaced Gamma’s API with", emphasis: "a slide generator I built into the chat." }
+    },
     context: {
       pt: "Um motor de IA para gerar e editar apresentações no próprio chat e exportar os slides em PDF e PPTX.",
       en: "An AI presentation engine for generating and editing slides directly in chat and exporting them to PDF and PPTX."
@@ -57,8 +74,15 @@ export const caseStudies: CaseStudy[] = [
       en: "I built the presentation engine that replaced the paid Gamma API. I also isolated the new chat from the legacy frontend and laid the foundations of Tourmaline, Adapta’s design system, with accessible components and automated tests."
     },
     result: {
-      pt: "A geração própria reduziu o custo por apresentação. Em testes locais do chat, a latência de digitação no p75 caiu de 224 ms para 128 ms com 200 mensagens. Com 800 mensagens, o maior intervalo entre quadros durante o streaming caiu de 50,1 ms para 16,8 ms.",
-      en: "In-house generation reduced the cost per presentation. In local chat benchmarks, p75 typing latency dropped from 224 ms to 128 ms with 200 messages. With 800 messages, the longest gap between frames during streaming fell from 50.1 ms to 16.8 ms."
+      pt: "A geração própria reduziu o custo por apresentação. Em um teste local do chat com 800 mensagens, o maior intervalo entre quadros durante o streaming caiu de 50,1 ms para 16,8 ms.",
+      en: "In-house generation reduced the cost per presentation. In a local test with 800 messages, the longest gap between frames during streaming fell from 50.1 ms to 16.8 ms."
+    },
+    benchmark: {
+      before: 224, after: 128,
+      caption: {
+        pt: "Latência de digitação no p75. Teste local com 200 mensagens no chat.",
+        en: "Typing latency at p75. Local test with 200 chat messages."
+      }
     }
   },
   {
@@ -67,6 +91,10 @@ export const caseStudies: CaseStudy[] = [
     category: "systems",
     cover: "/img/projects/flora.png",
     coverStyle: "flora",
+    story: {
+      pt: { lead: "Defini a arquitetura do Flora, usado em", emphasis: "mais de 425 repositórios React." },
+      en: { lead: "I designed Flora’s architecture.", emphasis: "Over 425 React repositories used it." }
+    },
     context: {
       pt: "Uma biblioteca compartilhada por mais de 3 mil engenheiros e 120 designers em 26 marcas e produtos.",
       en: "A shared library used by more than 3,000 engineers and 120 designers across 26 brands and products."
@@ -90,6 +118,10 @@ export const caseStudies: CaseStudy[] = [
     category: "systems",
     cover: "/img/projects/kenlo.png",
     coverStyle: "kenlo",
+    story: {
+      pt: { lead: "Liderei a criação de uma biblioteca para", emphasis: "React, Angular e Vue." },
+      en: { lead: "I led the team behind a shared library for", emphasis: "React, Angular and Vue." }
+    },
     context: {
       pt: "Componentes e tokens para cinco produtos do mercado imobiliário, do CRM à gestão de locações.",
       en: "Components and design tokens for five real estate products, from CRM to rental management."
@@ -113,6 +145,10 @@ export const caseStudies: CaseStudy[] = [
     category: "systems",
     cover: "/img/projects/annecy.png",
     coverStyle: "annecy",
+    story: {
+      pt: { lead: "Meu time e eu entregamos", emphasis: "30 componentes em cerca de seis semanas." },
+      en: { lead: "My team and I shipped", emphasis: "30 components in about six weeks." }
+    },
     context: {
       pt: "Um design system para mais de 20 produtos digitais do Banco Carrefour, do Atacadão e de outras marcas do grupo.",
       en: "A design system for more than 20 digital products across Banco Carrefour, Atacadão and other Carrefour brands."
@@ -135,6 +171,10 @@ export const caseStudies: CaseStudy[] = [
     company: "Livelo",
     category: "systems",
     cover: "/img/projects/livelo2.png",
+    story: {
+      pt: { lead: "Criei componentes reutilizáveis para os", emphasis: "fluxos de compra e pagamento." },
+      en: { lead: "I built components teams could reuse across", emphasis: "checkout and payment flows." }
+    },
     context: {
       pt: "Um guia de estilos e componentes reutilizáveis para o e-commerce de pontos durante a migração para o Oracle Commerce Cloud.",
       en: "A style guide and reusable components for a points-based marketplace migrating to Oracle Commerce Cloud."

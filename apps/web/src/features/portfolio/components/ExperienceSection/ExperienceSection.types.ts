@@ -4,6 +4,7 @@ import type { Localized, Locale } from "../../types";
 export type CareerEntry = {
   company: string;
   period: Localized;
+  milestone: Localized;
   title: string;
   role: Localized;
 };

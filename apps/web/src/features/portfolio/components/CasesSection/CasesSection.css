@@ -56,7 +56,7 @@
 .DSLEVIS-cases__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem);
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 2.5vw, 2.75rem);
 }
 
 .DSLEVIS-cases__project summary {
@@ -160,14 +160,33 @@
 }
 
 .DSLEVIS-cases__title {
-  font-size: clamp(1.4rem, 2.35vw, 2.5rem);
+  font-size: clamp(1.5rem, 2.55vw, 2.5rem);
   letter-spacing: -.018em;
   font-weight: 800;
 }
 
 .DSLEVIS-cases__company {
+  margin-bottom: .375rem;
   color: var(--DSLEVIS-color-foreground-muted);
-  font-size: .95rem;
+  font: 500 .78rem/1.4 var(--DSLEVIS-font-family-mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.DSLEVIS-cases__story {
+  grid-column: 1 / -1;
+  max-width: 49ch;
+  margin-top: .75rem;
+  font-size: clamp(1rem, 1.32vw, 1.22rem);
+  letter-spacing: -.012em;
+  line-height: 1.48;
+  color: var(--DSLEVIS-color-foreground-muted);
+  text-wrap: balance;
+
+  strong {
+    color: var(--DSLEVIS-color-foreground);
+    font-weight: 750;
+  }
 }
 
 .DSLEVIS-cases__toggle {
@@ -191,7 +210,9 @@
 }
 
 .DSLEVIS-cases__details {
-  margin-top: var(--DSLEVIS-space-4);
+  margin-top: var(--DSLEVIS-space-5);
+  border-top: 1px solid var(--DSLEVIS-color-border);
+  padding-top: var(--DSLEVIS-space-4);
   max-width: 68ch;
   text-wrap: pretty;
 
@@ -211,6 +232,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes DSLEVIS-cases-enter {
+    from { opacity: .5; translate: 0 .4rem; }
+  }
+
+  @keyframes DSLEVIS-cases-restore {
+    from { opacity: .6; }
+  }
+
+  .DSLEVIS-cases__list[data-filter="all"] summary {
+    animation: DSLEVIS-cases-restore .22s ease-out;
+  }
+
+  .DSLEVIS-cases__list:not([data-filter="all"]) summary,
+  .DSLEVIS-cases__project[open] .DSLEVIS-cases__details {
+    animation: DSLEVIS-cases-enter .28s ease-out;
+  }
+
   .DSLEVIS-cases__art { transition: scale .45s cubic-bezier(.2,.7,.2,1), transform .45s ease; }
   .DSLEVIS-cases__toggle { transition: background .2s, transform .3s, color .2s; }
 
@@ -226,4 +264,33 @@
 
 @media (forced-colors: active) {
   .DSLEVIS-cases__filters input:checked + span { border: 2px solid Highlight; }
+}
+
+.DSLEVIS-cases__benchmark {
+  margin-block: 1.2rem;
+  font-size: .95rem;
+  figcaption { margin-bottom: 1rem; font-weight: 700; }
+  div {
+    display: grid;
+    grid-template-columns: 6ch 1fr 9ch;
+    gap: .8rem;
+    align-items: center;
+    margin-top: .75rem;
+    font: 500 .84rem/1.5 var(--DSLEVIS-font-family-mono);
+  }
+  strong { justify-self: end; }
+  span {
+    height: .75rem;
+    border-radius: .25rem;
+    background: var(--DSLEVIS-color-foreground-muted);
+    transform-origin: left;
+  }
+  div:last-child span { background: var(--DSLEVIS-orange); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .DSLEVIS-cases__project[open] .DSLEVIS-cases__benchmark span {
+    animation: DSLEVIS-bar-in .56s cubic-bezier(.19,.78,.23,1) backwards;
+  }
+  .DSLEVIS-cases__project[open] .DSLEVIS-cases__benchmark div:last-child span { animation-delay: .14s; }
+  @keyframes DSLEVIS-bar-in { from { transform: scaleX(0); } }
 }

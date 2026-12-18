@@ -35,11 +35,15 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.ok(html.includes('href="https://www.linkedin.com/in/levioliveira/"'));
   });
 
-  test(`${lang} renders Bit and the three drum shortcuts`, () => {
-    assert.match(html, /<img\b[^>]*src="[^"]*\/img\/bit\.webp"/);
-    const pads = html.match(/<button\b[^>]*>/g).map(attributes).filter(button => button["aria-keyshortcuts"]);
-    assert.deepEqual(pads.map(button => button["aria-keyshortcuts"]), ["A", "S", "D"]);
-    for (const pad of pads) assert.ok(html.includes(`id="${pad["aria-describedby"]}"`));
+  test(`${lang} opens with Levi’s portrait, his work at Adapta, projects and résumé`, () => {
+    const intro = html.match(/<main\b[^>]*>.*?<section\b.*?<\/section>/s)[0];
+    const photos = intro.match(/<img\b[^>]*>/g).map(attributes);
+    assert.equal(photos.length, 1);
+    assert.ok(photos[0].src.endsWith("/img/levi-alves.png"));
+    assert.match(text(intro), /Senior Frontend Engineer.*Adapta/);
+    assert.ok(intro.includes('href="#cases"'));
+    assert.ok(intro.includes(`href="${meta("app-base-url")}cv.html${path ? "#en-title" : ""}"`));
+    assert.doesNotMatch(intro, /aria-keyshortcuts|<audio\b/);
   });
 
   test(`${lang} shows all six projects with the default filter selected`, () => {
@@ -49,6 +53,9 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.deepEqual(filters.map(input => input.value), ["all", "ai", "systems"]);
     assert.deepEqual(filters.filter(input => "checked" in input).map(input => input.value), ["all"]);
     assert.equal(cases.match(/<article\b(?![^>]*\bhidden\b)/g).length, 6);
+    const summaries = cases.match(/<summary\b.*?<\/summary>/gs);
+    assert.equal(summaries.length, 6);
+    for (const item of summaries) assert.match(item, /<strong>[^<]+<\/strong>/);
     assert.deepEqual(cases.match(/<h3\b.*?<\/h3>/gs).map(text), [
       "Maestro Web", "Adapta ONE", "Flora Design System", "KDLS Design System", "Annecy Design System", "Livelo Design System"
     ]);
@@ -64,6 +71,14 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     ];
     assert.equal(roles.length, expected.length);
     expected.forEach((role, i) => assert.ok(roles[i].endsWith(`${role} Frontend Engineer`), roles[i]));
+  });
+
+  test(`${lang} keeps the test conditions alongside the two latency comparisons`, () => {
+    const cases = html.match(/<section\b[^>]*id="cases".*?<\/section>/s)[0];
+    const charts = cases.match(/<figure\b.*?<\/figure>/gs).map(text);
+    assert.equal(charts.length, 2);
+    assert.match(charts[0], /p75.*local.*400.*4×.*≈ 200 ms.*48 ms/i);
+    assert.match(charts[1], /p75.*local.*200.*224 ms.*128 ms/i);
   });
 
   test(`${lang} includes canonical, favicon and Person metadata`, () => {

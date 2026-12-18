@@ -4,53 +4,39 @@
   align-items: start;
   gap: 5%;
 }
-.DSLEVIS-experience__album {
+.DSLEVIS-experience__intro {
   position: sticky;
-  top: 8rem;
-
+  top: clamp(7rem, 20vh, 14rem);
   h2 { font-size: clamp(2.6rem, 5.3vw, 5rem); }
 }
-.DSLEVIS-record {
-  position: relative;
-  isolation: isolate;
-  width: 92%;
-  container-type: inline-size;
-  margin: 3.5rem 0 1rem 2%;
-  rotate: -5deg;
-}
-.DSLEVIS-record__vinyl {
-  position: absolute;
-  top: 1%;
-  right: 0;
-  height: 98%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #1e1d1b 1.25%, #faf4e7 1.5% 15.5%, transparent 16%),
-    repeating-conic-gradient(from 25deg, #fff0, #ffffff40 32deg, #fff0 64deg, #ffffff17 150deg, #fff0 180deg),
-    repeating-radial-gradient(circle, #121212, #2a2a2a 1px, #0c0c0e 3px);
-  box-shadow: inset 0 0 0 .25rem #181715, 0 .75rem 1.15rem #0003;
-  animation: DSLEVIS-spin .68s ease-out;
-}
-@keyframes DSLEVIS-spin {
-  from { translate: -34%; rotate: -85deg; }
-}
+.DSLEVIS-experience__milestone {
+  max-width: 36ch;
+  font-size: clamp(1rem, 1.4vw, 1.28rem);
+  text-wrap: pretty;
+  line-height: 1.55;
 
-.DSLEVIS-record__cover {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 65%;
-  aspect-ratio: 1;
-  padding: 4.5%;
-  background: linear-gradient(100deg, #fff3, transparent 50%), var(--DSLEVIS-orange);
-  color: #201b17;
-  box-shadow: inset .12rem 0 #ffffff5c, .1rem .6rem 1.5rem #0003;
-  font: 700 3.25cqw/1 var(--DSLEVIS-font-family-mono);
-
-  svg { height: 54%; width: 100%; }
-  strong { font: 800 6.4cqw/.94 var(--DSLEVIS-font-family-heading); letter-spacing: -.025em; }
+  strong {
+    display: block;
+    font: 800 clamp(5rem, 10vw, 10rem)/1 var(--DSLEVIS-font-family-heading);
+    color: var(--DSLEVIS-color-accent);
+    letter-spacing: -.016em;
+    margin-bottom: .18em;
+  }
+}
+@media (min-width: 961px) {
+  .DSLEVIS-experience__item[data-active="true"] .DSLEVIS-experience__company {
+    color: var(--DSLEVIS-color-accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .DSLEVIS-experience__milestone strong { animation: DSLEVIS-enter .38s ease-out; }
+  .DSLEVIS-experience__milestone p, .DSLEVIS-experience__description { animation: DSLEVIS-enter .35s .06s ease-out backwards; }
+  .DSLEVIS-experience__company { transition: color .3s; }
+}
+@media (max-width: 960px) {
+  .DSLEVIS-section--experience { display: block; }
+  .DSLEVIS-experience__intro { position: static; }
+  .DSLEVIS-experience__milestone { display: none; }
 }
 
 .DSLEVIS-experience__item {
@@ -87,7 +73,7 @@
   transform: rotate(180deg);
   color: var(--DSLEVIS-color-accent);
 }
-.DSLEVIS-experience__summary:is(:hover, :focus-visible) .DSLEVIS-experience__company {
+.DSLEVIS-experience__summary:focus-visible .DSLEVIS-experience__company {
   color: var(--DSLEVIS-color-accent);
 }
 .DSLEVIS-experience__description {
@@ -97,18 +83,6 @@
   text-wrap: pretty;
 }
 
-@media (max-width: 60rem) {
-  .DSLEVIS-section--experience { display: block; }
-  .DSLEVIS-experience__album {
-    position: static;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-  }
-  .DSLEVIS-experience__album h2 { margin: 0; font-size: clamp(2rem, 7vw, 4rem); }
-  .DSLEVIS-record { width: min(30%, 13rem); margin: 0; }
-}
 @media (max-width: 40rem) {
   .DSLEVIS-experience__heading { grid-template-columns: minmax(0, 1fr) auto; column-gap: .65rem; }
   .DSLEVIS-experience__period { grid-column: 1; grid-row: 1; }

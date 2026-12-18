@@ -1,4 +1,4 @@
-import { AboutSection, CasesSection, ContactFooter, ExperienceSection, PortfolioHeader, BeatStage, TechnologySection } from "./features/portfolio/components";
+import { AboutSection, CasesSection, ContactFooter, ExperienceSection, PortfolioHeader, PortfolioIntro, TechnologySection } from "./features/portfolio/components";
 import type { Locale } from "./features/portfolio/types";
 
 export function App({ locale }: { locale: Locale }) {
@@ -6,7 +6,7 @@ export function App({ locale }: { locale: Locale }) {
     <div className="DSLEVIS-app" id="top">
       <PortfolioHeader locale={locale} />
       <main id="main">
-        <BeatStage locale={locale} />
+        <PortfolioIntro locale={locale} />
         <CasesSection locale={locale} />
         <ExperienceSection locale={locale} />
         <TechnologySection locale={locale} />

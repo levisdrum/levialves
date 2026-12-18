@@ -8,6 +8,8 @@ import "./CasesSection.css";
 
 function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
   const copy = casesSectionCopy[locale];
+  const story = item.story[locale];
+  const benchmark = item.benchmark;
 
   return (
     <details className="DSLEVIS-cases__project">
@@ -17,8 +19,11 @@ function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
             <img src={withBasePath(item.cover)} alt="" loading="lazy" />
           </span>
         </span>
-        <h3 className="DSLEVIS-cases__title">{item.title}</h3>
         <span className="DSLEVIS-cases__company">{item.company}</span>
+        <h3 className="DSLEVIS-cases__title">{item.title}</h3>
+        <span className="DSLEVIS-cases__story">
+          {story.lead} <strong>{story.emphasis}</strong>
+        </span>
         <Plus className="DSLEVIS-cases__toggle" aria-hidden="true" size={21} />
       </summary>
 
@@ -30,6 +35,18 @@ function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
           <dt>{copy.resultLabel}</dt>
           <dd>{item.result[locale]}</dd>
         </dl>
+        {benchmark && (
+          <figure className="DSLEVIS-cases__benchmark">
+            <figcaption>{benchmark.caption[locale]}</figcaption>
+            {(["before", "after"] as const).map(phase => (
+              <div key={phase}>
+                {copy[phase]}
+                <span aria-hidden="true" style={{ width: `${100 * benchmark[phase] / benchmark.before}%` }} />
+                <strong>{phase === "before" && benchmark.approximateBefore && "≈ "}{benchmark[phase]} ms</strong>
+              </div>
+            ))}
+          </figure>
+        )}
         {item.reference && (
           <a
             href={item.reference.href}
@@ -74,7 +91,7 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
           {caseStudies.filter(matches).length} {copy.resultsLabel}
         </span>
       </div>
-      <div className="DSLEVIS-cases__list">
+      <div className="DSLEVIS-cases__list" data-filter={filter}>
         {caseStudies.map((item) => (
           <article key={item.title} hidden={!matches(item)}>
             <Project item={item} locale={locale} />

@@ -10,9 +10,16 @@ export type CaseStudy = {
   category: CaseCategory;
   cover: string;
   coverStyle?: "flora" | "kenlo" | "annecy";
+  story: Record<Locale, { lead: string; emphasis: string }>;
   context: Localized;
   work: Localized;
   result: Localized;
+  benchmark?: {
+    caption: Localized;
+    before: number;
+    after: number;
+    approximateBefore?: boolean;
+  };
   reference?: {
     href: string;
     label: Localized;
@@ -26,6 +33,8 @@ export type CasesSectionCopy = {
   resultsLabel: string;
   workLabel: string;
   resultLabel: string;
+  before: string;
+  after: string;
   newTab: string;
 };
 

@@ -32,7 +32,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .DSLEVIS-section__title {
   font-size: clamp(2.6rem, 6.4vw, 6.5rem);
   font-weight: 800;
-  letter-spacing: -.028em;
+  letter-spacing: -.013em;
   line-height: 1;
   text-wrap: balance;
   margin-block-end: clamp(1.5rem, 3.2vw, 2.25rem);
@@ -40,4 +40,38 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+
+@keyframes DSLEVIS-enter {
+  from { opacity: 0; transform: translateY(1.1rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .DSLEVIS-section__title,
+    .DSLEVIS-cases__media,
+    .DSLEVIS-technology__group,
+    .DSLEVIS-about__photos img {
+      animation: DSLEVIS-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover min(18vh, 10rem);
+    }
+    .DSLEVIS-section__title { animation-name: DSLEVIS-wipe; }
+    .DSLEVIS-cases__media { animation-name: DSLEVIS-unfold; }
+    @media (min-width: 48rem) {
+      .DSLEVIS-cases__list article:nth-child(even) .DSLEVIS-cases__media,
+      .DSLEVIS-about__photos img:last-child {
+        animation-range: entry 3rem cover min(26vh, 15rem);
+      }
+    }
+    summary:focus-visible .DSLEVIS-cases__media { animation: none; }
+  }
+}
+@keyframes DSLEVIS-wipe {
+  from { clip-path: inset(0 0 95%); translate: 0 1.25rem; }
+  to { clip-path: inset(-.2em); }
+}
+@keyframes DSLEVIS-unfold {
+  from { clip-path: inset(14% 6% 30% round 2rem); opacity: .4; }
+  to { clip-path: inset(0 round 0); }
 }
