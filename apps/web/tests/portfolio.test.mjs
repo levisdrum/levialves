@@ -3,10 +3,36 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { URL } from "node:url";
 import { runInNewContext } from "node:vm";
+import { activeSection } from "../src/features/portfolio/components/PortfolioHeader/activeSection.ts";
 import { coverOffset, monitor, projectMonitor, room } from "../src/features/portfolio/components/PortfolioIntro/camera.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const site = "https://levisdrum.github.io/levialves/";
+
+const anchors = [
+  { id: "cases", start: 1744 },
+  { id: "experience", start: 4220 },
+  { id: "technology", start: 5860 },
+  { id: "about", start: 6650 },
+  { id: "contact", start: 7400 }
+];
+
+test("the menu follows the viewport from the office through projects, even with an old hash", () => {
+  assert.equal(activeSection(anchors, 0, 7050, "#cases"), undefined);
+  assert.equal(activeSection(anchors, 1300, 7050, ""), undefined);
+  assert.equal(activeSection(anchors, 1743.5, 7050, "#maestro-web"), "cases");
+  assert.equal(activeSection(anchors, 4200, 7050, "#contact"), "cases");
+  assert.equal(activeSection(anchors, 4220, 7050, "#cases"), "experience");
+  assert.equal(activeSection(anchors, 5960, 7050, ""), "technology");
+  assert.equal(activeSection(anchors, 6650, 7050, "#contact"), "about");
+});
+
+test("contact activates at the bottom, preserving explicit links that share the last position", () => {
+  assert.equal(activeSection(anchors, 7049.5, 7050, "#about"), "contact");
+  assert.equal(activeSection(anchors, 6600, 6600, "#about"), "about");
+  assert.equal(activeSection(anchors, 6600, 6600, "#contact"), "contact");
+  assert.equal(activeSection(anchors, 6600, 6600, ""), "contact");
+});
 
 for (const viewport of [
   { width: 320, height: 496, sceneWidth: 346, sceneY: 221 },
@@ -78,6 +104,16 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.match(brand, /<svg\b[^>]*aria-hidden="true"/);
     assert.match(text(brand), /Levi Alves Senior Frontend Engineer/);
     assert.match(text(brand), path ? /Home/ : /Início/);
+  });
+
+  test(`${lang} exposes ordered section anchors and a decorative monitor light`, () => {
+    const nav = html.match(/<nav\b[^>]*id="site-nav".*?<\/nav>/s)[0];
+    const targets = Array.from(nav.matchAll(/href="#([^"]+)"/g), match => match[1]);
+    assert.deepEqual(targets, anchors.map(({ id }) => id));
+    const positions = targets.map(id => html.indexOf(`id="${id}"`));
+    assert.ok(positions.every((value, i) => value > (positions[i - 1] ?? -1)));
+    assert.doesNotMatch(nav, /aria-current/);
+    assert.match(html, /class="DSLEVIS-monitor-light" aria-hidden="true"/);
   });
 
   test(`${lang} opens with the studio, Levi’s work at Adapta, projects and résumé`, () => {

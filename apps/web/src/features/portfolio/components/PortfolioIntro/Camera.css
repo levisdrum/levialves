@@ -1,5 +1,27 @@
 .DSLEVIS-studio__bezel { display: none; }
 
+/* The pixel grid stays still. Only the pool of light moves behind it. */
+.DSLEVIS-monitor-light { display: none; }
+.DSLEVIS-tour[data-camera="page"] .DSLEVIS-monitor-light {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  mask: radial-gradient(circle, #000 1px, #0003 1.4px) 0 0 / 20px 20px;
+
+  > div {
+    width: min(44rem, 74vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, light-dark(#0003, #ffffff4d), transparent);
+    opacity: 0;
+    transition: opacity .32s ease, transform .18s var(--portfolio-ease);
+  }
+  > [data-lit] { opacity: 1; }
+}
+
 .DSLEVIS-tour[data-camera] {
   --travel: 218svh;
   --frame: calc(100svh - var(--masthead));

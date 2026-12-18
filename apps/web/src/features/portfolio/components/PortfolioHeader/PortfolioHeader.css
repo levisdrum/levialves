@@ -68,7 +68,13 @@
   transform: scaleX(0);
   transition: transform .25s var(--portfolio-ease);
 }
-.DSLEVIS-header__nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .DSLEVIS-header__nav a:hover::after { transform: scaleX(.35); }
+}
+.DSLEVIS-header__nav a:is([aria-current="location"], :focus-visible)::after { transform: scaleX(1); }
+.DSLEVIS-header__nav:has([aria-current]) a:not([aria-current], :hover, :focus-visible) {
+  color: var(--DSLEVIS-color-foreground-muted);
+}
 .DSLEVIS-header__tools { grid-column: 3; grid-row: 1; justify-self: end; gap: 1.35rem; }
 .DSLEVIS-lang { font: 600 .83rem var(--DSLEVIS-font-family-mono); }
 .DSLEVIS-lang a { padding: .9rem .62rem; color: var(--DSLEVIS-color-foreground-muted); }

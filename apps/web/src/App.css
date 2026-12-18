@@ -35,6 +35,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   --masthead: clamp(4.5rem, 9svh, 5.5rem);
   --portfolio-ease: cubic-bezier(.22, .78, .19, 1);
   --portfolio-copy-size: clamp(1rem, 1.32vw, 1.22rem);
+  isolation: isolate;
   width: min(96rem, 100% - 2 * clamp(1.15rem, 4.15vw, 7rem));
   margin-inline: auto;
 }

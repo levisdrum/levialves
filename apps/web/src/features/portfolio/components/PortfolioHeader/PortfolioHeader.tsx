@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { CodeXml, Menu, Moon, Sun, X } from "lucide-react";
 import { withBasePath } from "../../asset-path";
 import { headerCopy, sections } from "./PortfolioHeader.content";
+import { useActiveSection } from "./useActiveSection";
 import type { PortfolioHeaderProps } from "./PortfolioHeader.types";
 import "./PortfolioHeader.css";
 
@@ -18,6 +19,7 @@ function switchTheme() {
 
 export function PortfolioHeader({ locale }: PortfolioHeaderProps) {
   const copy = headerCopy[locale];
+  const active = useActiveSection();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -66,7 +68,9 @@ export function PortfolioHeader({ locale }: PortfolioHeaderProps) {
         </div>
         <nav id="site-nav" className="DSLEVIS-header__nav" aria-label={copy.menu} data-open={open}>
           {sections.map(id => (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{copy.nav[id]}</a>
+            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}>
+              {copy.nav[id]}
+            </a>
           ))}
         </nav>
       </header>
