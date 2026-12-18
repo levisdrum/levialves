@@ -91,22 +91,22 @@ export const caseStudies: CaseStudy[] = [
     title: "Tourmaline Design System",
     company: "Adapta",
     category: "systems",
-    cover: "/img/projects/tourmaline.svg",
+    cover: "/img/projects/tourmaline-flow.svg",
     story: {
-      pt: { lead: "Estruturei uma biblioteca independente com", emphasis: "20 componentes React." },
-      en: { lead: "I built a standalone library of", emphasis: "20 core React components." }
+      pt: { lead: "Automatizei com IA a criação de componentes,", emphasis: "do Figma ao React." },
+      en: { lead: "I used AI to turn Figma designs into", emphasis: "React components with a single command." }
     },
     context: {
-      pt: "O Tourmaline nasceu no Adapta ONE. Cada produto pode definir seu tema sem alterar a lógica dos componentes.",
-      en: "Tourmaline started in Adapta ONE. Each product can define its own theme without changing how the components work."
+      pt: "Hoje, no Adapta ONE e no Skip, basta indicar o componente no Figma e executar o comando Create Component.",
+      en: "Today, teams working on Adapta ONE and Skip select a component in Figma and run the Create Component command."
     },
     work: {
-      pt: "Implementei botões e modais em TypeScript e documentei suas variantes no Storybook. Criei testes para verificar a interação por teclado e os nomes acessíveis dos botões sem texto.",
-      en: "I built buttons and dialogs in TypeScript and documented their variants in Storybook. I wrote tests for keyboard interaction and accessible names on icon-only buttons."
+      pt: "Criei um fluxo em que a IA lê as instruções em Markdown, consulta o design no Figma e gera o componente em React com as variantes e os tokens do Tourmaline.",
+      en: "I built a workflow that lets AI read the guidelines in Markdown, inspect the design in Figma and generate a React component using Tourmaline’s variants and design tokens."
     },
     result: {
-      pt: "O mesmo botão muda de cor entre os temas claro e escuro. Se um token de cor faltar em um dos temas, os testes apontam a diferença.",
-      en: "The same button changes color between light and dark themes. Automated tests flag any color token missing from either theme."
+      pt: "Com essa automação, nossa equipe desenvolveu o design system completo em um mês.",
+      en: "This automation helped our team build the entire design system in one month."
     }
   },
   {

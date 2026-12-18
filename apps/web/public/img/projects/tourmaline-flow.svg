@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <linearGradient id="stone" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#073f47"/>
+      <stop offset=".46" stop-color="#058a81"/>
+      <stop offset="1" stop-color="#97f0c5"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#eafffa" opacity=".4"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dy="15" stdDeviation="16" flood-color="#002927" flood-opacity=".32"/>
+    </filter>
+    <rect id="handle" x="-6" y="-6" width="12" height="12" fill="#fff" stroke="#8356ec" stroke-width="3"/>
+  </defs>
+  <path fill="url(#stone)" d="M0 0h960v540H0z"/>
+  <path fill="#b1ffe7" opacity=".12" d="M0 0h600L0 370ZM960 128v412H388Z"/>
+  <path fill="url(#grid)" d="M0 0h960v540H0z"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(66 76) rotate(-4 170 137)">
+      <rect width="340" height="274" rx="28" fill="#f7fffc"/>
+      <path d="M38 52l10-10 10 10-10 10zM51 39l10-10 10 10-10 10zM64 52l10-10 10 10-10 10zM51 65l10-10 10 10-10 10z" fill="#8356ec"/>
+      <text x="98" y="65" font-size="40" font-weight="bold" fill="#112f32">Figma</text>
+      <g transform="translate(83 120)">
+        <rect x="9" y="9" width="156" height="84" rx="42" fill="#08b790"/>
+        <circle cx="123" cy="51" r="32" fill="#fff"/>
+        <rect width="174" height="102" fill="none" stroke="#8356ec" stroke-width="3"/>
+        <use href="#handle"/><use href="#handle" x="174"/>
+        <use href="#handle" y="102"/><use href="#handle" x="174" y="102"/>
+      </g>
+      <path d="M231 184l18 62 11-23 26-1z" fill="#273449" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(554 76) rotate(4 170 137)">
+      <rect width="340" height="274" rx="28" fill="#10252d"/>
+      <path d="M47 40 33 53l14 13m25-26 14 13-14 13M65 31 54 75" fill="none" stroke="#87f7d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="106" y="66" font-size="40" font-weight="bold" fill="#f3fffe">React</text>
+      <g stroke-width="11" stroke-linecap="round">
+        <path d="M43 123h55m22 0h81M43 221h98" stroke="#587a82"/>
+        <path d="M223 123h31M165 221h48" stroke="#ab9cee"/>
+      </g>
+      <text x="39" y="187" font-family="Menlo, Consolas, monospace" font-size="42" fill="#8dfcdb">&lt;Switch /&gt;</text>
+    </g>
+    <path d="M441 214h74m-30-30 30 30-30 30" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="231" y="391" width="498" height="90" rx="45" fill="#10252d" stroke="#9dffdc" stroke-width="2"/>
+    <path d="M272 423l14 13-14 13m20 0h18" stroke="#83f0cc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="335" y="449" font-size="37" font-weight="600" fill="#fff">Create Component</text>
+  </g>
+</svg>

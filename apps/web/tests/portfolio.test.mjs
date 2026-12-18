@@ -73,17 +73,25 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     ]);
   });
 
-  test(`${lang} links directly to Tourmaline with its own localized project and résumé entry`, () => {
+  test(`${lang} credits Tourmaline component automation and the team's delivery time`, () => {
     const project = html.match(/<article\b[^>]*id="tourmaline".*?<\/article>/s)?.[0];
     assert.ok(project);
     assert.match(project, /<details\b[^>]*\bopen\b/);
     assert.match(text(project), /Adapta Tourmaline Design System/);
-    assert.match(text(project), path ? /20 core React components/ : /20 componentes React/);
-    assert.match(text(project), path ? /light and dark/ : /claro e escuro/);
-    assert.match(text(project), /Storybook/);
+    assert.match(text(project), /Create Component/);
+    const experience = html.match(/<section\b[^>]*id="experience".*?<\/details>/s)[0];
     const cv = readFileSync(new URL("cv.html", dist), "utf8");
     const section = cv.split(`aria-labelledby="${path ? "en" : "pt"}-title"`)[1].split("</section>")[0];
-    assert.match(section, /<li>[^<]*Tourmaline[^<]*Storybook[^<]*<\/li>/);
+    const entry = section.match(/<li>[^<]*Tourmaline[^<]*<\/li>/)?.[0];
+    assert.ok(entry);
+    for (const part of [project, experience, entry]) {
+      const copy = text(part);
+      assert.match(copy, /Tourmaline/);
+      assert.match(copy, /Figma/);
+      assert.match(copy, path ? /\bAI\b/ : /\bIA\b/);
+      assert.match(copy, path ? /in one month/i : /em um mês/i);
+      assert.doesNotMatch(copy, /20 (core React components|componentes React)/);
+    }
   });
 
   test(`${lang} preserves all roles, including the promotion at Compasso`, () => {

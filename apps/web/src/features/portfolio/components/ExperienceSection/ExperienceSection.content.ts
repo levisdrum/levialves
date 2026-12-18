@@ -16,8 +16,8 @@ export const careerJourney: CareerEntry[] = [
     },
     title: "Senior Frontend Engineer",
     role: {
-      pt: "No Maestro Web, desenvolvo interfaces para acompanhar agentes de IA em tempo real e interagir com gráficos, tabelas e formulários no chat. No Adapta ONE, criei o motor de apresentações com IA. Também estruturei o Tourmaline, o design system da Adapta, e separei a biblioteca de componentes React do código do ONE.",
-      en: "On Maestro Web, I build interfaces that let people track AI agents in real time and interact with charts, tables and forms in chat. I built the AI presentation engine for Adapta ONE. I also laid the foundations for Tourmaline, Adapta’s design system, and extracted its React component library from ONE."
+      pt: "No Maestro Web, desenvolvo interfaces para acompanhar agentes de IA em tempo real e interagir com gráficos, tabelas e formulários no chat. No Adapta ONE, criei o motor de apresentações com IA. Também automatizei com IA a criação de componentes a partir do Figma. Com essa automação, nossa equipe desenvolveu o Tourmaline, o design system da Adapta, em um mês.",
+      en: "On Maestro Web, I build interfaces that let people track AI agents in real time and interact with charts, tables and forms in chat. I built the AI presentation engine for Adapta ONE. I also automated the process of turning Figma designs into React components with AI. This helped our team build Tourmaline, Adapta’s design system, in one month."
     }
   },
   {
