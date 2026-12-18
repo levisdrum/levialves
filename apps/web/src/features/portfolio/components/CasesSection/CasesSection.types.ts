@@ -5,6 +5,8 @@ export type CaseCategory = "ai" | "systems";
 export type CaseFilter = "all" | CaseCategory;
 
 export type CaseStudy = {
+  id?: string;
+  featured?: boolean;
   title: string;
   company: string;
   category: CaseCategory;

@@ -10,15 +10,18 @@ function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
   const copy = casesSectionCopy[locale];
   const story = item.story[locale];
   const benchmark = item.benchmark;
+  const cover = (
+    <span className="DSLEVIS-cases__media" data-cover={item.coverStyle}>
+      <span className="DSLEVIS-cases__art">
+        <img src={withBasePath(item.cover)} alt="" loading="lazy" />
+      </span>
+    </span>
+  );
 
-  return (
-    <details className="DSLEVIS-cases__project">
+  const details = (
+    <details className="DSLEVIS-cases__project" open={item.featured}>
       <summary>
-        <span className="DSLEVIS-cases__media" data-cover={item.coverStyle}>
-          <span className="DSLEVIS-cases__art">
-            <img src={withBasePath(item.cover)} alt="" loading="lazy" />
-          </span>
-        </span>
+        {!item.featured && cover}
         <span className="DSLEVIS-cases__company">{item.company}</span>
         <h3 className="DSLEVIS-cases__title">{item.title}</h3>
         <span className="DSLEVIS-cases__story">
@@ -61,6 +64,8 @@ function Project({ item, locale }: { item: CaseStudy; locale: Locale }) {
       </div>
     </details>
   );
+
+  return item.featured ? <>{cover}{details}</> : details;
 }
 
 export function CasesSection({ locale, style }: CasesSectionProps) {
@@ -93,7 +98,7 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
       </div>
       <div className="DSLEVIS-cases__list" data-filter={filter}>
         {caseStudies.map((item) => (
-          <article key={item.title} hidden={!matches(item)}>
+          <article key={item.title} id={item.id} hidden={!matches(item)} data-featured={item.featured}>
             <Project item={item} locale={locale} />
           </article>
         ))}

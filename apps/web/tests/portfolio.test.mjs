@@ -58,19 +58,32 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
     assert.ok(!gallery.includes(photos[0].src));
   });
 
-  test(`${lang} shows all six projects with the default filter selected`, () => {
+  test(`${lang} shows all seven projects with the default filter selected`, () => {
     const cases = html.match(/<section\b[^>]*id="cases".*?<\/section>/s)[0];
     const filters = cases.match(/<input\b[^>]*>/g).map(attributes)
       .filter(input => input.type === "radio" && input.name === "projects");
     assert.deepEqual(filters.map(input => input.value), ["all", "ai", "systems"]);
     assert.deepEqual(filters.filter(input => "checked" in input).map(input => input.value), ["all"]);
-    assert.equal(cases.match(/<article\b(?![^>]*\bhidden\b)/g).length, 6);
+    assert.equal(cases.match(/<article\b(?![^>]*\bhidden\b)/g).length, 7);
     const summaries = cases.match(/<summary\b.*?<\/summary>/gs);
-    assert.equal(summaries.length, 6);
+    assert.equal(summaries.length, 7);
     for (const item of summaries) assert.match(item, /<strong>[^<]+<\/strong>/);
     assert.deepEqual(cases.match(/<h3\b.*?<\/h3>/gs).map(text), [
-      "Maestro Web", "Adapta ONE", "Flora Design System", "KDLS Design System", "Annecy Design System", "Livelo Design System"
+      "Maestro Web", "Adapta ONE", "Tourmaline Design System", "Flora Design System", "KDLS Design System", "Annecy Design System", "Livelo Design System"
     ]);
+  });
+
+  test(`${lang} links directly to Tourmaline with its own localized project and résumé entry`, () => {
+    const project = html.match(/<article\b[^>]*id="tourmaline".*?<\/article>/s)?.[0];
+    assert.ok(project);
+    assert.match(project, /<details\b[^>]*\bopen\b/);
+    assert.match(text(project), /Adapta Tourmaline Design System/);
+    assert.match(text(project), path ? /20 core React components/ : /20 componentes React/);
+    assert.match(text(project), path ? /light and dark/ : /claro e escuro/);
+    assert.match(text(project), /Storybook/);
+    const cv = readFileSync(new URL("cv.html", dist), "utf8");
+    const section = cv.split(`aria-labelledby="${path ? "en" : "pt"}-title"`)[1].split("</section>")[0];
+    assert.match(section, /<li>[^<]*Tourmaline[^<]*Storybook[^<]*<\/li>/);
   });
 
   test(`${lang} preserves all roles, including the promotion at Compasso`, () => {

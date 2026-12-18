@@ -70,8 +70,8 @@ export const caseStudies: CaseStudy[] = [
       en: "An AI presentation engine for generating and editing slides directly in chat and exporting them to PDF and PPTX."
     },
     work: {
-      pt: "Criei o motor de apresentações que substituiu a API paga do Gamma. Também separei o novo chat do frontend legado e estruturei a base do Tourmaline, o design system da Adapta, com componentes acessíveis e testes automatizados.",
-      en: "I built the presentation engine that replaced the paid Gamma API. I also isolated the new chat from the legacy frontend and laid the foundations of Tourmaline, Adapta’s design system, with accessible components and automated tests."
+      pt: "Criei o motor de apresentações que substituiu a API paga do Gamma e separei o novo chat do frontend legado.",
+      en: "I built the presentation engine that replaced the paid Gamma API and separated the new chat from the legacy frontend."
     },
     result: {
       pt: "A geração própria reduziu o custo por apresentação. Em um teste local do chat com 800 mensagens, o maior intervalo entre quadros durante o streaming caiu de 50,1 ms para 16,8 ms.",
@@ -83,6 +83,30 @@ export const caseStudies: CaseStudy[] = [
         pt: "Latência de digitação no p75. Teste local com 200 mensagens no chat.",
         en: "Typing latency at p75. Local test with 200 chat messages."
       }
+    }
+  },
+  {
+    id: "tourmaline",
+    featured: true,
+    title: "Tourmaline Design System",
+    company: "Adapta",
+    category: "systems",
+    cover: "/img/projects/tourmaline.svg",
+    story: {
+      pt: { lead: "Estruturei uma biblioteca independente com", emphasis: "20 componentes React." },
+      en: { lead: "I built a standalone library of", emphasis: "20 core React components." }
+    },
+    context: {
+      pt: "O Tourmaline nasceu no Adapta ONE. Cada produto pode definir seu tema sem alterar a lógica dos componentes.",
+      en: "Tourmaline started in Adapta ONE. Each product can define its own theme without changing how the components work."
+    },
+    work: {
+      pt: "Implementei botões e modais em TypeScript e documentei suas variantes no Storybook. Criei testes para verificar a interação por teclado e os nomes acessíveis dos botões sem texto.",
+      en: "I built buttons and dialogs in TypeScript and documented their variants in Storybook. I wrote tests for keyboard interaction and accessible names on icon-only buttons."
+    },
+    result: {
+      pt: "O mesmo botão muda de cor entre os temas claro e escuro. Se um token de cor faltar em um dos temas, os testes apontam a diferença.",
+      en: "The same button changes color between light and dark themes. Automated tests flag any color token missing from either theme."
     }
   },
   {
