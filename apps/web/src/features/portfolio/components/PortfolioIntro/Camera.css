@@ -1,0 +1,88 @@
+.DSLEVIS-studio__bezel { display: none; }
+
+.DSLEVIS-tour[data-camera] {
+  --travel: 218svh;
+  --frame: calc(100svh - var(--masthead));
+
+  .DSLEVIS-intro__journey {
+    height: calc(var(--travel) + var(--frame));
+    margin-block-end: calc(-1 * var(--frame));
+  }
+  .DSLEVIS-intro__stage {
+    position: sticky;
+    top: var(--masthead);
+    height: var(--frame);
+    padding: 0;
+    background: #08090c;
+  }
+  .DSLEVIS-intro__identity {
+    opacity: calc(1 - var(--name-exit));
+    transform: translateY(calc(-2.25rem * var(--name-exit)));
+  }
+  .DSLEVIS-intro__story {
+    position: absolute;
+    top: calc(var(--stage-height) * .19);
+    translate: 0 -50%;
+    padding-block: 0;
+    opacity: calc(var(--story-enter) - var(--room-exit));
+    transform: translateY(calc(2.25rem * (1 - var(--story-enter) - var(--room-exit))));
+  }
+  .DSLEVIS-intro__actions, .DSLEVIS-studio__controls, .DSLEVIS-studio__meter {
+    opacity: calc(1 - var(--room-exit));
+  }
+  .DSLEVIS-section--cases {
+    position: relative;
+    display: flow-root;
+    scroll-margin-top: calc(var(--masthead) - 6rem);
+  }
+  .DSLEVIS-cases__page { position: relative; border: 0; }
+}
+
+.DSLEVIS-tour[data-camera="page"] .DSLEVIS-intro {
+  opacity: 0;
+  pointer-events: none;
+}
+.DSLEVIS-tour[data-camera]:not([data-camera="room"])
+  :is(.DSLEVIS-intro__actions, .DSLEVIS-studio__controls, .DSLEVIS-studio__drum, .DSLEVIS-studio__screen) {
+  visibility: hidden;
+}
+
+/* Keep the anchor in normal flow. Only the live page inside the glass is pinned. */
+.DSLEVIS-tour[data-camera="screen"] {
+  .DSLEVIS-studio__bezel {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+    pointer-events: none;
+    background: var(--DSLEVIS-color-background);
+    border-radius: .22rem;
+    box-shadow:
+      0 0 0 .3rem #030406,
+      0 .35rem 0 .42rem #080a0e,
+      0 .22rem 0 .53rem #42454d,
+      0 .35rem 0 .58rem #08090c,
+      0 0 8rem 1rem #18356099;
+  }
+  .DSLEVIS-cases__projection {
+    margin-top: calc(-1 * var(--travel));
+    pointer-events: none;
+    &::after { content: ""; display: block; height: var(--travel); }
+  }
+  .DSLEVIS-cases__page {
+    position: sticky;
+    pointer-events: auto;
+    top: var(--masthead);
+    transform-origin: center top;
+    transform: var(--projection);
+    clip-path: inset(var(--glass-top) 0 calc(100% - var(--glass-height) - var(--glass-top)));
+    opacity: var(--reveal);
+  }
+  .DSLEVIS-cases__bar .DSLEVIS-section__title,
+  .DSLEVIS-cases__list .DSLEVIS-cases__media { animation: none; }
+  .DSLEVIS-cases__caption,
+  .DSLEVIS-cases__list article:not([hidden]) ~ article {
+    opacity: var(--more-projects);
+  }
+}

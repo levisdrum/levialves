@@ -3,9 +3,44 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { URL } from "node:url";
 import { runInNewContext } from "node:vm";
+import { coverOffset, monitor, projectMonitor, room } from "../src/features/portfolio/components/PortfolioIntro/camera.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const site = "https://levisdrum.github.io/levialves/";
+
+for (const viewport of [
+  { width: 390, height: 768, sceneWidth: 421, sceneY: 305 },
+  { width: 1152, height: 648, sceneWidth: 1152, sceneY: 305 },
+  { width: 2560, height: 832, sceneWidth: 1664, sceneY: 391 }
+]) {
+  test(`camera tracks the physical screen and fills the ${viewport.width}px viewport`, () => {
+    const { width, height, sceneWidth, sceneY } = viewport;
+    const px = sceneWidth / room.width;
+    const start = projectMonitor(0, viewport);
+    assert.equal(start.roomZoom, 1);
+    assert.ok(Math.abs(start.top - (sceneY + (monitor.y - room.height / 2) * px)) < .01);
+    assert.ok(Math.abs(start.x - start.screenWidth / 2 - (monitor.x - room.width / 2) * px) < .01);
+
+    let previous = start;
+    for (let step = 1; step <= 100; step++) {
+      const current = projectMonitor(step / 100, viewport);
+      assert.ok(current.screenWidth >= previous.screenWidth && current.screenWidth <= width);
+      assert.ok(current.screenHeight >= previous.screenHeight && current.screenHeight <= height);
+      assert.ok(current.pageScale >= previous.pageScale && current.pageScale <= 1);
+      previous = current;
+    }
+    assert.equal(previous.x, 0);
+    assert.ok(Math.abs(previous.top) < .01);
+    assert.ok(Math.abs(previous.pageScale - 1) < .001);
+    assert.deepEqual(projectMonitor(0, viewport), start);
+  });
+}
+
+test("narrow displays centre the cover until the gallery fits", () => {
+  assert.equal(coverOffset(300, 140), 230);
+  assert.equal(coverOffset(300, 768), 0);
+  assert.equal(coverOffset(0, 140), 0);
+});
 
 // Read the built pages as a crawler would, without running the client bundle.
 function attributes(tag) {
@@ -88,6 +123,8 @@ for (const [lang, path] of [["pt-BR", ""], ["en-US", "en/"]]) {
 
   test(`${lang} shows all seven projects with the default filter selected`, () => {
     const cases = html.match(/<section\b[^>]*id="cases".*?<\/section>/s)[0];
+    assert.equal(html.match(/id="cases"/g).length, 1);
+    assert.ok(html.indexOf('class="DSLEVIS-companies"') > html.indexOf('id="cases"'));
     const filters = cases.match(/<input\b[^>]*>/g).map(attributes)
       .filter(input => input.type === "radio" && input.name === "projects");
     assert.deepEqual(filters.map(input => input.value), ["all", "ai", "systems"]);

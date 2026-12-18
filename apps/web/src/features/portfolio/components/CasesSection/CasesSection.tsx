@@ -144,62 +144,66 @@ export function CasesSection({ locale, style }: CasesSectionProps) {
   }, []);
 
   return (
-    <section id="cases" className="DSLEVIS-section DSLEVIS-section--cases" style={style}>
-      <div className="DSLEVIS-cases__bar">
-        <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
-        <fieldset className="DSLEVIS-cases__filters">
-          <legend className="DSLEVIS-sr">{copy.filterLabel}</legend>
-          {caseFilters.map((id) => (
-            <label key={id}>
-              <input
-                type="radio"
-                name="projects"
-                value={id}
-                checked={filter === id}
-                onChange={() => {
-                  setFilter(id);
-                  setPreview(undefined);
-                }}
-              />
-              <span>{copy.filters[id]}</span>
-            </label>
-          ))}
-        </fieldset>
-        <span className="DSLEVIS-sr" role="status">
-          {visible.length} {copy.resultsLabel}
-        </span>
-      </div>
-      <div className="DSLEVIS-cases__gallery">
-        <div className="DSLEVIS-cases__preview" aria-hidden="true" ref={previewRef}>
-          <div className="DSLEVIS-cases__stack">
-            {caseStudies.map(item => (
-              <ProjectCover key={item.cover} item={item} active={item === current} />
-            ))}
-          </div>
-          <div className="DSLEVIS-cases__caption">
-            <span>{String(position + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}</span>
-            <span className="DSLEVIS-cases__track">
-              <span style={{ transform: `scaleX(${(position + 1) / visible.length})` }} />
+    <section id="cases" className="DSLEVIS-section--cases" style={style}>
+      <div className="DSLEVIS-cases__projection">
+        <div className="DSLEVIS-section DSLEVIS-cases__page">
+          <div className="DSLEVIS-cases__bar">
+            <h2 className="DSLEVIS-section__title">{copy.casesTitle}</h2>
+            <fieldset className="DSLEVIS-cases__filters">
+              <legend className="DSLEVIS-sr">{copy.filterLabel}</legend>
+              {caseFilters.map((id) => (
+                <label key={id}>
+                  <input
+                    type="radio"
+                    name="projects"
+                    value={id}
+                    checked={filter === id}
+                    onChange={() => {
+                      setFilter(id);
+                      setPreview(undefined);
+                    }}
+                  />
+                  <span>{copy.filters[id]}</span>
+                </label>
+              ))}
+            </fieldset>
+            <span className="DSLEVIS-sr" role="status">
+              {visible.length} {copy.resultsLabel}
             </span>
-            <span>{current.title}</span>
           </div>
-        </div>
-        <div className="DSLEVIS-cases__list">
-          {caseStudies.map(item => (
-            <article
-              key={item.title}
-              id={projectId(item)}
-              hidden={!visible.includes(item)}
-              data-current={item === current}
-              onFocus={() => setPreview(item)}
-              onPointerMove={event => {
-                if (event.pointerType === "mouse" && current !== item) setPreview(item);
-              }}
-              onPointerDown={() => setPreview(item)}
-            >
-              <Project item={item} locale={locale} />
-            </article>
-          ))}
+          <div className="DSLEVIS-cases__gallery">
+            <div className="DSLEVIS-cases__preview" aria-hidden="true" ref={previewRef}>
+              <div className="DSLEVIS-cases__stack">
+                {caseStudies.map(item => (
+                  <ProjectCover key={item.cover} item={item} active={item === current} />
+                ))}
+              </div>
+              <div className="DSLEVIS-cases__caption">
+                <span>{String(position + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}</span>
+                <span className="DSLEVIS-cases__track">
+                  <span style={{ transform: `scaleX(${(position + 1) / visible.length})` }} />
+                </span>
+                <span>{current.title}</span>
+              </div>
+            </div>
+            <div className="DSLEVIS-cases__list">
+              {caseStudies.map(item => (
+                <article
+                  key={item.title}
+                  id={projectId(item)}
+                  hidden={!visible.includes(item)}
+                  data-current={item === current}
+                  onFocus={() => setPreview(item)}
+                  onPointerMove={event => {
+                    if (event.pointerType === "mouse" && current !== item) setPreview(item);
+                  }}
+                  onPointerDown={() => setPreview(item)}
+                >
+                  <Project item={item} locale={locale} />
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

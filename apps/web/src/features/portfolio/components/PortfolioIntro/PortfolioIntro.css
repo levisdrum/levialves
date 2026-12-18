@@ -1,5 +1,5 @@
 .DSLEVIS-intro__journey {
-  --stage-height: clamp(35rem, 100svh - var(--masthead), min(68rem, 82vw));
+  --stage-height: clamp(30rem, 100svh - var(--masthead), min(68rem, 82vw));
   --gutter: max((100vw - 96rem) / 2, 4.15vw);
   --controls-y: calc(var(--stage-height) - clamp(4.5rem, 9svh, 6.25rem));
   --DSLEVIS-color-focus-ring: #d9e7ff;
@@ -159,30 +159,8 @@
   .DSLEVIS-intro__identity p { animation: DSLEVIS-enter .65s .13s var(--portfolio-ease) backwards; }
 }
 
-/* Without scroll timelines the introduction stays in reading order below the scene. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 35rem) {
-  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 30svh) {
-    .DSLEVIS-intro__journey { height: calc(var(--stage-height) + 62svh); }
-    .DSLEVIS-intro__stage {
-      position: sticky;
-      top: var(--masthead);
-      padding: 0;
-      height: var(--stage-height);
-    }
-    .DSLEVIS-intro__identity {
-      animation: DSLEVIS-name-exit ease-in both;
-      animation-timeline: scroll(root);
-      animation-range: 3svh 21svh;
-    }
-    .DSLEVIS-intro__story {
-      position: absolute;
-      top: calc(var(--stage-height) * .19);
-      translate: 0 -50%;
-      padding-block: 0;
-      animation: DSLEVIS-story-enter ease-out both;
-      animation-timeline: scroll(root);
-      animation-range: 19svh 45svh;
-    }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
     .DSLEVIS-companies li {
       animation: DSLEVIS-enter linear both;
       animation-timeline: view();
@@ -190,10 +168,4 @@
     }
     .DSLEVIS-companies li:nth-child(even) { animation-range: entry 0% cover 17%; }
   }
-}
-@keyframes DSLEVIS-name-exit {
-  to { opacity: 0; transform: translateY(-2.5rem); }
-}
-@keyframes DSLEVIS-story-enter {
-  from { opacity: 0; transform: translateY(2.5rem); }
 }

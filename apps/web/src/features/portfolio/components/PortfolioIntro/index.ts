@@ -1,1 +1,2 @@
-export { PortfolioIntro } from "./PortfolioIntro";
+export { Companies, PortfolioIntro } from "./PortfolioIntro";
+export { useStudioCamera } from "./useStudioCamera";

@@ -31,9 +31,14 @@ export function PortfolioIntro({ locale }: PortfolioIntroProps) {
           </div>
         </div>
       </div>
-      <ul className="DSLEVIS-companies" aria-label={copy.companies}>
-        {companies.map(company => <li key={company}>{company}</li>)}
-      </ul>
     </section>
+  );
+}
+
+export function Companies({ locale }: PortfolioIntroProps) {
+  return (
+    <ul className="DSLEVIS-companies" aria-label={introCopy[locale].companies}>
+      {companies.map(company => <li key={company}>{company}</li>)}
+    </ul>
   );
 }

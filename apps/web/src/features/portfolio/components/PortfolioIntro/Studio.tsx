@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { withBasePath } from "../../asset-path";
+import { monitor, room } from "./camera";
 import { introCopy } from "./PortfolioIntro.content";
 import type { PortfolioIntroProps } from "./PortfolioIntro.types";
 import { useDrumKit, type DrumVoice } from "./useDrumKit";
@@ -19,10 +20,10 @@ const instruments = [
 
 function bounds(x: number, y: number, width: number, height: number) {
   return {
-    left: (x * 100) / 1839 + "%",
-    top: (y * 100) / 855 + "%",
-    width: (width * 100) / 1839 + "%",
-    height: (height * 100) / 855 + "%"
+    left: (x * 100) / room.width + "%",
+    top: (y * 100) / room.height + "%",
+    width: (width * 100) / room.width + "%",
+    height: (height * 100) / room.height + "%"
   };
 }
 
@@ -89,10 +90,12 @@ export function Studio({ locale }: PortfolioIntroProps) {
           <span>{copy.touch}</span>
         </span>
       </div>
-      <div className="DSLEVIS-studio__scene">
-        <img src={withBasePath("/img/studio.webp")} width="1839" height="855" alt="" fetchPriority="high" />
+      <div className="DSLEVIS-studio__scene" style={{
+        transformOrigin: `${100 * (monitor.x + monitor.width / 2) / room.width}% ${100 * (monitor.y + monitor.height / 2) / room.height}%`
+      }}>
+        <img src={withBasePath("/img/studio.webp")} width={room.width} height={room.height} alt="" fetchPriority="high" />
         <a href="#cases" className="DSLEVIS-studio__screen" aria-label={copy.projects}
-          style={bounds(1285, 333, 322, 112)}>
+          style={bounds(monitor.x, monitor.y, monitor.width, monitor.height)}>
           <span>{copy.projects} ↗</span>
         </a>
         <div role="group" aria-label={copy.kit} aria-describedby="drum-instructions">
@@ -125,6 +128,7 @@ export function Studio({ locale }: PortfolioIntroProps) {
           ))}
         </svg>
       </div>
+      <div className="DSLEVIS-studio__bezel" aria-hidden="true" />
     </div>
   );
 }
