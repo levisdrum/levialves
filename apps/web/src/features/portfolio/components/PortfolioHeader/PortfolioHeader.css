@@ -92,7 +92,7 @@
   place-items: center;
   color: var(--DSLEVIS-orange);
 }
-.DSLEVIS-portrait img { display: block; width: 80%; height: auto; border-radius: 50%; filter: grayscale(1); }
+.DSLEVIS-portrait img { display: block; width: 80%; height: auto; border-radius: 50%; }
 .DSLEVIS-portrait svg { position: absolute; inset: 0; width: 100%; }
 @media (max-width: 920px) {
   .DSLEVIS-header { min-height: 4.6rem; }

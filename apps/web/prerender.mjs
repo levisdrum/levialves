@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 
 const site = "https://levisdrum.github.io/levialves/";
-const image = site + "levi-alves.png";
+const image = site + "levi-alves.png?v=2";
 const pages = [
   {
     locale: "pt", lang: "pt-BR", path: "",
@@ -22,7 +22,7 @@ function metadata(page) {
   const url = site + page.path;
   const person = {
     "@context": "https://schema.org", "@type": "Person",
-    name: "Levi Alves", url: site, image: site + "img/profile-linkedin.jpg",
+    name: "Levi Alves", url: site, image: site + "img/levi-alves.png",
     jobTitle: "Senior Frontend Engineer",
     worksFor: { "@type": "Organization", name: "Adapta" },
     sameAs: ["https://www.linkedin.com/in/levioliveira/", "https://github.com/levisdrum"]

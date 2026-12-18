@@ -93,7 +93,7 @@ export function PortfolioIntro({ locale }: PortfolioHeaderProps) {
         </div>
       </div>
       <div className="DSLEVIS-portrait">
-        <img src={withBasePath("/img/profile-linkedin.jpg")} alt="Levi Alves" width="800" height="800" fetchPriority="high" />
+        <img src={withBasePath("/img/levi-alves.png")} alt="Levi Alves" width="800" height="800" fetchPriority="high" />
         <svg viewBox="0 0 460 436" aria-hidden="true" fill="none">
           <path d="M63 240C-10 298 1 335 76 333c110-2 332-102 363-171 11-26-17-34-49-33" stroke="currentColor" strokeWidth="2.5" />
           <path d="M70 234C3 284 3 327 75 326c116-3 324-97 358-159 13-23-4-33-37-35" stroke="currentColor" strokeWidth="1.3" />
